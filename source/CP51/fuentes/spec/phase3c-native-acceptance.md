@@ -1,0 +1,43 @@
+# 3C — cierre nativo (CP16)
+
+Estado: **CERRADO — ensayo nativo aprobado 13/13 y evidencia revisada** (27-12-2026).
+Base CP15 íntegra. No se cambia el consenso, emisión, génesis, worker obligatorio, proveedores BPQA, túnel, observador ni adaptador existentes. Se agregan únicamente pruebas y automatización.
+
+## Cambios del arnés
+
+El original scripts/test-phase3b7-regtest.py queda intacto. La copia test-phase3c-native.py recupera los diez escenarios de CP15 y reemplaza el observador por pipe de laboratorio por epb-sidecar serve y su contrato serializado sobre UNIX. Usa un socket nuevo en el mismo diario privado al reiniciar; verifica modo 0600. Cada nodo publica hashblock y sequence sobre TCP loopback y UNIX de ZMQ; verifica la configuración mediante RPC y los mensajes mediante suscripciones independientes. Para evitar interferir con los ancestros del observador, la reconciliación de las dos reorganizaciones permanece explícita; el adaptador original se activa en B a 271 para demostrar la reconciliación de 272 **sin refresh manual de B** y antes de su fallback periódico de 120 segundos. Se confirma C detenido y recuperado, y las pruebas CP15 conservan altura y contabilidad. El ayudante phase3c_native.py valida las tramas IPC, mensajes y orden de cambios. Los tests auxiliares verifican lógica con datos sintéticos, no son una prueba de red.
+
+Las dos reorganizaciones deben emitir en ese orden dos desconexiones y tres conexiones en A y B, por ambos transportes. En la maduración y bloque final los tres nodos entregan conexión y hashblock. El resumen registra veinte verificaciones de recepción por etapa/transporte (6+4+4+6), 13 comprobaciones principales (10 regresiones de plataforma/versión, 3 nuevas de interfaces), 24 pruebas finales de inclusión, tres diarios, verifychain(4,0), tres puntas a 272, 834 UTXOs, 2.408.640.000.000 Polym y 100.000 Polym de comisiones. No se suman regresiones repetidas como pruebas únicas.
+
+## Reproducibilidad y límite
+
+El ZIP incluye las fuentes CP15 y ocho binarios precompilados completos; no se afirma compilación reproducible bit a bit desde un toolchain Mint. El inventario binario incluye SHA-256 y versiones de símbolos. El ejecutor comprueba el contenido, plataforma, espacio, cargador, pyzmq, sockets nativos y ausencia de ruta por defecto; reconstruye solo el árbol original requerido para el framework de tests, no recompila. Revisión de la compilación independiente sigue disponible según scripts/build-epb-lab-nodes.sh y scripts/build-epb-sidecar.sh. Si no coinciden ABI, herramientas o sockets, se bloquea y registra evidencia; no se cambia ni debilita la configuración del host o del código.
+
+El entorno de preparación no permite AF_UNIX ni AF_NETLINK. Por tanto no se presenta el paquete ni las pruebas auxiliares como aprobación nativa. El usuario ejecutó el paquete en Mint y remitió dos ZIP. El entorno de preparación seguía bloqueado, pero la prueba nativa real con el paquete CP15 fue aprobada; la revisión offline posterior confirma las evidencias detalladas a continuación. No habilita lanzamiento público ni las dos direcciones definitivas.
+
+## Evidencia nativa recibida y revisada
+
+Los ZIP de preflight y ejecución (evidence/phase3c-mint/received/) se verificaron completos con CRC y SHA-256: 1 y 22 entradas de sus manifiestos; los originales se conservan byte a byte, junto con copias extraídas de inspección. Paquete original EPBTC_MINT_3C.zip, SHA-256 c7f35646ae9e4bd409b9b579193be13c75a3350963cc41f7cc2d89319b70cecb, 530 entradas manifestadas, ocho binarios, 506 entradas manifestadas CP15 intactas. Se cotejan los seis hashes de binarios que el arnés registra durante ejecución con el inventario de los ocho incluidos.
+
+- Linux x86_64, Python 3.12.3, glibc 2.39. Preflight 9/9 en ambas ejecuciones (incluye UNIX, Netlink, TCPv4/v6 y pyzmq 27.1.0/libzmq 4.3.5). La ejecución completa registra ausencia de ruta por defecto IPv4/IPv6, no equivale a captura de paquetes o auditoría de aislamiento del host.
+- 6/6 pruebas auxiliares y 13/13 integradas. Estas últimas incluyen 10 escenarios CP15 contrastados nuevamente en Mint y 3 comprobaciones principales nativas, no 13 pruebas inéditas. El log native.log coincide fila por fila con result.json.
+- Tres nodos EPB A/B/C y dos enlaces BPQA (4 bridges); dos reorganizaciones naturales con ancestros 249/268. El padre migrado y su hijo vuelven a entrar en los pools A y B y se reconfirman con las mismas firmas; el segundo reorg retira la nueva creación de suite antigua y su descendiente. Tres generaciones gastadas en un pago mixto mientras el observador C está detenido; se reconcilia al volver. Nodos/bridges mantienen PID durante el ensayo.
+- IPC UNIX modo 0600 y ZMQ TCP/UNIX en los tres nodos. El adaptador real B pasa de 271 a 272 por notificación antes de su fallback de 120 s. Medición de escenario desde antes de enviar los pagos: 4,153414636999969 s, **no es latencia pura de notificación ni ahorro económico**.
+- 3.332 registros ZMQ; revisión posterior reconstruye la cadena de 272 bloques desde cada uno de los seis flujos de notificación, aplicando C/D en orden. A/B por cada transporte: 276 conexiones, 4 desconexiones, 560 registros; C: 272 conexiones, 0 desconexiones, 546 registros. Las secuencias TCP y UNIX de cada nodo son idénticas en los registros. Las 20 comprobaciones por etapa/transporte se verifican mediante los registros guardados.
+- Las tres puntas coinciden a 272: 5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75. Compromiso UTXO a01558fd2f52c6395d69489be0ca0616ac46df1fd3f57f205f61a85d9265e2c5. 834 UTXOs, emisión 2.408.640.000.000 Polym (24.086,4 EPBTC de laboratorio). Se recalcularon las 272 filas de recompensa con el modelo Python: 13.586.400.000 Polym al creador periódico, 13.586.400.000 al custodio, 1.050.000.000.000 inicial una vez, 1.331.467.300.000 al minero (incluidos 100.000 de fees, no emisión adicional). Coincide con el acumulado candidato y con CP15. Los UTXOs y validación se originan en el ensayo real; sin bloques raw/estado completo no se vuelve a ejecutar el consenso offline.
+- 24 pruebas de inclusión finales verificadas por el arnés durante la ejecución. La revisión posterior recalcula las 24 pruebas de observación archivadas en 10 hitos (no necesariamente las mismas 24 pruebas finales), y las cadenas de hashes de los diarios A/B/C de 8/8/6 entradas. Raíz de observación final común 974973c194b110dbf962e36e4a71c334caae0faf68d71cb4bdfb7647910f961f. La raíz de observación compromete cabeceras; no es el hash UTXO ni un certificado de validez de la pila.
+- Los logs de tres nodos reflejan verifychain nivel 4, 272 bloques y ausencia de inconsistencias de base de monedas, y cierre limpio. El Bitcoin original regtest D aislado conserva génesis distinto y rechaza el bloque EPB y viceversa mediante RPC; no es prueba de negociación P2P entre redes. Los cuatro bridges registran cierre de las sesiones autenticadas.
+
+La revisión independiente offline, sin red ni repetición de las pruebas de nodo, está en scripts/verify-phase3c-results.py y evidence/phase3c-mint/independent-review.json. Sus 10 comprobaciones documentales no se agregan como pruebas de red únicas. Para reproducir dicha revisión con el paquete Mint exacto y los dos ZIP conservados:
+
+```bash
+python3 scripts/verify-phase3c-results.py \
+  --preflight evidence/phase3c-mint/received/EPBTC_RESULTADOS_3C_20261227T170738706533Z.zip \
+  --run evidence/phase3c-mint/received/EPBTC_RESULTADOS_3C_20261227T170827187183Z.zip \
+  --package /ruta/al/EPBTC_MINT_3C.zip \
+  --output /ruta/a/revision-nueva.json
+```
+
+## Decisión de cierre y límites
+
+**Fase 3C cerrada; los nueve incrementos acordados de la fase 3 concluidos como prototipo privado de investigación.** CP16 contiene todas las fuentes y evidencia, y conserva el manifiesto y ejecutor del paquete Mint para procedencia; no duplica los ocho binarios precompilados, que quedan en el ZIP Mint original. Los códigos de producción candidatos del CP15 son idénticos. No hubo construcción independiente en el equipo Mint, auditoría criptográfica externa ni validación pública. No se modifica ni ratifica el génesis, consenso, parámetros económicos, identidad del creador o custodio ni mecanismo definitivo de sucesión; los tres marcadores gastables de laboratorio no son las dos direcciones definitivas. Antes de operar valor real/producción se requiere un plan aparte y aprobación: parámetros/génesis finales, scripts reales y custodia, seguridad y auditoría independiente, revisión de activación descentralizada y red pública de prueba, entre otros. No se atribuye valor monetario a la moneda ni se afirma resistencia cuántica demostrada o ahorro cuantificado para terceros.

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bpqa:1:kem",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "profile",
+    "algorithm",
+    "recipient_key_id",
+    "ciphertext"
+  ],
+  "properties": {
+    "format": {
+      "const": "bpqa-kem"
+    },
+    "version": {
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.:/-]{1,128}$"
+    },
+    "algorithm": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.:/-]{1,128}$"
+    },
+    "recipient_key_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "ciphertext": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "minLength": 4,
+      "maxLength": 87384
+    }
+  }
+}

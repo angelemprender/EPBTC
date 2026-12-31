@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "unique_network_groups": 15,
+  "repeat_groups_not_counted": 15,
+  "retarget_native_math_cases": 4126,
+  "genesis": "74cc7726aac783d2a00594651cea044b13d69b37171855ee0ffd37e19186e459",
+  "height": 2017,
+  "tip": "184adc03514d811f1252c37ee9a7fffb573d40fd6b8c36cb7b92aa528c870de5",
+  "clippy": "PASS",
+  "source_patch_files_byte_identical": 24,
+  "limits": [
+    "private loopback only",
+    "raw P2P not prohibited by deployment",
+    "no live expiration boundary at height 420481",
+    "no public launch or real keys",
+    "no production quantum resistance claim"
+  ]
+}

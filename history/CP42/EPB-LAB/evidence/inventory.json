@@ -1,0 +1,185 @@
+{
+  "bitcoin": {
+    "tag": "v32.1",
+    "commit": "f0de87f040621468b956f01f526a43a010310501",
+    "tracked_files_count": 3020,
+    "license": "MIT",
+    "subsystems": {
+      "chain identity": [
+        {
+          "path": "src/kernel/chainparams.cpp",
+          "sha256": "59b33fb0bcdf65a1d35f6bef01ce861d8ac77484237fd610f3a1cdaa6c879e8c"
+        },
+        {
+          "path": "src/chainparams.cpp",
+          "sha256": "65cf974165b52d404545af7360cc310ab9c7c2d3e3c9ecfc363cf808286210de"
+        },
+        {
+          "path": "src/chainparamsbase.cpp",
+          "sha256": "5a263b1d88733eb0207c07f6c1970b83de5cc2bbb7f5f26879287992b7e6d0f3"
+        }
+      ],
+      "subsidy and block validation": [
+        {
+          "path": "src/validation.cpp",
+          "sha256": "8626f665975c1c508b26b8b42210d2ab465f363b70804c1773f4d57f2872d6f0"
+        },
+        {
+          "path": "src/node/miner.cpp",
+          "sha256": "b80e58831251af42fdf9a9f3690cfafa23e2175fe87c951970017cc6533fb810"
+        },
+        {
+          "path": "src/consensus/amount.h",
+          "sha256": "fbaf7f3186b066f911e74720117299e9b88132cf612a1b27dfe34ab55752a393"
+        },
+        {
+          "path": "src/consensus/params.h",
+          "sha256": "21bc0a1421ca71b057325fac96ef1a7297b737a47c3231a6c7c7ff8e0598e2f0"
+        }
+      ],
+      "pow": [
+        {
+          "path": "src/pow.cpp",
+          "sha256": "cad89cf4d7b99f3f6d3e93393febe523133320a5f4e92a61c8179bb5ac526a8a"
+        },
+        {
+          "path": "src/crypto/sha256.cpp",
+          "sha256": "31130079f338477ab4e0ddb923a7846bc66b6bdcc814ac6225f462f6aef85755"
+        }
+      ],
+      "utxo and transactions": [
+        {
+          "path": "src/coins.cpp",
+          "sha256": "bed8e14ab614c1f2042260c9612abe46a12d96470413fb25f1f7112a2c36a940"
+        },
+        {
+          "path": "src/consensus/tx_verify.cpp",
+          "sha256": "45de31c846d87b202b46f1e314cbd07869c0b3e598cdc7b18342e2fe24de3fc0"
+        },
+        {
+          "path": "src/primitives/transaction.cpp",
+          "sha256": "82fdf15e4e4e08c60511428910bec05170cae594445d1b8b67e9fa9739d8fb9e"
+        },
+        {
+          "path": "src/txmempool.cpp",
+          "sha256": "ba15b464ba28c060e6e8a9f51220747502f7a018ecbd86181c089111e20d72da"
+        }
+      ],
+      "merkle and block structure": [
+        {
+          "path": "src/consensus/merkle.cpp",
+          "sha256": "abf9241785afd4b08735fde46ce9cabde9140331e061ed7e4ea74eb7f14b0af4"
+        },
+        {
+          "path": "src/primitives/block.cpp",
+          "sha256": "7d5e4cc54029ffc7850872b2256d1eea15973e544b90e4c3e6cc86acdec50bdf"
+        }
+      ],
+      "p2p": [
+        {
+          "path": "src/net.cpp",
+          "sha256": "27a5697ca2065ed38cb6cfea2eb3f561c49cc39fb922708575ac571b134d3210"
+        },
+        {
+          "path": "src/net_processing.cpp",
+          "sha256": "75550ee4d0d1a3a72c63e71974f8be11d6aab8e301c6f83d782ea700ff848f40"
+        }
+      ],
+      "authorization": [
+        {
+          "path": "src/script/interpreter.cpp",
+          "sha256": "57a6f328c7e6202f499e48366a86eb26e09c8ebb78e92eef7e839207230be333"
+        },
+        {
+          "path": "src/pubkey.cpp",
+          "sha256": "0586a3a92f31d6dff05e32e9def390afabb23c973cfbb25c2de897e9cab72246"
+        }
+      ],
+      "ipc": [
+        {
+          "path": "src/ipc/capnp/init.capnp",
+          "sha256": "0842410879108220598041740b7009a9aceb2da381bdc503227a3019d54b3bfb"
+        },
+        {
+          "path": "src/ipc/capnp/mining.capnp",
+          "sha256": "5f1e59f9457c63c2585e70fa934b59374ae4490c4e6dc967b8118fb9058bafbe"
+        },
+        {
+          "path": "src/ipc/capnp/rpc.capnp",
+          "sha256": "40c61fbcb6432747b65bb6b19fdc6abc63faf3e3ccf7951056d0ebd68ae4a915"
+        },
+        {
+          "path": "src/ipc/capnp/protocol.cpp",
+          "sha256": "8dad0d8943ba93075ace9422410049b7ef56923ec5ab7a18d5c11ca2cab2791d"
+        },
+        {
+          "path": "doc/multiprocess.md",
+          "sha256": "528ad33730e8765b19a2035689a80f5921ebc92310d11a1e999f927b14c0073e"
+        }
+      ],
+      "zmq": [
+        {
+          "path": "src/zmq/zmqnotificationinterface.cpp",
+          "sha256": "953104432a4e5a35ccc640cdb88b223e27981687fd94ed9e9cc0645088ab52a5"
+        },
+        {
+          "path": "src/zmq/zmqpublishnotifier.cpp",
+          "sha256": "8ded03aeafd90b7d2c464798c1b0d50b3d54c13a816fc0c0a5b8aa1e66512952"
+        },
+        {
+          "path": "doc/zmq.md",
+          "sha256": "80dd823edba14d97fdfd29da3d58783e3e6e4ce94b1c09c86192d38a759e2778"
+        }
+      ],
+      "tests": [
+        {
+          "path": "test/README.md",
+          "sha256": "31102cc43847806fdd37c374cadf8258c6adb597927584f03dc9f13f6d06dde9"
+        },
+        {
+          "path": "doc/fuzzing.md",
+          "sha256": "053dda246efe9936ce81a4b1beee5d00524f997e9aaae6fd248b78b4f66bb883"
+        },
+        {
+          "path": "src/test/validation_block_tests.cpp",
+          "sha256": "e105418ac2d0b5a0eabea3bde0e7673e92fd405df30790fdc707789917bc5fab"
+        }
+      ]
+    }
+  },
+  "bpqa": {
+    "version": "0.2.0",
+    "license": "GPL-3.0-only",
+    "manifest_sha256": "411edb1f786ab7eb57a3094a5fe6fdeff3fb80220b18c90e377cc4ae00f7031c",
+    "cargo_lock_sha256": "71af70c7877efbd9fe9a8f9ead0e57f93ef06a630e7793e303e34eb400e04bc5",
+    "source_crates": [
+      "crates/bpqa-cli/Cargo.toml",
+      "crates/bpqa-contracts/Cargo.toml",
+      "crates/bpqa-core/Cargo.toml",
+      "crates/bpqa-modules-classical/Cargo.toml",
+      "crates/bpqa-modules-pqc/Cargo.toml"
+    ],
+    "source_rust_paths": [
+      "crates/bpqa-cli/examples/documents.rs",
+      "crates/bpqa-cli/examples/updates.rs",
+      "crates/bpqa-cli/src/lib.rs",
+      "crates/bpqa-cli/src/main.rs",
+      "crates/bpqa-cli/tests/cli.rs",
+      "crates/bpqa-contracts/src/lib.rs",
+      "crates/bpqa-core/src/architecture.rs",
+      "crates/bpqa-core/src/audit.rs",
+      "crates/bpqa-core/src/lib.rs",
+      "crates/bpqa-core/src/policy.rs",
+      "crates/bpqa-core/src/registry.rs",
+      "crates/bpqa-core/tests/conformance.rs",
+      "crates/bpqa-modules-classical/src/dhkem.rs",
+      "crates/bpqa-modules-classical/src/ed25519.rs",
+      "crates/bpqa-modules-classical/src/lib.rs",
+      "crates/bpqa-modules-classical/tests/known_answer.rs",
+      "crates/bpqa-modules-pqc/src/lib.rs",
+      "crates/bpqa-modules-pqc/src/ml_dsa.rs",
+      "crates/bpqa-modules-pqc/src/ml_kem.rs",
+      "crates/bpqa-modules-pqc/src/slh_dsa.rs"
+    ]
+  }
+}

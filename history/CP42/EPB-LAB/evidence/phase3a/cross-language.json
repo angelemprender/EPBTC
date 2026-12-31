@@ -1,0 +1,328 @@
+{
+  "results": [
+    {
+      "check": "canonical_cpp_python_rust_ml_before_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "separate_process_verifies_ml_before_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_coin_adapter_ml_before_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_cpp_invokes_rust_ml_before_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "canonical_cpp_python_rust_ml_to_slh",
+      "status": "PASS"
+    },
+    {
+      "check": "separate_process_verifies_ml_to_slh",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_coin_adapter_ml_to_slh",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_cpp_invokes_rust_ml_to_slh",
+      "status": "PASS"
+    },
+    {
+      "check": "canonical_cpp_python_rust_ml_after_creation_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "separate_process_verifies_ml_after_creation_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_coin_adapter_ml_after_creation_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_cpp_invokes_rust_ml_after_creation_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "canonical_cpp_python_rust_slh_after_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "separate_process_verifies_slh_after_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_coin_adapter_slh_after_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_primitives_cpp_invokes_rust_slh_after_transition",
+      "status": "PASS"
+    },
+    {
+      "check": "603_cpp_activation_comparisons",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_adapter_missing_coin_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_adapter_nonempty_scriptsig_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_adapter_missing_witness_item_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "bitcoin_adapter_wrong_witness_item_length_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "migration_rejected_before_activation",
+      "status": "PASS"
+    },
+    {
+      "check": "migration_accepted_at_activation",
+      "status": "PASS"
+    },
+    {
+      "check": "migration_remains_valid_at_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "old_spend_still_valid_after_retirement",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_spend_before_utxo_creation_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_spend_at_utxo_creation_height",
+      "status": "PASS"
+    },
+    {
+      "check": "retired_creation_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "ml_classical_signature_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "ml_postquantum_signature_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "ml_classical_key_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "ml_postquantum_key_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_classical_signature_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_postquantum_signature_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_classical_key_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "slh_postquantum_key_rejected_if_changed",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_genesis_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_selected_input_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "changed_version_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "changed_locktime_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "changed_output_amount_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "changed_output_script_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "other_input_txid_bound",
+      "status": "PASS"
+    },
+    {
+      "check": "other_input_vout_bound",
+      "status": "PASS"
+    },
+    {
+      "check": "other_input_sequence_bound",
+      "status": "PASS"
+    },
+    {
+      "check": "other_input_amount_bound",
+      "status": "PASS"
+    },
+    {
+      "check": "other_input_script_bound",
+      "status": "PASS"
+    },
+    {
+      "check": "duplicate_prevout_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "amount_conservation_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "unknown_suite_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "legacy_candidate_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "local_wire_truncated_unavailable_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "check": "local_wire_trailing_unavailable_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "check": "local_wire_wrong_wire_version_unavailable_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "check": "local_wire_oversized_unavailable_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "check": "local_wire_empty_unavailable_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "check": "wrong_cli_args_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_valid_exit_and_reply",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_invalid_exit_and_reply",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_wire_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_missing_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_exit_mismatch_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_malformed_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_long_output_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_crash_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_timeout_unavailable",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_relative_path_unavailable",
+      "status": "PASS"
+    }
+  ],
+  "timing": {
+    "ml_before_transition": {
+      "samples_ms": [
+        1.726075,
+        1.770724,
+        1.740138,
+        1.565652,
+        1.76671,
+        1.807777,
+        1.979699
+      ],
+      "median_ms": 1.76671,
+      "scope": "process startup plus one verification"
+    },
+    "ml_to_slh": {
+      "samples_ms": [
+        2.01007,
+        2.066249,
+        1.717209,
+        1.674922,
+        1.721808,
+        1.609521,
+        1.474318
+      ],
+      "median_ms": 1.717209,
+      "scope": "process startup plus one verification"
+    },
+    "ml_after_creation_retirement": {
+      "samples_ms": [
+        1.662091,
+        1.63985,
+        1.650583,
+        1.569083,
+        4.029121,
+        6.625876,
+        1.758464
+      ],
+      "median_ms": 1.662091,
+      "scope": "process startup plus one verification"
+    },
+    "slh_after_transition": {
+      "samples_ms": [
+        6.134249,
+        3.337424,
+        3.427187,
+        9.046639,
+        3.928635,
+        3.410939,
+        3.888561
+      ],
+      "median_ms": 3.888561,
+      "scope": "process startup plus one verification"
+    }
+  },
+  "status": "PASS",
+  "scope": "synthetic test vectors; not real node consensus; no mining"
+}

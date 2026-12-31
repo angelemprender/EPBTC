@@ -1,0 +1,31 @@
+{
+  "schema": "epb-economic-ratification-v1",
+  "status": "ratified-economic-design-only-not-active-consensus",
+  "source_checkpoint": 17,
+  "date": "2026-12-27",
+  "decision": "Option B and miner transitions confirmed in conversation",
+  "draft_option_sha256": "abb6a216f0559c0c67c710f3f90a07fb3da724abbe042fbaab290069aa0173e9",
+  "network_activation": false,
+  "genesis": null,
+  "economic": {
+    "atomic_units_per_coin": 100000000,
+    "target_block_seconds": 600,
+    "halving_interval": 210000,
+    "nominal_ceiling_polym": 2100000000000000,
+    "initial_nominal_subsidy_polym": 5000000000,
+    "creator_bps": 100,
+    "custodian_bps": 100,
+    "creator_end_height_exclusive": 262801,
+    "custodian_end_height_exclusive": 420481,
+    "creator_initial_allocation_polym": 1050000000000,
+    "creator_initial_allocation_height": 1,
+    "reserve_recovery_start_height": 1,
+    "reserve_recovery_end_height_inclusive": 210000,
+    "reserve_recovery_per_block_polym": 5000000,
+    "all_fees_to_miner": true,
+    "rounding": "floor_each_temporary_allocation_in_atomic_units_remainder_to_miner"
+  },
+  "role_01": {"creator_initial": true, "creator_periodic": true, "public_spending_script": null},
+  "role_02": {"custodian_periodic": true, "public_spending_script": null},
+  "pending": ["custodian succession authorization and activation rules", "role spending scripts and recovery", "coinbase maturity confirmation", "actual network identity and genesis", "suite activation schedule", "independent review"]
+}

@@ -1,0 +1,13 @@
+{
+  "cp19_archive_sha256": "7752059f9743458c52467298928c54a2d8a60cd5db2750bfd5a2d59e55a6b1eb",
+  "unchanged_prior_manifest_entries": 585,
+  "changed_prior_manifest_entries": [
+    "./README.md",
+    "./STATUS.md",
+    "./reference/phase4/coinbase_contract.hpp",
+    "./spec/phase4-roadmap.md"
+  ],
+  "core_patch_and_sidecar_runtime_unchanged": true,
+  "ratification_and_cp19_succession_unchanged": true,
+  "cp18_reference_helper_creation_policy_parameterized_only": true
+}

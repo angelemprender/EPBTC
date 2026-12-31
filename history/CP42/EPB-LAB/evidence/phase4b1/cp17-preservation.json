@@ -1,0 +1,11 @@
+{
+  "cp17_archive_sha256": "3c5aaf44c93c48366197ac411035cdc9641f3fd872d268ab30dcadec36d17316",
+  "unchanged_prior_manifest_entries": 561,
+  "changed_prior_manifest_entries": [
+    "./README.md",
+    "./STATUS.md",
+    "./spec/phase4-roadmap.md",
+    "./spec/phase4a-economic-draft.md"
+  ],
+  "core_and_sidecar_unchanged": true
+}

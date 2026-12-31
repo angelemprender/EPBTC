@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "details": {
+    "genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+    "full_local_interfaces": false
+  },
+  "tests": [
+    {
+      "test": "independent_genesis",
+      "status": "PASS",
+      "detail": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9"
+    },
+    {
+      "test": "miner_template_required_outputs",
+      "status": "PASS"
+    },
+    {
+      "test": "coinbase_exact_height_1",
+      "status": "PASS",
+      "detail": {
+        "miner_polym": 4895100000,
+        "creator_polym": 49950000,
+        "custodian_polym": 49950000,
+        "initial_polym": 1050000000000
+      }
+    },
+    {
+      "test": "coinbase_exact_height_2",
+      "status": "PASS",
+      "detail": {
+        "miner_polym": 4895100000,
+        "creator_polym": 49950000,
+        "custodian_polym": 49950000,
+        "initial_polym": 0
+      }
+    },
+    {
+      "test": "rust_real_node_read_only_observation",
+      "status": "PASS",
+      "detail": "82f1b54e8799ecba27787a41a653790a80cb75c2c496126c1eaf15e3af954a2a"
+    },
+    {
+      "test": "consensus_reject_missing",
+      "status": "PASS",
+      "detail": "bad-cb-epb-payout"
+    },
+    {
+      "test": "consensus_reject_wrong_value",
+      "status": "PASS",
+      "detail": "bad-cb-epb-payout"
+    },
+    {
+      "test": "consensus_reject_duplicate",
+      "status": "PASS",
+      "detail": "bad-cb-epb-payout"
+    },
+    {
+      "test": "consensus_reject_overissue",
+      "status": "PASS",
+      "detail": "bad-cb-amount"
+    },
+    {
+      "test": "regtest_reorganization_and_commitment_change",
+      "status": "PASS"
+    }
+  ],
+  "not_production": true
+}

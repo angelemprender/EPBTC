@@ -1,0 +1,60 @@
+{
+  "sha256": "43d91cae7f488577cad6a0972619a9be4196f6e8ef87895d959e1edf16bdf1c9",
+  "verified_checks": 12,
+  "result": {
+    "status": "PASS",
+    "checks": [
+      {
+        "check": "01_public_card_explicit_opt_in_metadata_only",
+        "status": "PASS"
+      },
+      {
+        "check": "02_reserved_and_private_advertisement_refused",
+        "status": "PASS"
+      },
+      {
+        "check": "03_new_node_open_authenticated_discovery_no_prior_server_pin",
+        "status": "PASS"
+      },
+      {
+        "check": "04_second_new_node_learns_other_contact",
+        "status": "PASS"
+      },
+      {
+        "check": "05_direct_open_discovery_without_B",
+        "status": "PASS"
+      },
+      {
+        "check": "06_explorer_synthetic_index_3_blocks",
+        "status": "PASS"
+      },
+      {
+        "check": "07_explorer_utxo_amounts_and_queries",
+        "status": "PASS"
+      },
+      {
+        "check": "08_explorer_reorg_reconciles",
+        "status": "PASS"
+      },
+      {
+        "check": "09_stale_tx_removed_balance_restored",
+        "status": "PASS"
+      },
+      {
+        "check": "10_http_ui_and_read_only_api",
+        "status": "PASS"
+      },
+      {
+        "check": "11_no_administration_or_write_via_http",
+        "status": "PASS"
+      },
+      {
+        "check": "12_public_rehearsal_route_configured_without_core_changes",
+        "status": "PASS"
+      }
+    ],
+    "native_route_and_explorer": "BLOCKED_AF_UNIX",
+    "internet": "NOT_TESTED",
+    "scope": "CP34 public-capable rehearsal, loopback only; synthetic index explicitly separate"
+  }
+}

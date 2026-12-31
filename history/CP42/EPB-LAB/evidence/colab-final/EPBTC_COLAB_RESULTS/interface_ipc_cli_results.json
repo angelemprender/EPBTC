@@ -1,0 +1,8 @@
+{
+  "utc": "2026-12-26T20:31:15.445401+00:00",
+  "test": "interface_ipc_cli.py",
+  "exit": 0,
+  "status": "PASS",
+  "archive_sha256": "262bc15182e717a3d4246a2febc033006177a1cfdb9d447fb4e9ee6282c9d4c1",
+  "no_mining": true
+}

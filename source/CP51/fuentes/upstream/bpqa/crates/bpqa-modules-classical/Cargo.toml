@@ -1,0 +1,17 @@
+[package]
+name = "bpqa-modules-classical"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bpqa-contracts = { path = "../bpqa-contracts" }
+ed25519-dalek.workspace = true
+hpke.workspace = true
+rand_core.workspace = true
+rand_chacha.workspace = true
+zeroize.workspace = true
+
+[lints]
+workspace = true

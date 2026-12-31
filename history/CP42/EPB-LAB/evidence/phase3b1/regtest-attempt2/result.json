@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "private_genesis_no_peers",
+      "status": "PASS"
+    },
+    {
+      "name": "three_protected_coinbases_mature",
+      "status": "PASS",
+      "height": 118
+    },
+    {
+      "name": "suite2_creation_before_activation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_unknown_coinbase_creation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_mempool_deferred",
+      "status": "PASS"
+    },
+    {
+      "name": "second_protected_input_bad_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_witness_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "proposal_integrity_mismatch_runtime_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "worker_missing_stops_node_no_invalid_verdict",
+      "status": "PASS",
+      "rpc_result": "{'rpc_error': 'error code: -25\\nerror message:\\nepb-pq-verifier-unavailable', 'exit': 25}"
+    },
+    {
+      "name": "same_block_recovers_without_reconsider",
+      "status": "PASS",
+      "block": "40f1c573d4da5e9e53cd351d968369115eb9a023d8a0ad5ab0f0048a6b97acce"
+    },
+    {
+      "name": "activation_boundary_disconnect_reconnect",
+      "status": "PASS"
+    },
+    {
+      "name": "retired_suite1_coinbase_rejected_at_140",
+      "status": "PASS"
+    },
+    {
+      "name": "suite2_invalid_classical_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "old_suite_spend_and_suite2_spend_after_retirement",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_node_replays_all_140_blocks",
+      "status": "PASS",
+      "tip": "18aac6594157cf6ee2f66493746db768f2e2e9c205e21cbb7b4cda27508b5d3a"
+    },
+    {
+      "name": "clean_shutdown_both_nodes",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "node_sha256": "1f9335895e323aac6df3f8e9b94c5894ab4ad79142962023a7ca2ea1d5fce9d4",
+    "worker_sha256": "9f46cc3c26224a90f97c38f8a6693d4cd5b03f1693cb741eefb66e9c12326b93",
+    "final_height": 140,
+    "final_tip": "18aac6594157cf6ee2f66493746db768f2e2e9c205e21cbb7b4cda27508b5d3a",
+    "genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+    "no_public_peers": true,
+    "mempool_protected": "deferred",
+    "blocks_generated_local_only": true
+  },
+  "not_production": true
+}

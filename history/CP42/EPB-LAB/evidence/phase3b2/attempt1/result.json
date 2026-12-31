@@ -1,0 +1,96 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "independent_nodes_sync_118_blocks_over_pq_tunnel",
+      "status": "PASS"
+    },
+    {
+      "name": "next_height_pre_activation_creation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "bad_second_witness_rejected_in_mempool",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_witness_rejected_in_mempool",
+      "status": "PASS"
+    },
+    {
+      "name": "normal_and_unknown_witness_policy_still_enforced_for_other_inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "local_worker_error_no_shutdown_or_mempool_accept",
+      "status": "PASS"
+    },
+    {
+      "name": "valid_same_txid_accepted_and_relayed_after_worker_restore",
+      "status": "PASS"
+    },
+    {
+      "name": "unconfirmed_protected_parent_deferred",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_transaction_in_real_mining_template",
+      "status": "PASS"
+    },
+    {
+      "name": "natural_p2p_reorg_resurrects_valid_protected_spend",
+      "status": "PASS",
+      "old_tip": "7e522012f7705bbf25cc26adbc1b6f18d4b1ca4bcbfa61dddee1db2ac89a227d",
+      "new_tip": "548aa5bb69347cc830ade8c6d86acd0cfb726c43de62eeec7236e45832d7a82e"
+    },
+    {
+      "name": "same_signature_reconfirmed_after_height_change",
+      "status": "PASS"
+    },
+    {
+      "name": "suite2_spend_relays_and_confirms",
+      "status": "PASS"
+    },
+    {
+      "name": "forward_boundary_evicts_retired_suite_creation_both_nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "retired_suite_historical_spend_remains_relayable",
+      "status": "PASS"
+    },
+    {
+      "name": "per_transaction_limit_applied_before_worker",
+      "status": "PASS"
+    },
+    {
+      "name": "template_selects_exactly_64_of_65_protected_inputs",
+      "status": "PASS",
+      "selected": 64
+    },
+    {
+      "name": "cap_block_confirms_64_leaves_remainder_in_mempool",
+      "status": "PASS"
+    },
+    {
+      "name": "remaining_protected_input_confirmed_next_block",
+      "status": "PASS"
+    },
+    {
+      "name": "clean_shutdown",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "node_sha256": "85d24b7c7917bd6f55d88e477f2344dfa1c341c319d97573481295649a812ea7",
+    "worker_sha256": "9f46cc3c26224a90f97c38f8a6693d4cd5b03f1693cb741eefb66e9c12326b93",
+    "tunnel_sha256": "806cc243cf111b47250a41a8179934150b98113d054488f3a017301a703ba44a",
+    "final_height": 142,
+    "final_tip": "3cbb1be9b7c1f0a68a55541fb8213a2e226f5ca2449f9b5e818d23b2f26d67dc",
+    "network": "private TCP loopback through hybrid BPQA tunnels",
+    "natural_reorg": true,
+    "confirmed_inputs_only_for_protected_relay": true,
+    "no_public_peers": true
+  },
+  "not_production": true
+}

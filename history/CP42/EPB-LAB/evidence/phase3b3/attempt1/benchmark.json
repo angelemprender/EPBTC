@@ -1,0 +1,586 @@
+{
+  "method": "same synthetic signed transactions, same UTXO state, local release binaries; wall including CLI; node CPU includes waited children; RSS/HWM node only; one cold template sample",
+  "cases": {
+    "ml_to_slh_1": {
+      "inputs": 1,
+      "old_payload_bytes": 5572,
+      "new_payload_bytes": 5585,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            1.571175,
+            1.996719,
+            2.007047,
+            1.698358,
+            2.560185,
+            1.683581,
+            2.486146,
+            1.664368,
+            2.096311
+          ],
+          "median_ms": 1.996719,
+          "min_ms": 1.571175,
+          "max_ms": 2.560185
+        },
+        "CP11": {
+          "samples_ms": [
+            1.93491,
+            2.040853,
+            1.582041,
+            2.834337,
+            1.607252,
+            1.639233,
+            1.750195,
+            2.241492,
+            1.749828
+          ],
+          "median_ms": 1.750195,
+          "min_ms": 1.582041,
+          "max_ms": 2.834337
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            6.69354,
+            5.833195,
+            6.009189,
+            5.958367,
+            6.471975,
+            7.618223,
+            5.35931,
+            5.90172,
+            6.628665
+          ],
+          "median_ms": 6.009189,
+          "min_ms": 5.35931,
+          "max_ms": 7.618223,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.25,
+            "VmHWM_KiB": 51508,
+            "VmRSS_KiB": 51508
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.27,
+            "VmHWM_KiB": 52848,
+            "VmRSS_KiB": 52848
+          },
+          "cpu_delta_seconds": 0.020000000000000018
+        },
+        "CP11": {
+          "samples_ms": [
+            7.373858,
+            6.497017,
+            6.488042,
+            5.412717,
+            5.923438,
+            7.744199,
+            6.256473,
+            5.433871,
+            6.262096
+          ],
+          "median_ms": 6.262096,
+          "min_ms": 5.412717,
+          "max_ms": 7.744199,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.15,
+            "VmHWM_KiB": 51516,
+            "VmRSS_KiB": 51516
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.17,
+            "VmHWM_KiB": 52868,
+            "VmRSS_KiB": 52868
+          },
+          "cpu_delta_seconds": 0.020000000000000018
+        }
+      }
+    },
+    "ml_to_slh_8": {
+      "inputs": 8,
+      "old_payload_bytes": 49672,
+      "new_payload_bytes": 49713,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            17.124601,
+            13.670913,
+            16.899897,
+            12.737468,
+            13.76084,
+            13.516596,
+            13.695214,
+            12.44184,
+            14.406131
+          ],
+          "median_ms": 13.695214,
+          "min_ms": 12.44184,
+          "max_ms": 17.124601
+        },
+        "CP11": {
+          "samples_ms": [
+            8.601956,
+            4.893056,
+            3.487598,
+            3.506923,
+            3.283254,
+            3.28251,
+            4.202444,
+            3.608573,
+            3.484432
+          ],
+          "median_ms": 3.506923,
+          "min_ms": 3.28251,
+          "max_ms": 8.601956
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            25.74877,
+            23.979703,
+            24.299378,
+            23.461079,
+            28.010643,
+            24.600698,
+            24.466757,
+            36.849489,
+            25.925924
+          ],
+          "median_ms": 24.600698,
+          "min_ms": 23.461079,
+          "max_ms": 36.849489,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.29,
+            "VmHWM_KiB": 53512,
+            "VmRSS_KiB": 53512
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.47,
+            "VmHWM_KiB": 56972,
+            "VmRSS_KiB": 56972
+          },
+          "cpu_delta_seconds": 0.18
+        },
+        "CP11": {
+          "samples_ms": [
+            10.057127,
+            11.789531,
+            10.889331,
+            20.561482,
+            10.851535,
+            9.66434,
+            10.043733,
+            10.657299,
+            10.733684
+          ],
+          "median_ms": 10.733684,
+          "min_ms": 9.66434,
+          "max_ms": 20.561482,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.17,
+            "VmHWM_KiB": 53632,
+            "VmRSS_KiB": 53632
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.22,
+            "VmHWM_KiB": 57980,
+            "VmRSS_KiB": 57980
+          },
+          "cpu_delta_seconds": 0.04999999999999999
+        }
+      }
+    },
+    "ml_to_slh_16": {
+      "inputs": 16,
+      "old_payload_bytes": 110992,
+      "new_payload_bytes": 111065,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            28.764132,
+            28.364391,
+            31.839623,
+            34.675688,
+            28.311953,
+            30.372811,
+            26.893458,
+            25.638664,
+            27.616363
+          ],
+          "median_ms": 28.364391,
+          "min_ms": 25.638664,
+          "max_ms": 34.675688
+        },
+        "CP11": {
+          "samples_ms": [
+            5.634392,
+            11.83473,
+            5.826702,
+            8.224092,
+            5.843184,
+            8.211582,
+            5.940175,
+            5.464971,
+            5.651338
+          ],
+          "median_ms": 5.843184,
+          "min_ms": 5.464971,
+          "max_ms": 11.83473
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            54.432377,
+            68.593219,
+            49.779499,
+            46.177141,
+            50.021138,
+            44.722414,
+            47.188975,
+            43.073878,
+            54.09344
+          ],
+          "median_ms": 49.779499,
+          "min_ms": 43.073878,
+          "max_ms": 68.593219,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.5,
+            "VmHWM_KiB": 57892,
+            "VmRSS_KiB": 57892
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.86,
+            "VmHWM_KiB": 61984,
+            "VmRSS_KiB": 61984
+          },
+          "cpu_delta_seconds": 0.36
+        },
+        "CP11": {
+          "samples_ms": [
+            16.937061,
+            27.367058,
+            16.034906,
+            16.250662,
+            16.731575,
+            16.094437,
+            16.470257,
+            16.920962,
+            15.768459
+          ],
+          "median_ms": 16.470257,
+          "min_ms": 15.768459,
+          "max_ms": 27.367058,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.22,
+            "VmHWM_KiB": 58900,
+            "VmRSS_KiB": 58900
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.31,
+            "VmHWM_KiB": 62740,
+            "VmRSS_KiB": 62556
+          },
+          "cpu_delta_seconds": 0.09
+        }
+      },
+      "cold_template_ms": {
+        "CP10": 48.137474,
+        "CP11": 13.779726
+      }
+    },
+    "slh_to_ordinary_1": {
+      "inputs": 1,
+      "old_payload_bytes": 17403,
+      "new_payload_bytes": 17416,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            4.656187,
+            3.576551,
+            3.462773,
+            4.049462,
+            3.362147,
+            4.49705,
+            3.92391,
+            3.453734,
+            3.781973
+          ],
+          "median_ms": 3.781973,
+          "min_ms": 3.362147,
+          "max_ms": 4.656187
+        },
+        "CP11": {
+          "samples_ms": [
+            3.872205,
+            3.634824,
+            3.991121,
+            3.957379,
+            5.402129,
+            3.897268,
+            3.370445,
+            3.944529,
+            3.156912
+          ],
+          "median_ms": 3.897268,
+          "min_ms": 3.156912,
+          "max_ms": 5.402129
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            8.398168,
+            8.48576,
+            7.949331,
+            8.800195,
+            8.59143,
+            7.924237,
+            10.094216,
+            8.711736,
+            8.155331
+          ],
+          "median_ms": 8.48576,
+          "min_ms": 7.924237,
+          "max_ms": 10.094216,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.86,
+            "VmHWM_KiB": 61988,
+            "VmRSS_KiB": 61988
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.9,
+            "VmHWM_KiB": 62008,
+            "VmRSS_KiB": 62008
+          },
+          "cpu_delta_seconds": 0.040000000000000036
+        },
+        "CP11": {
+          "samples_ms": [
+            8.608478,
+            9.443765,
+            8.598113,
+            7.695553,
+            8.703479,
+            8.948379,
+            8.858587,
+            8.063614,
+            8.030982
+          ],
+          "median_ms": 8.608478,
+          "min_ms": 7.695553,
+          "max_ms": 9.443765,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.33,
+            "VmHWM_KiB": 62740,
+            "VmRSS_KiB": 62560
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.37,
+            "VmHWM_KiB": 62740,
+            "VmRSS_KiB": 62580
+          },
+          "cpu_delta_seconds": 0.03999999999999998
+        }
+      }
+    },
+    "slh_to_ordinary_8": {
+      "inputs": 8,
+      "old_payload_bytes": 144320,
+      "new_payload_bytes": 144361,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            31.822065,
+            33.01705,
+            31.111015,
+            28.168715,
+            32.853751,
+            33.439924,
+            35.281359,
+            39.794016,
+            30.812023
+          ],
+          "median_ms": 32.853751,
+          "min_ms": 28.168715,
+          "max_ms": 39.794016
+        },
+        "CP11": {
+          "samples_ms": [
+            18.029642,
+            21.482167,
+            19.68198,
+            22.151295,
+            18.916175,
+            18.375357,
+            20.358483,
+            19.688189,
+            19.975088
+          ],
+          "median_ms": 19.688189,
+          "min_ms": 18.029642,
+          "max_ms": 22.151295
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            48.892156,
+            53.707314,
+            47.978254,
+            45.439133,
+            56.923044,
+            47.685525,
+            48.307679,
+            50.085489,
+            59.754954
+          ],
+          "median_ms": 48.892156,
+          "min_ms": 45.439133,
+          "max_ms": 59.754954,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.94,
+            "VmHWM_KiB": 62216,
+            "VmRSS_KiB": 61940
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 1.28,
+            "VmHWM_KiB": 62220,
+            "VmRSS_KiB": 62044
+          },
+          "cpu_delta_seconds": 0.3400000000000001
+        },
+        "CP11": {
+          "samples_ms": [
+            32.857121,
+            33.558156,
+            37.287161,
+            33.717118,
+            32.760304,
+            33.814138,
+            34.393187,
+            32.562214,
+            33.999635
+          ],
+          "median_ms": 33.717118,
+          "min_ms": 32.562214,
+          "max_ms": 37.287161,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.38,
+            "VmHWM_KiB": 63204,
+            "VmRSS_KiB": 62660
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 0.61,
+            "VmHWM_KiB": 64288,
+            "VmRSS_KiB": 63276
+          },
+          "cpu_delta_seconds": 0.22999999999999998
+        }
+      }
+    },
+    "slh_to_ordinary_16": {
+      "inputs": 16,
+      "old_payload_bytes": 300288,
+      "new_payload_bytes": 300361,
+      "direct_worker": {
+        "CP10": {
+          "samples_ms": [
+            57.745619,
+            59.693087,
+            63.128363,
+            62.767757,
+            58.126352,
+            57.637912,
+            61.654546,
+            70.912829,
+            61.116497
+          ],
+          "median_ms": 61.116497,
+          "min_ms": 57.637912,
+          "max_ms": 70.912829
+        },
+        "CP11": {
+          "samples_ms": [
+            36.858536,
+            37.838166,
+            40.593298,
+            39.363373,
+            35.750841,
+            39.323847,
+            35.313645,
+            47.338912,
+            48.706475
+          ],
+          "median_ms": 39.323847,
+          "min_ms": 35.313645,
+          "max_ms": 48.706475
+        }
+      },
+      "node_rpc": {
+        "CP10": {
+          "samples_ms": [
+            112.448682,
+            101.3316,
+            111.61641,
+            114.225846,
+            91.423472,
+            103.38779,
+            91.21302,
+            90.33002,
+            91.959569
+          ],
+          "median_ms": 101.3316,
+          "min_ms": 90.33002,
+          "max_ms": 114.225846,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 1.36,
+            "VmHWM_KiB": 64776,
+            "VmRSS_KiB": 62852
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 2.04,
+            "VmHWM_KiB": 64980,
+            "VmRSS_KiB": 61548
+          },
+          "cpu_delta_seconds": 0.6799999999999999
+        },
+        "CP11": {
+          "samples_ms": [
+            67.002771,
+            65.234232,
+            63.382369,
+            64.245079,
+            62.13681,
+            61.085332,
+            70.896747,
+            60.370242,
+            59.176293
+          ],
+          "median_ms": 63.382369,
+          "min_ms": 59.176293,
+          "max_ms": 70.896747,
+          "cpu_before": {
+            "cpu_seconds_node_and_waited_children": 0.66,
+            "VmHWM_KiB": 66712,
+            "VmRSS_KiB": 64656
+          },
+          "cpu_after": {
+            "cpu_seconds_node_and_waited_children": 1.06,
+            "VmHWM_KiB": 69244,
+            "VmRSS_KiB": 66116
+          },
+          "cpu_delta_seconds": 0.4
+        }
+      }
+    }
+  },
+  "platform": {
+    "machine": "x86_64",
+    "kernel": "6.18.64",
+    "logical_cpus": 9,
+    "affinity_cpus": 9,
+    "samples": 9
+  }
+}

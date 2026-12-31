@@ -1,0 +1,81 @@
+{
+  "mode": "run",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.3",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "preflight": [
+    {
+      "check": "integridad_paquete",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "plataforma",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "espacio_disponible",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "dependencias_binarias",
+      "status": "PASS",
+      "detail": "Dependencias del cargador presentes"
+    },
+    {
+      "check": "dependencias_python",
+      "status": "PASS",
+      "detail": "{'pycapnp': '2.2.1', 'pyzmq': '27.1.0'}"
+    },
+    {
+      "check": "UNIX",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "NETLINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv4",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv6",
+      "status": "PASS",
+      "detail": "OK"
+    }
+  ],
+  "tests": [
+    {
+      "name": "interface_ipc.py",
+      "exit": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "interface_ipc_mining.py",
+      "exit": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "interface_zmq.py",
+      "exit": 0,
+      "status": "PASS"
+    },
+    {
+      "name": "test-epb-regtest.py --full",
+      "exit": 0,
+      "status": "PASS",
+      "checks": 13
+    }
+  ],
+  "status": "PASS"
+}

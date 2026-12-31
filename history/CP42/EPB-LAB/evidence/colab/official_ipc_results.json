@@ -1,0 +1,16 @@
+{
+  "utc": "2026-12-26T20:24:07.748186+00:00",
+  "archive_sha256": "8ca167c07abe518a205dac1a93b24d8963d2c418badb6d885cb5631f9d971a08",
+  "manifest_content_files": 11,
+  "tests": {
+    "mptest": {
+      "exit": 0,
+      "status": "PASS"
+    },
+    "ipc_tests": {
+      "exit": 0,
+      "status": "PASS"
+    }
+  },
+  "note": "Original unmodified Bitcoin Core; no mining."
+}

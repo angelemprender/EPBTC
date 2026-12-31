@@ -1,0 +1,4 @@
+   Compiling bpqa-cli v0.2.0 (<project>/crates/bpqa-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.43s
+     Running `target/debug/examples/updates`
+Update manifest verified with profile sig.dual.ed25519.ml-dsa-65.v1.

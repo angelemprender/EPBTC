@@ -1,0 +1,279 @@
+{
+  "source": "EPBTC_RESULTADOS_5D_20261227T233240Z-4b80de.zip",
+  "sha256": "c4ab5100e83a87d299dcb668bb068f64022ed76d609841f2d4ded2b362590ceb",
+  "verified_hashes": 13,
+  "result": {
+    "status": "PASS",
+    "scope": "CP30 native rehearsal; no production",
+    "expected_checks": 20,
+    "checks": [
+      {
+        "check": "01_sockets_UNIX_y_TCP_loopback_nativos",
+        "status": "PASS"
+      },
+      {
+        "check": "02_integridad_e_identidad_de_paquete_CP28",
+        "status": "PASS"
+      },
+      {
+        "check": "03_tres_identidades_efimeras_independientes",
+        "status": "PASS"
+      },
+      {
+        "check": "04_topologia_A_B_C_solo_loopback_con_pins",
+        "status": "PASS"
+      },
+      {
+        "check": "05_genesis_nativo_exactamente_CP28_en_tres_nodos",
+        "status": "PASS"
+      },
+      {
+        "check": "06_dos_enlaces_hibridos_nativos_autenticados",
+        "status": "PASS"
+      },
+      {
+        "check": "07_proxy_rechaza_rutas_locales_no_autorizadas",
+        "status": "PASS"
+      },
+      {
+        "check": "08_bloque_1_asignacion_y_recompensas_en_Polym",
+        "status": "PASS",
+        "height": 1,
+        "miner": 4895100000,
+        "creator": 1050049950000,
+        "custodian": 49950000
+      },
+      {
+        "check": "09_propagacion_A_B_C_sin_RPC_submitblock",
+        "status": "PASS",
+        "height": 1,
+        "tip": "2e427545775a06f2af106871fe8e8f159d0d01cd1ec0f73760cf3effe7ab9316"
+      },
+      {
+        "check": "10_propagacion_inversa_y_UTXO_identico",
+        "status": "PASS",
+        "height": 2
+      },
+      {
+        "check": "11_particion_controlada_y_bifurcacion_sin_fallback",
+        "status": "PASS",
+        "height_a": 4,
+        "height_c": 3
+      },
+      {
+        "check": "12_reconexion_reorganizacion_y_UTXO_convergente",
+        "status": "PASS",
+        "height": 4,
+        "orphan": "39c7a296bec645443533c285a19bbf2378e6f9f33cd304c14724349807898e39",
+        "tip": "26d4d105f22ba6eac34883caeaebfae4222b089d8029ee5c14570c28908b75f2"
+      },
+      {
+        "check": "13_coinbase_inmadura_no_admitida",
+        "status": "PASS",
+        "reason": "bad-txns-premature-spend-of-coinbase"
+      },
+      {
+        "check": "14_madurez_100_bloques_y_dificultad_de_ensayo",
+        "status": "PASS",
+        "height": 100
+      },
+      {
+        "check": "15_transaccion_real_crea_UTXO_protegido_comision_al_minero",
+        "status": "PASS",
+        "height": 101,
+        "txid": "e560d3f417636ae8136771f5804e3b9c8f709e1550db8f63d7bdc7956394eae6",
+        "fee_polym": 100000
+      },
+      {
+        "check": "16_worker_Rust_integrado_rechaza_firma_PQ_alterada_acepta_valida",
+        "status": "PASS"
+      },
+      {
+        "check": "17_gasto_hibrido_confirmado_y_propagado_en_tres_nodos",
+        "status": "PASS",
+        "height": 102,
+        "txid": "1d530169bf9f3992a9e99dc93b13e1e56b092aac3652dfade013436fb8016706"
+      },
+      {
+        "check": "18_emision_acumulada_y_UTXO_coinciden",
+        "status": "PASS",
+        "height": 102,
+        "tip": "158453b34039a5bc98f9bd0feb26e1a0756f20f54e534e18dc3dc42257020461",
+        "txouts": 306,
+        "amount_polym": 1559490000000,
+        "utxo_hash": "1e6f679b1e526bd5c1781613063f8f5abb14b4da43924bbcbdbbad396dea9698"
+      },
+      {
+        "check": "19_reinicio_persistencia_y_verifychain_nivel_4",
+        "status": "PASS",
+        "height": 102
+      },
+      {
+        "check": "20_detencion_y_limpieza_de_todos_los_procesos",
+        "status": "PASS"
+      }
+    ],
+    "error": null,
+    "metadata": {
+      "profile": "05b4e77242089d448573a272a9651e7dfb9030fe6067292933fd3b1da27c5fa3",
+      "genesis": "4151cf472324d641ce1b33e1ceb727384dbc839f7c53d62f5d20b612d7f47bb4",
+      "purpose": "rehearsal",
+      "public_launch": false,
+      "value": false,
+      "transport": "native UNIX + hybrid loopback",
+      "binary_manifest_sha256": "26b573a7e46f8ce13f92258e5472fb5cc1df05036a42cabc4bf9d37a1616593b",
+      "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.39",
+      "relay_clock": {
+        "mode": "system_time",
+        "setmocktime": 0,
+        "height": 100,
+        "startup_mode": "system_time",
+        "nodes": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      "relay_observations": [
+        {
+          "txid": "e560d3f417636ae8136771f5804e3b9c8f709e1550db8f63d7bdc7956394eae6",
+          "present": {
+            "a": true,
+            "b": true,
+            "c": true
+          },
+          "nodes": {
+            "a": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "inv": 61,
+                    "tx": 124
+                  },
+                  "received": {
+                    "getdata": 158
+                  }
+                }
+              ]
+            },
+            "b": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 0,
+                  "relaytxes": true,
+                  "sent": {
+                    "getdata": 158
+                  },
+                  "received": {
+                    "inv": 61,
+                    "tx": 124
+                  }
+                },
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "inv": 61,
+                    "tx": 124
+                  },
+                  "received": {
+                    "getdata": 158
+                  }
+                }
+              ]
+            },
+            "c": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "getdata": 158
+                  },
+                  "received": {
+                    "inv": 61,
+                    "tx": 124
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "txid": "1d530169bf9f3992a9e99dc93b13e1e56b092aac3652dfade013436fb8016706",
+          "present": {
+            "a": true,
+            "b": true,
+            "c": true
+          },
+          "nodes": {
+            "a": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "inv": 122,
+                    "tx": 7568
+                  },
+                  "received": {
+                    "getdata": 219
+                  }
+                }
+              ]
+            },
+            "b": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 0,
+                  "relaytxes": true,
+                  "sent": {
+                    "getdata": 219
+                  },
+                  "received": {
+                    "inv": 122,
+                    "tx": 7568
+                  }
+                },
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "inv": 122,
+                    "tx": 7568
+                  },
+                  "received": {
+                    "getdata": 219
+                  }
+                }
+              ]
+            },
+            "c": {
+              "mempool_size": 1,
+              "peers": [
+                {
+                  "id": 1,
+                  "relaytxes": true,
+                  "sent": {
+                    "getdata": 219
+                  },
+                  "received": {
+                    "inv": 122,
+                    "tx": 7568
+                  }
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "new_genesis_both_nodes",
+      "status": "PASS",
+      "genesis": "11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399"
+    },
+    {
+      "check": "first_mined_coinbase_exact_initial_and_roles",
+      "status": "PASS",
+      "height": 1
+    },
+    {
+      "check": "immature_coinbase_rejected_by_consensus",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_transition_payment_signature_missing_carrier_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_absence_stops_node_then_same_valid_block_recovers",
+      "status": "PASS",
+      "rpc_result": "{'error': 'error code: -25\\nerror message:\\nEPB parent state or succession verifier unavailable', 'exit': 25}"
+    },
+    {
+      "check": "next_mined_block_new_custodian",
+      "status": "PASS"
+    },
+    {
+      "check": "natural_more_work_reorg_restores_old_custodian",
+      "status": "PASS",
+      "height": 4
+    },
+    {
+      "check": "orphaned_action_replay_wrong_parent_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "new_branch_designation_and_new_reward",
+      "status": "PASS"
+    },
+    {
+      "check": "authority_rotation_preserves_reward",
+      "status": "PASS"
+    },
+    {
+      "check": "rotated_authority_can_designate",
+      "status": "PASS"
+    },
+    {
+      "check": "mature_old_custodian_and_creator_initial_spent",
+      "status": "PASS",
+      "height": 101
+    },
+    {
+      "check": "former_new_custodian_mature_coin_remains_spendable",
+      "status": "PASS",
+      "height": 106
+    },
+    {
+      "check": "restart_and_verifychain_level4",
+      "status": "PASS",
+      "height": 106
+    },
+    {
+      "check": "two_real_nodes_p2p_sync_same_utxo_and_state",
+      "status": "PASS",
+      "height": 106,
+      "utxos": 318,
+      "commitment": "de233be388f9c7569baf79f96a538013844488890703ec02f0a3695b5970e996"
+    }
+  ],
+  "genesis": "11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399",
+  "tip": "0c906efb4bd63fbeae0bd6b65095c1ed2efd715d885a53422c9b33da68465689"
+}

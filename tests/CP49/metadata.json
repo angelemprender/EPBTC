@@ -1,0 +1,630 @@
+{
+  "packages": [
+    {
+      "name": "epb-sidecar",
+      "version": "0.1.0",
+      "id": "path+file://<LOCAL_PATH>/.cp49-assurance/epb-sidecar#0.1.0",
+      "license": "GPL-3.0-only",
+      "license_file": null,
+      "description": null,
+      "source": null,
+      "dependencies": [
+        {
+          "name": "bpqa-contracts",
+          "source": null,
+          "req": "*",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null,
+          "path": "<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-contracts"
+        },
+        {
+          "name": "bpqa-modules-classical",
+          "source": null,
+          "req": "*",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null,
+          "path": "<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-modules-classical"
+        },
+        {
+          "name": "bpqa-modules-pqc",
+          "source": null,
+          "req": "*",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null,
+          "path": "<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-modules-pqc"
+        },
+        {
+          "name": "chacha20poly1305",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^0.11",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "getrandom",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^0.4",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "hkdf",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^0.13",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "ml-dsa",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "=0.1.3",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": false,
+          "features": [
+            "alloc",
+            "zeroize"
+          ],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "ml-kem",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "=0.3.8",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [
+            "zeroize"
+          ],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "serde",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^1",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [
+            "derive"
+          ],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "serde_json",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^1",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "sha2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^0.11",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "slh-dsa",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "=0.2.0",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [
+            "zeroize"
+          ],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "thiserror",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^2",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        },
+        {
+          "name": "zeroize",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "req": "^1.8",
+          "kind": null,
+          "rename": null,
+          "optional": false,
+          "uses_default_features": true,
+          "features": [],
+          "target": null,
+          "registry": null
+        }
+      ],
+      "targets": [
+        {
+          "kind": [
+            "lib"
+          ],
+          "crate_types": [
+            "lib"
+          ],
+          "name": "epb_sidecar",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/lib.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": true,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-4b3b-fixture",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-4b3b-fixture.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-cp49-assurance",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-cp49-assurance.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-crypto-benchmark-rehearsal",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-crypto-benchmark-rehearsal.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-discovery-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-discovery-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-discovery-public-rehearsal",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-discovery-public-rehearsal.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-genesis-ceremony",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-genesis-ceremony.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-genesis-mine",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-genesis-mine.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-nist-interop-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-nist-interop-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-nist-keygen-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-nist-keygen-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-observer-pipe-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-observer-pipe-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-peer-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-peer-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-peer-public-rehearsal",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-peer-public-rehearsal.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-policy-registry-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-policy-registry-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-policy-test-signer",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-policy-test-signer.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-policy-verify-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-policy-verify-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-role-ceremony",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-role-ceremony.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-sidecar",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/main.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-succession-verify-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-succession-verify-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-tunnel-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-tunnel-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-verify-lab",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-verify-lab.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "bin"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "epb-wallet-rehearsal",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/src/bin/epb-wallet-rehearsal.rs",
+          "edition": "2021",
+          "doc": true,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "authorization_vector",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/examples/authorization_vector.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "phase3_vectors",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/examples/phase3_vectors.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "phase4b2_succession",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/examples/phase4b2_succession.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "example"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "phase4b3a_carrier",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/examples/phase4b3a_carrier.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": false
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "core",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/tests/core.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        },
+        {
+          "kind": [
+            "test"
+          ],
+          "crate_types": [
+            "bin"
+          ],
+          "name": "policy_phase3",
+          "src_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/tests/policy_phase3.rs",
+          "edition": "2021",
+          "doc": false,
+          "doctest": false,
+          "test": true
+        }
+      ],
+      "features": {
+        "epb4-loopback-harness": [
+          "epb4-testnet"
+        ],
+        "epb4-regtest": [],
+        "epb4-testnet": [
+          "epb4-regtest"
+        ],
+        "epb5-rehearsal": [
+          "epb4-testnet"
+        ],
+        "epb6-candidate": [
+          "epb4-testnet"
+        ]
+      },
+      "manifest_path": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar/Cargo.toml",
+      "metadata": null,
+      "publish": [],
+      "authors": [],
+      "categories": [],
+      "keywords": [],
+      "readme": null,
+      "repository": null,
+      "homepage": null,
+      "documentation": null,
+      "edition": "2021",
+      "links": null,
+      "default_run": null,
+      "rust_version": null
+    }
+  ],
+  "workspace_members": [
+    "path+file://<LOCAL_PATH>/.cp49-assurance/epb-sidecar#0.1.0"
+  ],
+  "workspace_default_members": [
+    "path+file://<LOCAL_PATH>/.cp49-assurance/epb-sidecar#0.1.0"
+  ],
+  "resolve": null,
+  "target_directory": "<LOCAL_PATH>/.cp49-assurance/target",
+  "build_directory": "<LOCAL_PATH>/.cp49-assurance/target",
+  "version": 1,
+  "workspace_root": "<LOCAL_PATH>/.cp49-assurance/epb-sidecar",
+  "metadata": null
+}

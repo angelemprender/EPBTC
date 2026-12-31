@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "scope": "EPB private regtest migration experiment, not final network parameters",
+  "suites": [
+    {"id": 1, "rust_variant": "MlDsa", "algorithm": "ml-dsa-65", "pq_key_bytes": 1952, "pq_signature_bytes": 3309, "creation_start": 1, "creation_end_exclusive": 140},
+    {"id": 2, "rust_variant": "SlhDsa", "algorithm": "slh-dsa-shake-128f", "pq_key_bytes": 32, "pq_signature_bytes": 17088, "creation_start": 120, "creation_end_exclusive": 270},
+    {"id": 3, "rust_variant": "MlDsa87", "algorithm": "ml-dsa-87", "pq_key_bytes": 2592, "pq_signature_bytes": 4627, "creation_start": 250, "creation_end_exclusive": null}
+  ]
+}

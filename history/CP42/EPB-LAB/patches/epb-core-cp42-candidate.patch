@@ -1,0 +1,33 @@
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -3,6 +3,7 @@
+ // Distributed under the MIT software license, see the accompanying
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
++#include <pow.h>
+ #include <kernel/chainparams.h>
+ #include <epb/regtest_identity.hpp>
+ 
+@@ -633,12 +634,22 @@
+             throw std::runtime_error("EPBTC rehearsal genesis identity mismatch");
+         }
+ 
++#ifdef EPB_DEPLOYMENT_CANDIDATE
++        if (genesis.nBits != 0x1d00ffff || !CheckProofOfWork(genesis.GetHash(), genesis.nBits, consensus)) {
++            throw std::runtime_error("EPBTC candidate genesis PoW invalid");
++        }
++#endif
++
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+         // No DNS seeds in this private research chain.
+ 
+         fDefaultConsistencyChecks = true;
++#ifdef EPB_DEPLOYMENT_CANDIDATE
++        m_is_mockable_chain = false; // No mock time in candidate identity.
++#else
+         m_is_mockable_chain = true;
++#endif
+ 
+         m_assumeutxo_data.clear(); // No Bitcoin snapshots accepted in this chain.
+ 

@@ -1,0 +1,204 @@
+{
+  "implementation": "0.2.0",
+  "specification": "BPQA/1",
+  "signature_profiles": [
+    "sig.ed25519.v1",
+    "sig.dual.ed25519.ml-dsa-65.v1",
+    "sig.ml-dsa-65.v1",
+    "sig.slh-dsa-shake-128f.v1"
+  ],
+  "legacy_signature_survives_migration": true,
+  "dual_signature_requires_both_components": true,
+  "provider_replacement_preserves_existing_signatures": true,
+  "third_signature_module_works": true,
+  "classical_kem_roundtrip": true,
+  "pqc_kem_roundtrip": true,
+  "tampered_message_rejected": true,
+  "wrong_context_rejected": true,
+  "strict_policy_rejects_legacy": true,
+  "elapsed_ms": 46,
+  "audit": [
+    {
+      "sequence": 1,
+      "policy_revision": 1,
+      "action": "encapsulate",
+      "profile": "kem.dhkem-x25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 2,
+      "policy_revision": 1,
+      "action": "decapsulate",
+      "profile": "kem.dhkem-x25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 3,
+      "policy_revision": 1,
+      "action": "sign",
+      "profile": "sig.ed25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 4,
+      "policy_revision": 1,
+      "action": "verify",
+      "profile": "sig.ed25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 5,
+      "policy_revision": 2,
+      "action": "reload_policy",
+      "profile": null,
+      "outcome": "ok"
+    },
+    {
+      "sequence": 6,
+      "policy_revision": 2,
+      "action": "sign",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 7,
+      "policy_revision": 2,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 8,
+      "policy_revision": 2,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "verification_failed"
+    },
+    {
+      "sequence": 9,
+      "policy_revision": 2,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "verification_failed"
+    },
+    {
+      "sequence": 10,
+      "policy_revision": 2,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "verification_failed"
+    },
+    {
+      "sequence": 11,
+      "policy_revision": 3,
+      "action": "reload_policy",
+      "profile": null,
+      "outcome": "ok"
+    },
+    {
+      "sequence": 12,
+      "policy_revision": 3,
+      "action": "sign",
+      "profile": "sig.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 13,
+      "policy_revision": 3,
+      "action": "verify",
+      "profile": "sig.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 14,
+      "policy_revision": 3,
+      "action": "verify",
+      "profile": "sig.ed25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 15,
+      "policy_revision": 3,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 16,
+      "policy_revision": 3,
+      "action": "decapsulate",
+      "profile": "kem.dhkem-x25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 17,
+      "policy_revision": 3,
+      "action": "encapsulate",
+      "profile": "kem.ml-kem-768.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 18,
+      "policy_revision": 3,
+      "action": "decapsulate",
+      "profile": "kem.ml-kem-768.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 19,
+      "policy_revision": 3,
+      "action": "sign",
+      "profile": "sig.slh-dsa-shake-128f.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 20,
+      "policy_revision": 3,
+      "action": "verify",
+      "profile": "sig.slh-dsa-shake-128f.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 21,
+      "policy_revision": 4,
+      "action": "reload_policy",
+      "profile": null,
+      "outcome": "ok"
+    },
+    {
+      "sequence": 22,
+      "policy_revision": 4,
+      "action": "verify",
+      "profile": "sig.ed25519.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 23,
+      "policy_revision": 4,
+      "action": "verify",
+      "profile": "sig.dual.ed25519.ml-dsa-65.v1",
+      "outcome": "ok"
+    },
+    {
+      "sequence": 24,
+      "policy_revision": 5,
+      "action": "reload_policy",
+      "profile": null,
+      "outcome": "ok"
+    },
+    {
+      "sequence": 25,
+      "policy_revision": 5,
+      "action": "verify",
+      "profile": "sig.ed25519.v1",
+      "outcome": "policy_rejected"
+    },
+    {
+      "sequence": 26,
+      "policy_revision": 5,
+      "action": "verify",
+      "profile": "sig.ml-dsa-65.v1",
+      "outcome": "ok"
+    }
+  ]
+}

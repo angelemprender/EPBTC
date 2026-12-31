@@ -1,0 +1,131 @@
+{
+  "openssl": {
+    "returncode": 0,
+    "stdout": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\nbuilt on: Tue Dec  1 21:17:49 2026 UTC\nplatform: debian-amd64\noptions:  bn(64,64)\ncompiler: gcc -fPIC -pthread -m64 -Wa,--noexecstack -Wall -fzero-call-used-regs=used-gpr -Wa,--noexecstack -g -O2 -Werror=implicit-function-declaration -ffile-prefix-map=/build/reproducible-path/openssl-3.5.10=. -fstack-protector-strong -fstack-clash-protection -Wformat -Werror=format-security -fcf-protection -DOPENSSL_USE_NODELETE -DL_ENDIAN -DOPENSSL_PIC -DOPENSSL_BUILDING_OPENSSL -DZLIB -DZSTD -DNDEBUG -Wdate-time -D_FORTIFY_SOURCE=2\nOPENSSLDIR: \"/usr/lib/ssl\"\nENGINESDIR: \"/usr/lib/x86_64-linux-gnu/engines-3\"\nMODULESDIR: \"/usr/lib/x86_64-linux-gnu/ossl-modules\"\nSeeding source: os-specific\nCPUINFO: OPENSSL_ia32cap=0xfffa3203078bffff:0x00405fc6f1bf07ab:0x0000002020000010:0x0000000000000000:0x0000000000000000",
+    "stderr": ""
+  },
+  "scope": "public synthetic fixtures; one valid and two rejection cases per algorithm; not ACVP",
+  "checks": [
+    {
+      "algorithm": "Ed25519",
+      "cases": [
+        {
+          "case": "valid",
+          "expected_returncode": 0,
+          "status": "PASS",
+          "returncode": 0,
+          "stdout": "Signature Verified Successfully",
+          "stderr": ""
+        },
+        {
+          "case": "changed_message",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40075DC8E17F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ED25519 digest_verify:"
+        },
+        {
+          "case": "changed_signature",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40E7C7B6E27F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ED25519 digest_verify:"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "algorithm": "ML-DSA-65",
+      "cases": [
+        {
+          "case": "valid",
+          "expected_returncode": 0,
+          "status": "PASS",
+          "returncode": 0,
+          "stdout": "Signature Verified Successfully",
+          "stderr": ""
+        },
+        {
+          "case": "changed_message",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40B71E12B17F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ML-DSA-65 digest_verify:"
+        },
+        {
+          "case": "changed_signature",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40B7D939417F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ML-DSA-65 digest_verify:"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "cases": [
+        {
+          "case": "valid",
+          "expected_returncode": 0,
+          "status": "PASS",
+          "returncode": 0,
+          "stdout": "Signature Verified Successfully",
+          "stderr": ""
+        },
+        {
+          "case": "changed_message",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40E7B47FDA7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:SLH-DSA-SHAKE-128f digest_verify:OpenSSL SLH-DSA-SHAKE-128f implementation"
+        },
+        {
+          "case": "changed_signature",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "40878030E17F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:SLH-DSA-SHAKE-128f digest_verify:OpenSSL SLH-DSA-SHAKE-128f implementation"
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "cases": [
+        {
+          "case": "valid",
+          "expected_returncode": 0,
+          "status": "PASS",
+          "returncode": 0,
+          "stdout": "Signature Verified Successfully",
+          "stderr": ""
+        },
+        {
+          "case": "changed_message",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "4057FB9F737F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ML-DSA-87 digest_verify:"
+        },
+        {
+          "case": "changed_signature",
+          "expected_returncode": 1,
+          "status": "PASS",
+          "returncode": 1,
+          "stdout": "Signature Verification Failure",
+          "stderr": "4067185DBA7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:../crypto/evp/m_sigver.c:781:ML-DSA-87 digest_verify:"
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

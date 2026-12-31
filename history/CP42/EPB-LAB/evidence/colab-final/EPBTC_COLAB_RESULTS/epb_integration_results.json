@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-26T20:25:05.772951+00:00",
+  "tests": [
+    {
+      "test": "private EPB genesis / zero peers",
+      "status": "PASS",
+      "detail": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9"
+    },
+    {
+      "test": "actual C++ node ZMQ endpoint configured on loopback",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "actual Rust sidecar UNIX status socket 0600",
+      "status": "PASS",
+      "detail": "064e7f130910dea556bde4b02702880522b099f4ff01f64c3449761c6c527f11"
+    },
+    {
+      "test": "actual Merkle proof via UNIX IPC",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "real C++ RPC / Rust IPC reconciliation",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "ZMQ adapter subscription and actual UNIX refresh (no block event emitted)",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "actual Rust audit journal",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "no blocks generated, no mining",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "hybrid authorization executable valid / modified output rejected (not consensus)",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "not_production": true,
+  "no_mining": true
+}

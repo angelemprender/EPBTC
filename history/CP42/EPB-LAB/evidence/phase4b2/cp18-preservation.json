@@ -1,0 +1,11 @@
+{
+  "cp18_archive_sha256": "f5d597bbc7b218ad8afc1279e1a1e601d46bd3ed3176f57a5daabc2dc23ea24d",
+  "unchanged_prior_manifest_entries": 572,
+  "changed_prior_manifest_entries": [
+    "./README.md",
+    "./STATUS.md",
+    "./spec/phase4-roadmap.md"
+  ],
+  "core_and_sidecar_runtime_unchanged": true,
+  "ratification_and_coinbase_contract_unchanged": true
+}

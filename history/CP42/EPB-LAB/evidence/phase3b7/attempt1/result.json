@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "three_independent_nodes_two_authenticated_links_three_read_only_observers",
+      "status": "PASS"
+    },
+    {
+      "name": "three_observers_reconcile_missing_events_and_mature_history",
+      "status": "PASS"
+    },
+    {
+      "name": "natural_three_node_reorg_crosses_suite3_activation_observers_agree",
+      "status": "PASS"
+    },
+    {
+      "name": "original_migration_parent_child_reconfirmed_after_height_change",
+      "status": "PASS"
+    },
+    {
+      "name": "natural_reorg_crosses_retirement_evicts_old_creation_and_descendant_all_nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "three_suite_mixed_payment_miner_C_no_observer_dependency_then_observer_catches_up",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical_full_chain_monetary_audit_every_reward_fee_and_utxo_amount",
+      "status": "PASS"
+    },
+    {
+      "name": "original_bitcoin_private_regtest_distinct_genesis_and_bidirectional_block_rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_final_proofs_journals_and_verifychain_all_three_nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "clean_shutdown_all_nodes_observers_and_no_external_peers",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "binaries": {
+      "node": "2a722dcd3757508817dace6a201db4de452fc139400419ba60564a3ba8de9e98",
+      "worker": "d2fd82523da1c0f0cf55b466efeb83d684d379f89e3972a85da39a36a5a48285",
+      "tunnel": "c524ad28f04c5ac80c74d1a6187a3ba481331ad9a540ff5074fc9a9ef2ca79b1",
+      "observer_probe": "a3aae5b0e601343850d5a62687587b3c94bab05070c40764607de390683beffd"
+    },
+    "activation_reorg": {
+      "ancestor": 249,
+      "losing_tip": "3eec460f20a250300c5821d6caa61d9b2c253534853133a6709703f8be7ef91c",
+      "winning_tip": "3e5f738f2e121eadc223dfa385cef06fdf4698774ce87edc8b37d2574d0c00cc",
+      "resurrected_A": {
+        "1d762f5d4c2c6d60f27025685bf78ba9cd5b12852eec2cf24680e69f4d52a4b9": true,
+        "66d6a1b119e4974fe2d74c0e023fb68378c620f1f125a44ba3dd3cf4ec703d5b": true
+      },
+      "resurrected_B": {
+        "1d762f5d4c2c6d60f27025685bf78ba9cd5b12852eec2cf24680e69f4d52a4b9": true,
+        "66d6a1b119e4974fe2d74c0e023fb68378c620f1f125a44ba3dd3cf4ec703d5b": true
+      }
+    },
+    "separate_network": {
+      "stock_genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "epb_genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+      "stock_reject_epb_block": "prev-blk-not-found",
+      "epb_reject_stock_block": "prev-blk-not-found"
+    },
+    "retirement_reorg": {
+      "ancestor": 268,
+      "losing_tip": "23d7f924a5e5a5ecde44206b9f86a93bdec6afbd0f05ae68eca8ff8d7f04133e",
+      "winning_tip": "20e2745d5e55205c144655d9c62b710dde5e050d81e3a29bd06b1e1147fccc2c"
+    },
+    "final_height": 272,
+    "final_tip": "6e32394a0c77b521c9e85b5bc374fb783fee986cefc3000df9b8f3944b24b2c3",
+    "utxo_hash": "ed725f713f5dfa7b25e969b6972dfa215f27bae8a06aeec85161ff823e83d18e",
+    "utxos": 834,
+    "utxo_amount_polym": 2408640000000,
+    "observer_root": "e6e5aef3764d8b07f0e32da21cef60b969220eea256eb09e8694d6e52ce2ed35",
+    "journal_details": {
+      "A": {
+        "entries": 8,
+        "journal_head": "feea7168fb25eccdb64d4ea09634ec50ff55a2b271cefbc661da86c28eba366f"
+      },
+      "B": {
+        "entries": 8,
+        "journal_head": "feea7168fb25eccdb64d4ea09634ec50ff55a2b271cefbc661da86c28eba366f"
+      },
+      "C": {
+        "entries": 6,
+        "journal_head": "f7cc546fadbb73a9a4644584e51aa9becada606eeb3a35a8a2b540de33d4880a"
+      }
+    },
+    "proof_count_final": 24,
+    "monetary_totals_polym": {
+      "creator": 13586400000,
+      "custodian": 13586400000,
+      "initial": 1050000000000,
+      "fees": 100000,
+      "miner_total": 1331467300000,
+      "issuance": 2408640000000
+    },
+    "live_nodes": 3,
+    "authenticated_link_pairs": 2,
+    "no_public_peers": true,
+    "node_and_bridge_pids_unchanged": true,
+    "observer_transport": "parent-local framed stdio only; native UNIX/ZMQ unavailable here"
+  },
+  "not_production": true
+}

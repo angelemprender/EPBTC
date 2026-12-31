@@ -1,0 +1,135 @@
+--- a/src/chainparamsbase.cpp
++++ b/src/chainparamsbase.cpp
+@@ -6,6 +6,7 @@
+ #include <chainparamsbase.h>
+ 
+ #include <common/args.h>
++#include <epb/regtest_identity.hpp>
+ #include <tinyformat.h>
+ #include <util/chaintype.h>
+ 
+@@ -50,14 +51,14 @@
+     case ChainType::SIGNET:
+         return std::make_unique<CBaseChainParams>("signet", 38332);
+     case ChainType::REGTEST:
+-        return std::make_unique<CBaseChainParams>("epb-private-testnet-cp22", 29643);
++        return std::make_unique<CBaseChainParams>(epb4live::DATADIR, epb4live::RPC_PORT);
+     }
+     assert(false);
+ }
+ 
+ void SelectBaseParams(const ChainType chain)
+ {
+-    if (chain != ChainType::REGTEST) throw std::runtime_error("EPB LAB only: explicit -regtest and a private datadir are required");
++    if (chain != ChainType::REGTEST) throw std::runtime_error("EPBTC rehearsal only: explicit -chain=epbtc-candidate and a private datadir are required");
+     globalChainBaseParams = CreateBaseChainParams(chain);
+     gArgs.SelectConfigNetwork(ChainTypeToString(chain));
+ }
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -949,7 +949,7 @@
+ bool AppInitParameterInteraction(const ArgsManager& args)
+ {
+     const CChainParams& chainparams = Params();
+-    if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("CP22 is a private candidate only."));
++    if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("EPBTC 5C rehearsal only; no production network."));
+     // CP23: Core has no P2P listener and only a single Unix proxy.
+     const auto epb_proxies = args.GetArgs("-proxy");
+     if (epb_proxies.size() != 1 || !epb_proxies[0].starts_with("unix:/") ||
+@@ -1054,7 +1054,7 @@
+         g_local_services = ServiceFlags(g_local_services | NODE_COMPACT_FILTERS);
+     }
+ 
+-    if (chainparams.GetConsensus().epb_lab && args.GetIntArg("-prune", 0)) return InitError(Untranslated("CP22 private candidate requires all parent block data; pruning disabled."));
++    if (chainparams.GetConsensus().epb_lab && args.GetIntArg("-prune", 0)) return InitError(Untranslated("EPBTC 5C rehearsal requires all parent block data; pruning disabled."));
+     if (args.GetIntArg("-prune", 0)) {
+         if (args.GetBoolArg("-txindex", DEFAULT_TXINDEX))
+             return InitError(_("Prune mode is incompatible with -txindex."));
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -602,7 +602,7 @@
+         consensus.CSVHeight = 1;    // Pinned activation
+         consensus.SegwitHeight = 0; // Pinned activation
+         consensus.MinBIP9WarningHeight = 0;
+-        consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"};
++        consensus.powLimit = uint256{epb4live::POW_LIMIT};
+         consensus.nPowTargetTimespan = 14 * 24 * 60 * 60; // CP22 two-week target
+         consensus.nPowTargetSpacing = 10 * 60;
+         consensus.fPowAllowMinDifficultyBlocks = false;
+@@ -619,21 +619,19 @@
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+-        pchMessageStart[0] = 0xe7;
+-        pchMessageStart[1] = 0x50;
+-        pchMessageStart[2] = 0x43;
+-        pchMessageStart[3] = 0x22; // private CP22 wire identity
+-        nDefaultPort = 29644;
++        std::copy(epb4live::MAGIC.begin(), epb4live::MAGIC.end(), pchMessageStart.begin());
++        nDefaultPort = epb4live::P2P_PORT;
+         nPruneAfterHeight = 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+ 
+         (void)opts; // immutable private candidate profile
+ 
+-        genesis = CreateGenesisBlock(epb4live::TIMESTAMP, CScript() << OP_RETURN << ParseHex(epb4live::STATE), epb4live::TIME, epb4live::NONCE, 0x207fffff, 1, 0);
++        genesis = CreateGenesisBlock(epb4live::TIMESTAMP, CScript() << OP_RETURN << ParseHex(epb4live::STATE), epb4live::TIME, epb4live::NONCE, epb4live::BITS, 1, 0);
+         consensus.hashGenesisBlock = genesis.GetHash();
+-        assert(consensus.hashGenesisBlock == uint256{epb4live::GENESIS});
+-        assert(genesis.hashMerkleRoot == uint256{epb4live::MERKLE});
++        if (consensus.hashGenesisBlock != uint256{epb4live::GENESIS} || genesis.hashMerkleRoot != uint256{epb4live::MERKLE}) {
++            throw std::runtime_error("EPBTC rehearsal genesis identity mismatch");
++        }
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+@@ -650,13 +648,13 @@
+             .dTxRate = 0.001, // Set a non-zero rate to make it testable
+         };
+ 
+-        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,96);
+-        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,116);
+-        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,232);
+-        base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0xe9, 0xc4, 0x22};
+-        base58Prefixes[EXT_SECRET_KEY] = {0x04, 0xe9, 0xc4, 0x23};
+-
+-        bech32_hrp = "epbtest";
++        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,epb4live::BASE58_PUBKEY);
++        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,epb4live::BASE58_SCRIPT);
++        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,epb4live::BASE58_SECRET);
++        base58Prefixes[EXT_PUBLIC_KEY] = std::vector<unsigned char>(epb4live::EXT_PUB.begin(), epb4live::EXT_PUB.end());
++        base58Prefixes[EXT_SECRET_KEY] = std::vector<unsigned char>(epb4live::EXT_SECRET.begin(), epb4live::EXT_SECRET.end());
++
++        bech32_hrp = epb4live::HRP;
+ 
+         // Copied from Testnet4.
+         m_headers_sync_params = HeadersSyncParams{
+--- a/src/util/chaintype.cpp
++++ b/src/util/chaintype.cpp
+@@ -5,6 +5,7 @@
+ #include <util/chaintype.h>
+ 
+ #include <util/check.h>
++#include <epb/regtest_identity.hpp>
+ 
+ #include <optional>
+ #include <string>
+@@ -21,7 +22,7 @@
+     case ChainType::SIGNET:
+         return "signet";
+     case ChainType::REGTEST:
+-        return "regtest";
++        return epb4live::SELECTOR;
+     }
+     assert(false);
+ }
+@@ -36,7 +37,7 @@
+         return ChainType::TESTNET4;
+     } else if (chain == "signet") {
+         return ChainType::SIGNET;
+-    } else if (chain == "regtest") {
++    } else if (chain == epb4live::SELECTOR || chain == "regtest") {
+         return ChainType::REGTEST;
+     } else {
+         return std::nullopt;

@@ -1,0 +1,8 @@
+test_pages_and_live_language_change (__main__.GUI.test_pages_and_live_language_change) ... ok
+test_private_info_ui_confirmation_password (__main__.GUI.test_private_info_ui_confirmation_password) ... ok
+test_txt_import_dialog_autofills (__main__.GUI.test_txt_import_dialog_autofills) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 6.041s
+
+OK

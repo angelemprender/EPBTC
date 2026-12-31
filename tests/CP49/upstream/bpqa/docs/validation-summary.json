@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "format": "BPQA/1",
+  "rust_tests": {
+    "passed": 36,
+    "failed": 0
+  },
+  "independent_interop_checks": 10,
+  "json_schema_documents": 17,
+  "release_build": "passed",
+  "clippy": "passed",
+  "rustfmt": "passed",
+  "applications": [
+    "documents",
+    "updates"
+  ],
+  "demo_elapsed_ms": 46,
+  "external_audit": "not_performed"
+}

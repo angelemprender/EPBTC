@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "scope": "OFFLINE harness; not native network",
+  "expected_checks": 10,
+  "checks": [
+    {
+      "check": "01_carga_y_validacion_integridad_CP28_exacto",
+      "status": "PASS"
+    },
+    {
+      "check": "02_calculo_coinbase_h1_y_comision",
+      "status": "PASS"
+    },
+    {
+      "check": "03_serializacion_independiente_Wire_y_BTC",
+      "status": "PASS"
+    },
+    {
+      "check": "04_firmador_de_ensayo_y_serializacion_con_worker_real",
+      "status": "PASS"
+    },
+    {
+      "check": "05_alteracion_de_firma_detectada",
+      "status": "PASS"
+    },
+    {
+      "check": "06_integridad_rechaza_archivo_alterado",
+      "status": "PASS"
+    },
+    {
+      "check": "07_parametros_privados_del_lanzador_CP28",
+      "status": "PASS"
+    },
+    {
+      "check": "08_relay_requiere_verificar_reloj_real",
+      "status": "PASS"
+    },
+    {
+      "check": "09_reloj_real_restaurado_en_tres_nodos",
+      "status": "PASS"
+    },
+    {
+      "check": "10_diagnostico_de_relay_sin_ocultar_nodo_pendiente",
+      "status": "PASS"
+    }
+  ],
+  "error": null
+}

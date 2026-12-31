@@ -1,0 +1,11 @@
+test_automatic_txt_private_and_language_neutral (__main__.Correctivos.test_automatic_txt_private_and_language_neutral) ... ok
+test_language_preference_and_translation (__main__.Correctivos.test_language_preference_and_translation) ... ok
+test_legacy_migration_and_safe_export_if_txt_damaged (__main__.Correctivos.test_legacy_migration_and_safe_export_if_txt_damaged) ... ok
+test_private_keys_native_reconstruction_all_suites (__main__.Correctivos.test_private_keys_native_reconstruction_all_suites) ... ok
+test_recovery_txt_external_and_cross_language_native (__main__.Correctivos.test_recovery_txt_external_and_cross_language_native) ... ok
+test_wrong_password_tamper_and_watch_only (__main__.Correctivos.test_wrong_password_tamper_and_watch_only) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 14.776s
+
+OK

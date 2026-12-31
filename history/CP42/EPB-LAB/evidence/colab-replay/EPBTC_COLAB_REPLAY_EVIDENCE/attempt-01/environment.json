@@ -1,0 +1,10 @@
+{
+  "archive_sha256": "6c68cec58f964173dd3d7746c457dcd5293755b1ac1e972e450e115cdb55ef9a",
+  "fixture_sha256": "fe185b64ca6dbc1ceab1e78e33c339933bed1d260e5d9a2ccca163bf1360e685",
+  "exit": 1,
+  "kernel": "6.6.159+",
+  "python": "3.13.18",
+  "zmq": "27.0.2",
+  "utc": "2026-12-26T21:18:12.476446+00:00",
+  "no_mining": true
+}

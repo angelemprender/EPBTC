@@ -1,0 +1,11 @@
+{
+  "base_checkpoint": 16,
+  "base_archive_sha256": "d5f634e093dec8da238fbe41fa63fcef2cdf8c60e94c759ec3892f9442d9380e",
+  "verified_manifest_entries": 555,
+  "unchanged": 553,
+  "modified_documentation": [
+    "README.md",
+    "STATUS.md"
+  ],
+  "consensus_rust_cxx_changed": false
+}

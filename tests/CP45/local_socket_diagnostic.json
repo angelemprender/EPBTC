@@ -1,0 +1,10 @@
+{
+  "AF_UNIX": {
+    "status": "BLOCKED",
+    "errno": 1,
+    "message": "Operation not permitted"
+  },
+  "AF_INET": {
+    "status": "PASS"
+  }
+}

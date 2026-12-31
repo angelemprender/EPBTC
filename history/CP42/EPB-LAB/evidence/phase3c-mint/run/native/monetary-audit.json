@@ -1,0 +1,2735 @@
+{
+  "status": "PASS",
+  "blocks": [
+    {
+      "height": 1,
+      "block": "58ef9ab23bbc1e81fe5d723b4309289233a9e43159149c2ab9a9aee47e092dfa",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 1050000000000,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 1054995000000
+    },
+    {
+      "height": 2,
+      "block": "3d6292c8a661716df5a13033a454c8e0afa7bc1e2c275c234e74c0eeb7ff76cb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 3,
+      "block": "4e3fc53703b82a9497fd1c1cc48b3ff053a1c0d79c45ed461bd3f66ea293334c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 4,
+      "block": "06d17723b2c716fca7f671491150261c82e20e5779dea0f9a18960ae39e6b425",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 5,
+      "block": "6ae0046a655cdcfdb5db43c4d335da82b88709c77055d1bc88949017784d5b82",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 6,
+      "block": "496a07d74f4ba80c23e1bc9f10af1403eb382ec5aad51fa20e9dbf78668344fb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 7,
+      "block": "7e4ace0dd7dc443c0924f5794be84c7b5f9872d76cb3aba49b8eb340cc9c6505",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 8,
+      "block": "794dfb24b970b1b69b3897841f27b54d9e9c9f2a01614863b231b8abb43bd226",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 9,
+      "block": "5cfe4aac93c52dd0d7b19d24edb45f63ca4ec13a27d57ede6f148395522ea5cb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 10,
+      "block": "17a514cbb0249424b32c85db005874b77209055ab1cbd0c6be6ec318b35a4811",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 11,
+      "block": "0afef7e5cf107afd21facd79b0aa3b13f1eaf60b8ffe771f09a79ceecc2219ba",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 12,
+      "block": "7b5805184d6800c22c3f2fa4cca7f1bd4993e8a10708f732a0c008c7f31c8cea",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 13,
+      "block": "7a6c590e0ede220e255f5418c4dd41319bf86f6c403e5adced104228b1132172",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 14,
+      "block": "4a211fa372bfd41154fb9a92ad1c6a9626c7bb35eafddf498bfe13065a3a1468",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 15,
+      "block": "1a1c758d801ec13a6473f59a7605a4ce77f2f4a62d9b5fea8ba947fd3dc92e4b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 16,
+      "block": "7bed86192ea22089ca4a7b6fd3f6228f3a89f72aa2bdf2ec4df63df9edd83399",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 17,
+      "block": "019addf43deec1e1ccefbd83980d2c72f290a1265b9fea02b8ac5f06008398cc",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 18,
+      "block": "2a2434ebc9f02186346e02172413f7c38e9ce411197765fb907229bc8851f2dd",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 19,
+      "block": "34a0ee53b72f5590c2f3c730b0a518522a063edd30e8dbedcf67563d4ea715b1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 20,
+      "block": "3cfa0878c813260371f5264716c57783d8174ca5b0d23633c18c7aeda8d01f88",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 21,
+      "block": "55383a397a2018947d67c15e1bb693ddab8e8ee133315db0ee4a75e5254ee689",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 22,
+      "block": "2eb73e2cdae5f633aeb17a67642b35d6bad73260854bf8496c50dbb739b6f465",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 23,
+      "block": "1f49bed56320ff779ace51ddd13a8bf2016b4be6660845a2a3770a64b8a8f211",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 24,
+      "block": "21dfc42e944ac54e904f6c92f3e8218eb3cd62856f426c4e93b3950f2e60b8ef",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 25,
+      "block": "5ba0269521693d1b0a162cb15dff59a7fa7ee6ada9db9e03058d89cbf99cb10a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 26,
+      "block": "4d635de9bf3970ce1ac6abcd0c30f7bdd9a9490fef6c5ca0a674cfe67d16397f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 27,
+      "block": "0dc2ae70dd32e10b76bb18604f8a4373ae68f3fc7355978b603a1dfde030f0a1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 28,
+      "block": "61a84457d82a87e3411077771e99cc748f790e7917d3dc4845320e66859b1f52",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 29,
+      "block": "746bf8d132fa1b23fd77094434444a1904d190296a30b6aec44428c68ce6df57",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 30,
+      "block": "530300c3eaf6e9779f5a5dfe24d7644a3dc3f8c9e6ac72ce01cc22965bbb868c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 31,
+      "block": "02008f923c84244a5e6ce60550b7191ea6e7ff0278d105f1a5f1efa9e863e037",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 32,
+      "block": "5b15244cd14acef93b9b04668c8e07bd9ba785c60e9e13a6340c0312320ac83e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 33,
+      "block": "3107a0d8fa47f143854fffa2fa4973a541b8d4ca79caa37468373044a07d3c4f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 34,
+      "block": "1a2befe1f7162ec63a05a92ac9a45064f752b57f34577b4392d884198f60e3c8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 35,
+      "block": "0f9dcc4547c17aad5cbc278bfaf124d66b014c360aa3db299aa91ffe301a1f2d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 36,
+      "block": "374cbe2c7deed9096c8f4afd07eae8c88d05ad77e6ee3df5a75d20062cbc8c60",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 37,
+      "block": "3112a2a445a7c4c296ed0751ee70eded9e1ef09931a8414d7756971b4256eea8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 38,
+      "block": "64f3f2b30552027f0c863255342892386caaa1029b2bb891fdfe4f9f487581be",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 39,
+      "block": "71e4bd13ea9c788d917ba91dbcc45c61064cbed090232529cb81141e52705a91",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 40,
+      "block": "0ea8cf29ab25a5c57b33b9bf8b2173784d33353b35a894d445556ac1b9f656a6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 41,
+      "block": "3748059f1e626a036af279c6c9b3a6a1058c516988e0b8ec5c238ce7cbe3fba8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 42,
+      "block": "48a17c0042e8a0aec88a7181443f5e64de9dd1cfb7c36a3a8d21e998acf5a258",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 43,
+      "block": "6a0e0841464b396df4ff5bdbfdb0e0a3131f1332ab8f0c657a1ce2fba290802f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 44,
+      "block": "645350bc6c60e7d0bb2bc9c323daa44037de1ce49afb584c8d041158a30b8585",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 45,
+      "block": "6400245d567bfcc9f3b03db55c646a18e0cc7d3b4e5babd7ac5e402a6f69a468",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 46,
+      "block": "69cf2c682fb39087d54453882a6451f24f54120c9168b26084df695b01e83a18",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 47,
+      "block": "252cb62590883e7c8bb492b47f9614c160c5a0f6544bdac23186784b46203413",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 48,
+      "block": "206b67f0e498b3dd93baf6c13b7f0dda6196a40e08b73465db90796870217f4b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 49,
+      "block": "3754527fbc0ac9db775eaaf89683907fca8afe0f5b24a891781db4bb030e7d7c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 50,
+      "block": "7b38a88c6c54a0adfa417f5ac1ff4c89cecc6506121dec9f301d94c81b31a5b5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 51,
+      "block": "4c1a323be69ff96199bc6172a46cada8ae64936ca26a6fcec75690468a534f7d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 52,
+      "block": "7ecd36b9e9f8cbe6f58ac229c7616ec2331929b40beba8ca6de5fa1615baab07",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 53,
+      "block": "6fa5ac4116ea196d6f30ad5b73abe4963b811f8d04d04649d8ca37b44baa9783",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 54,
+      "block": "62fa59deadc07fb647d659eabbb378b36ae82a82056b0301b380f11848b05286",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 55,
+      "block": "73a9827312f868c78ee94b2ac207c482fed84e5061131569e69c0f6f86ef2f17",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 56,
+      "block": "7934fa971309f41ceb1446dd1f77c59c55e023e9ae1e6d8e68a55ac652123da5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 57,
+      "block": "5532e334755c4e3df8cacddc52b618a9d47cfb49e20b20c5f18985e2cddda05e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 58,
+      "block": "4434e4535749b072ce6bb5006c4dd39eff9adea7efd91ac01c72a8bfcc7931af",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 59,
+      "block": "174da0609b2336f900673be7a485a44af7e7193e3939b8d59598af6ff16b7190",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 60,
+      "block": "2d52ad39aac16793636f5c2d4716435cb70b5481a52102180ecbdabf5a45f4eb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 61,
+      "block": "727eedce459e34eb485f4d8b31ca13a8b0a6656f66da3508954d80e2a4c97005",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 62,
+      "block": "6beb982ec3138ff87cb620c8d8b0ddefe989bd075fcf9faba9263d443dbbc3da",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 63,
+      "block": "7b4b657ff4abf52640b43cda66bf9214781c8c5fcf434343830948fcc5acf241",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 64,
+      "block": "6d1fcb1a116c7ad5df7ddaf92741ef679dbf24da89aced8921ae7233a21676e0",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 65,
+      "block": "2eba14c2afc2728b8cd628c53035abd0a8fad1ced05cb173408fec85cb871ea7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 66,
+      "block": "13df375bfd14a7a78b03f3a0f94a35b61b81d930dcb44cb7e4ec6a40dd671884",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 67,
+      "block": "306248277d2edb1a38493a1beae380710238184949322f9c4501cf53b1083ab1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 68,
+      "block": "12987e1062122a2cb2723175c8beff20914277a055a369e138a51ee20691b083",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 69,
+      "block": "5fee7cf698135c82f8727e59515c95851985c221d04fc781415bd2c383814c11",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 70,
+      "block": "7beb7fc4c365471c588302d68c8b9d7bf24d389a68087eda3ea069ee0ed0af6e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 71,
+      "block": "0630c869bf2e1748651101951d99b70e1483fab816e5f168fcaf4740792e926f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 72,
+      "block": "53252e091205ac5b4a5bc14c0f3587e69971d5972b9e35357e68862dfd7020e8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 73,
+      "block": "205f99a4c8b2f1f584d79277a48a06cb891509526849b36e19f3289aa0f1ec93",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 74,
+      "block": "64f88a450991c7132c6a93ceeb8aef2766ffd86875bd96f320c0a7d0bb195dd2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 75,
+      "block": "196693c6316db6d73513ae186695c2fb018fb8cc08cb464476516b66b1bf9262",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 76,
+      "block": "7cb03ae93b47885ca83ba2a2b29457678145fac530bdd212b4d83b663b4b8873",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 77,
+      "block": "27faade4bab7eb9c0dcfeb7598ffcdc4bafd9dd5be800904300da88bf00bcd2f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 78,
+      "block": "51d574b55d7a84ec3e1a13243620c61636906a19dff40c691dd9417b703a580e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 79,
+      "block": "30c8cca8c39358b449dcb2e38a546c14d25a0ae8cfbae57ebc4739ec32e134b6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 80,
+      "block": "4f8f15aab34f53b39149722b41848822f6a17085fb7d95f4ddd8103e2a18a3fc",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 81,
+      "block": "6616c04cdda2e6b842fc194994852130733b18cf90681a1058b5fc1a91247627",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 82,
+      "block": "137e8e7f48637aef902f87aeaf7a7515a0567b2237a2f9aae4393db19f4b495c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 83,
+      "block": "5eca4210764d1147ac241ec06a2bce13352d7666ce25e588218e1ae20253d2da",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 84,
+      "block": "4003b60334ca5c1376adae1c5582549679565ced73a9e26753d80c10bdd9eeca",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 85,
+      "block": "6965bc61d7f545986c13e710d7ef98a8e7134cb4683670af5196b7b5180e4d20",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 86,
+      "block": "5c21e38a47dc4c6ca5ffb8c5b4b33cd58b9a067764539c052bf64af698a24a48",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 87,
+      "block": "7c5e71c82c3b847d240ccd96220a69ab2d4b8079ea32a8836b992fa60205ad95",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 88,
+      "block": "576ebed379bb306714fdb4ed522f6effafd9b76f5ac95a8ded27bbf8b5d94275",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 89,
+      "block": "17cd46d947e27578d1d6ac1f133275b6de67c8e8d6026291e5dc8938cd572de5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 90,
+      "block": "36a6db729c9973e00b67c94d818d6c6a5bb623e751360f67fd5b8002fc10f7a6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 91,
+      "block": "516edd081e8b5244a4b321cf8a042e4a72d21811142448ff7a6ddc1cf2b1b3e7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 92,
+      "block": "60316aa41f5f624a02d2653c5e8ea05211ff5b93944a2212e5682f348298aea0",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 93,
+      "block": "77e11d92b2566ceda9996f47d196db1eb48851ee5da706e5adb54c5e3ce7456c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 94,
+      "block": "34991346ed1c35946f88562d4c356479be4a8d1efa3b943ad29a81bf82583c15",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 95,
+      "block": "6db6420d9e4776ee0738f3f03e72fbea642a6d0a2caec9bd05019c79996ec849",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 96,
+      "block": "607c0fb5fa63f6c429cf597e1d36269bc35f4609b849d41094e8953f01c0e0a2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 97,
+      "block": "7bb94de6c480fecda8a1d1149185585ae628b1d7c25cc05b874b191b791a0d6c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 98,
+      "block": "6facf956b4be6988c88c3b9727d3140f4861c2224315566cdd9e13e4421a2e5a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 99,
+      "block": "508795fbdf090571b21b55279fd7148ace9e78fe041cc6092f6db9783ce31f6d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 100,
+      "block": "3ed1183f87645bb028daffcb93b7083b7e37f00cf1319d8680ee063fede22d2c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 101,
+      "block": "4f7f250c23b1222c425ff61de0b5221f1bbd22615f492070fb1049cdd03640c1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 102,
+      "block": "38edcccf627a0f2c552423f790d5ae0ff0a685b8f6e6fa9e165638c6e83b12cb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 103,
+      "block": "61f838142da1800e49b2345a6b9c137f98ab203567bd8b6b7f4bff16daba6378",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 104,
+      "block": "5fc8149ce9322c17108996f581c2d5c4272f37fe17ecb545e3db816518e75e9f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 105,
+      "block": "2d3e0249f48fd6cd2a5e1968b5c39c10ce12d072e942f44714c2a0817a17fcca",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 106,
+      "block": "282afdad864e8e00a849f05d8b50d6569973e952913b8f2b56999a6ed53f3e60",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 107,
+      "block": "3533c91712f45d95e3554207010252eac9d384ee9d754c5fce9a986b1a56dd5e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 108,
+      "block": "1c80d9156eb5398e52838a9b5e08e2d4dd3404d5742ac59c841f6563494e3684",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 109,
+      "block": "3c6cb6899c3efab7cbee9ec6c1301125e00916c832564374358db9fa158ca7ca",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 110,
+      "block": "6b5ebbd06892cbc12f8ee0dbc1cb7f0a798f5d878e4d672d3ed8ac04d89eef7d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 111,
+      "block": "0d07d29a6351aad4effe9859fec8874cc8317902868ce39cd0432e7d9d99b136",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 112,
+      "block": "00ad7d0c659a69370ef46195ddddfc23fd0bc9816f5493296ded1469b448b93c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 113,
+      "block": "429bda346139f3014abfbcfc5281fa210953cfd0239bfe937b1b8b3d8cd94130",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 114,
+      "block": "67e69ab50478e79a8b782bd92ccbd68b8d3e875e4f7ffa84effe274453ba4cd2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 115,
+      "block": "3cd4bf9dad64e092cb719b13cd77cf5aaac7d9ea1e745d4128e8cf2d50b9315f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 116,
+      "block": "267764651ccbba92017390b093fb2507af6bc64824aef0ce992a8b508da793ba",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 117,
+      "block": "4ecddbfabb871e1b863548d422d665eecba44c1db8eae87c84669483b5d155b1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 118,
+      "block": "148fe033cb46fdcfa0fd99cfe5a75275c21616c49d76dc4a55471d269098f38e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 119,
+      "block": "649057d56a66c3c47786113fd593d38833a0b3e5ac85cf8f9f2015c2b5dd388b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 120,
+      "block": "5a57ca49d58d15ed11a84994826f0d52c0f9e07e7969d2ad83c5ff27e6752045",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 121,
+      "block": "187e371cb2719551d4f95176824cc6d66b8b45205647b16638ded61296ebb8eb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 122,
+      "block": "019ffe9cf888adc59d7ba7bfd804a6b3170e24628e1b48406ca508e2d71c7526",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 123,
+      "block": "7325fcc8453859eaa1e4ebe506ce6cfda1b73f18fafc99f8ffcb93e96bced624",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 124,
+      "block": "7571c704b7653b2b485492ba2acec065e5946edfc695f2ddcd5abb2e8662702d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 125,
+      "block": "725251c609d695b07f62ce57c83581b45ebcdc18a2d76c0a20944201a80319ce",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 126,
+      "block": "4696650b4cd168d702b9ac961242688f7e570e88e78d63d56512ba2e64b352e2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 127,
+      "block": "785ab8e5074d9baefc1210d5e63bf9a3e2d6691192e1726146cb54490bedc32a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 128,
+      "block": "41d386182b2e178f8935b568eb76bbe2ce55e06fd3dcf3f45ddf9422e2a3801c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 129,
+      "block": "59e5506c0508eb6af4b31cb937d7935f7ca30c3bf6696ebee44d208e77b2c597",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 130,
+      "block": "6f5a3d65bf1fea454f9e9feb5932c775ad481847b4d942add7ffbdc805be0262",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 131,
+      "block": "0bded8b010bf39fe5ba7d05e218ea2b6e87d6e57f9a4a44f19f24d3afcbe1d3b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 132,
+      "block": "3ef5af962100a080a351f253e00fbb5c22b2faeaa791fa72896a5856a5b30e67",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 133,
+      "block": "287b7332df67e24f45c254dc960d56604a82821f4b4a32d0a31ab2919bc3e367",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 134,
+      "block": "60330f79fa7e409589df26ee5b1b2742670d0ede4e9f35b2d3fc76b598a8f262",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 135,
+      "block": "720a09a49f8d33741c8ad302d462fd120b99848a394842ea72988312a26d65eb",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 136,
+      "block": "4729bd5e1e8048c738b38a64d0e1d30524a92aa2420bc2b91dc64fe7c683eef7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 137,
+      "block": "7d609041b09ced91b6491e3c023fcd551149b1e85a570bafa0be2709fa237b59",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 138,
+      "block": "1930b9dee2e3a5f89b6438f3a239c94eb1c8bdef9ceb0d1fb7ea85c46a324d46",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 139,
+      "block": "0493979618f5995346dcb8af0bfbacabb731eb301bf9fb0dc35eadb6b8cc7932",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 140,
+      "block": "357c8e6f27e4374fe718f948a4abbd8d8c70af04b461552ab7858744f0805567",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 141,
+      "block": "318e32271ae959021f6898c8c44814ddb2e606c1c314f9be64ecae6c279989b2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 142,
+      "block": "73fec49e04dd37b3c3c140a5268c99bc821baeba7a654ddbd55be8ea01d7bebf",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 143,
+      "block": "1239d583c311d44263081d9addd6be403a9388e36c4afc116a0dd4dd611fa86d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 144,
+      "block": "02e2a67622075d2812c4f1131305d55986d509c1b0ce8401424318c8a05d8cb7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 145,
+      "block": "65ffffc9cb08f193370af5cb0847942e47b47b595eac0fcfc1f58272d5627bfd",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 146,
+      "block": "7bc5c3e6bf2c6d809541b4cb9d0e640e003a84988b4cb387f798d9a031890df5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 147,
+      "block": "55e9dd7330a5003872b8191ff901afe9ece5cb4a8aea30d279d879bfbf9ef916",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 148,
+      "block": "4fc39110bc490b351418ff5a1a0b426e60508774d270f15835dde3eebea7c1ca",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 149,
+      "block": "61a9af20bd6db48ba7468c10ebf5b65a0857dc36d237f3b3ce9bca9479cb3af0",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 150,
+      "block": "37e373c2e912b916025aaab2a8f293eddcfb1e8f2ce3a08a0db0c9aa05298c76",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 151,
+      "block": "60e54c8a05dbe15f8eff14041fa723c79db6a2ae7a88f7f0e0c43edb539e8f70",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 152,
+      "block": "69c6f75a09e5fc9e3670d92aaf3482db45a4dd980723f54146b6c28d4157a55a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 153,
+      "block": "34ce6ddb0eafa83c6d439bafe1ca7d4f63a658ff541a0faa4529608877665377",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 154,
+      "block": "5ed9a977e9628b9c3d0441eb7f69c8f3a1618bb85360dc622046f39a64207232",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 155,
+      "block": "049635f74b2cc05f4b8ba13d8f0ac676e04b99e3f1b8472a37ed6ec9a9097232",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 156,
+      "block": "35cdaec357ba38791d46ea89f2637128372dd55556c51ac20d4bda5137e7eaf1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 157,
+      "block": "386f051330f94f7bc580c357714ee6cd9f0954ca3a4cc0ab81d86d540607864c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 158,
+      "block": "15add19a5232ba971d562575b3878fc9cf641634a4a3be9ae2b1f607f8baf751",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 159,
+      "block": "38e1335cea234430568acd533bfe4cd4c26c4e607620a009e65dfa0269f169c8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 160,
+      "block": "456f559fcb66929595abff88863ee9f579707c94a2855db452ef8abb40e537ac",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 161,
+      "block": "7a79a1d3cf69bd60d198b79ecc62242d3f06feb8df26a80921b35a9a3c159d3e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 162,
+      "block": "18363b6def2c1462955e42db6fc75b228a3e370e7c3f70b53137a3e8592b8698",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 163,
+      "block": "0edbd0385e98bc22820dfd3c91be2613602f182d58769c31b5271be856801135",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 164,
+      "block": "0d05b78c7fb4580e3154cf639d077f610ba1a3062a59e3c160e2db3ca376235c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 165,
+      "block": "31b9a205836197eca73058bbbc201c7d7b81d627ff550d1afc5251473ea7fc94",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 166,
+      "block": "7877be5502b54f468db5d10aaf57b6737229a30cfc605745c81feac0b2981090",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 167,
+      "block": "3325dfb2cfc3e689a84b184606e6db367a196e1f82ee3d321199de28c5b282ef",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 168,
+      "block": "0c361fe173e45e174f2155f2463d9744e8067bc1de13f0bcd3b819d58f6764a5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 169,
+      "block": "3543e9282eac3d7d6ffbe345ea8d8297b1c6163ed9a09928de4f22b464e2a5d6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 170,
+      "block": "1e885d8eb53cb2b79f66da0ab6182b363d5f8b5712f447201d5321ade46cc7b2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 171,
+      "block": "6857d114421749e74656cc335f5dd719804eaa737e1e77c01bad0a9d76e94955",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 172,
+      "block": "6940f95939c01e5aecc5dfba16f43760192a2b99e220e99d178a67b350dc217b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 173,
+      "block": "38bd24464c9b1746c1ea34a7e35da553ec21345ebd287db68948e7de2b3223c5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 174,
+      "block": "10679103ec680f607cf3d10f8d0ff1586fb2c5ee36ff7c2011ba07d00440c91e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 175,
+      "block": "6a27c991fbf1c3a614607e24a4058054927097a400c23c0f68bc1d9d0999bf9e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 176,
+      "block": "49adc345646678af083d7e1e79620851f73297fc24de22c94c900f7d17adc360",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 177,
+      "block": "3367c2b9a48fd76daddefb1b74625d6df482ea2850f402570e867bb9c0062296",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 178,
+      "block": "03f018c7bd603bc7685533042a7a41e662a0472175f65ab66b1690d1a4868fe4",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 179,
+      "block": "142fcd2576c53c682c615e0134d0c7d2ca172f9894c0f031c607f732cf027d65",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 180,
+      "block": "15603b235381645019fa1988136529647dd59281f6512c1a76ebbaab72089614",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 181,
+      "block": "6507ae69d62a0b147fd887ad49743f1183b821ea912a7a4e77a269abe3abc9a1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 182,
+      "block": "475f0251e186eb9e9a5c60002d039a113f4bc113ae9863dfa6f26662b376cdc4",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 183,
+      "block": "5f2eeb166ae4e76ceb57c12d54eec33fbefaaec3b91104663494569406f0fc7b",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 184,
+      "block": "05e85304a47863ce5efce5d711d46c8314336aad3404a813c1eed51938d942b9",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 185,
+      "block": "7bc5fdf67d35d6c4ac3d15c893502a10d12b46e077efad37d08f3f1f5e47223e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 186,
+      "block": "78ae623effb4c414dcf8d59310df06ef2d18d497799085734ca1cac7af13984a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 187,
+      "block": "551a7b437386f4cc81642f858d8aec3fbec6cbeaedaee3b1e7275081ca594957",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 188,
+      "block": "187ac431a1762624a7dabd7f1557c9bf702222fe00e58150cc9a2446cb109881",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 189,
+      "block": "6a1f7416a37d3ef9a34603b4f4c367a7ae53c6cf2613596543bae9ef04b31890",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 190,
+      "block": "6aa1f35606b372a2a3398997d108fc22829bc0f21a6259d802ca259d861dcd3c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 191,
+      "block": "2fda6dc007b289a0e1a05ed0e5d62c62c768fa9df32284fb926c61c91a0152a7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 192,
+      "block": "70bec0bf735b5098242dbdf97580e59a329fa58bf294b25eb55ebd7bac35d929",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 193,
+      "block": "4ab9fe9cd16e4d91021c23783b196f428332ac3a469223cd5261c4ef77364854",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 194,
+      "block": "71932f03f0dfbb2994fb790c87554d7b9ebd38320189a37d0563ca94755952ca",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 195,
+      "block": "54ab78d446fa11745f34a43adbf457908c060896427faf2e4c0489c2b855ac7c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 196,
+      "block": "2960ef527aeb969e26570406b029f8d75b16ef23cd3d3990c70dc2862949a9b1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 197,
+      "block": "11d6469a8bfc43a572d1de85619b598c4e8bf9047cd904cf958c14ff457fe6c2",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 198,
+      "block": "53efe1095d12599e011a7e105a19c31624fa22bbdb6b77b96a1fa721f4fcd5b6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 199,
+      "block": "7b459d1547205b197f6c5d2fdb9c5750f0967b971ffbe1ef19c082b170631587",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 200,
+      "block": "70b8d4cd344d596e98e78c08438b94b1cd7b920c78e75b56c117360caacd1ec3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 201,
+      "block": "68228684f81116c8d3016c8d8f3ed9c6b9e02ca8a71173e559cfb19ca2cb66cd",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 202,
+      "block": "3989016cddfcc3e3179886d6577ddf83bafd8a16340021de87c0981bcf46ebd1",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 203,
+      "block": "6990a2db67c18aa93092d8325d13920b73194e71c7784e839837a98b51fdbdc8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 204,
+      "block": "002ba92500db729c4b2d546131c3e6dbcd3f27e6785e1561b4a6cfcbc826f629",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 205,
+      "block": "341bb42d247c277b89ad3660bb4cbc717a38d20361e47ac164f33147b6201dcc",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 206,
+      "block": "321689c9c6427262ea0070c9dd359bc26888360c56fd1a086cd4a98be5a2c0d7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 207,
+      "block": "23e5218831a3ba411433e22f481382e18276201a91968fd5fadfb185a8d8011d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 208,
+      "block": "13870302a271b16eb91bad5aa8585d5ba1f1c9fa92967dfa96fae6226cb63a9f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 209,
+      "block": "737c0de803c82ecd8838d700714ae81d01c3701e729c215f4b14cfb800287c10",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 210,
+      "block": "7d3297da255dff64a0f0e35fc5c6fa583b69f7742649807d976976c446e9bd06",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 211,
+      "block": "03a7c40684c8402c754420c449eb64eddf6e06c379403af14c76ea5b834e1263",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 212,
+      "block": "3fd4f96d97259215e6c4ca28d48303ad5db30c36f35cd812d1ce4ead156fe45d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 213,
+      "block": "448a8c57b432a679b4b45a6a145a1385a9daa27c86adf37a69cc40b026560732",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 214,
+      "block": "724260bc305b47a7f52649993a628f2d66562c14d00362f08387aa9da41238ef",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 215,
+      "block": "6fb19bd2df67fae8574fa661c13617486447eb5dabcf634d55e4400a0cd4e035",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 216,
+      "block": "0a5fb55bdecfaebc32d0301f254a7216ccef576fcd05ed7705ec2bfdb43d04e4",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 217,
+      "block": "165ab2eb2b45ffc3db960685bd6861eebbe34ca4ade1d1cdf20f10562b8abee5",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 218,
+      "block": "3771a0d7a2f1b1e5d86d5b1d7de0f877e2be5616e2634697b4551f48016c47fd",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 219,
+      "block": "6454d7e675f7a5660c8509555691e600a3519d75f31e1cfca033137ed334230f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 220,
+      "block": "41371ad11112d53ab4de58480bfd3980474ec2c49e376fd4a8a5ede2893d4ea8",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 221,
+      "block": "32bc24f3b83c33dc410f283ade800787d1fd90dfacc4bf6a13103fdb538f642f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 222,
+      "block": "62af8f3208db2940c5638cf121302bcd2b0eb7a38ef1e2040af570a8aaf754d3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 223,
+      "block": "2714d2cc298322a8c02b9530f435463ce77dc400924321e75b45dd788ffbf746",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 224,
+      "block": "6557acb6187c7afa49a0932c492ee3ebb2e8199e9e735d6b39e5c302031da738",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 225,
+      "block": "5c398f86984381b9b83e9fc7145fd7b5c79c2feda3bee4f81f1f4f3f732692d0",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 226,
+      "block": "21461f7e4e7119c14eef444704ace9c1d42c9dd1d675a769f62f22b88154887c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 227,
+      "block": "05cae1a244d1fb47127ad742d964046986d9e3594ca9b586fcb6ed2ec14390f4",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 228,
+      "block": "3278e8a27be3e259340d7dc28e574a99e319090f0a1ea16826ab7e83d685bf89",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 229,
+      "block": "7ffdcb7fe77ef31a284236815f411260ee1bbf402a5ab50d168cab423a70d5d4",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 230,
+      "block": "14e7fc40189a642bd2623f551aa55cd387b1a57e69dcd4afaae9677bcc1ef875",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 231,
+      "block": "27846641522df1919a8d2406d0c5458ca01ae7d08a7f54fb85594362855b7782",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 232,
+      "block": "39f7031e0fdd6a7a824839df6dbc1e009970b116bf30187d62e4e80ce25b048c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 233,
+      "block": "7f6d89729f3f70d467c96f10ed6c7e9869511213487f70f07dd7c7af870db448",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 234,
+      "block": "602da1480819f2f4f9a0f464b00debba3182d395ee319380cd95f253c6eb9e7f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 235,
+      "block": "50bc157020765d3387d62e55d7652d86deaae9a32d583b8317b669abf4cbeec3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 236,
+      "block": "4c671bc4a958a5d693796273e8693a7aa119d1243e655f8f32d306b8daac9ff7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 237,
+      "block": "647e47f8bee5576fae4d5dc8393df939e998e59697dd9a67f29a56d05ce044b7",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 238,
+      "block": "4294c969d0a36e3a813aa05677969b6bfced64027243e94c096aa263a0a95c72",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 239,
+      "block": "29b14e100ff7aa5cf36daf8030f0d526cab8b9ceb5a087a4fc643bdbdf11e207",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 240,
+      "block": "0e5336a3549540fdb3744056ea68dbba1c3e8533bb296feb90f888e579b01d0e",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 241,
+      "block": "5f2d573e0f583ec933edfea5cf2cecfb08e63cfbf8ff2ad278aef95c9b947a77",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 242,
+      "block": "66906bdd5282f3bfe55670d3c69b5aa134320121686071a580a33e0d4194ca8c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 243,
+      "block": "6e4f09f0d89df500b2b901403c9b28ddc2a9631b32923acba56b16e8ffdb37cc",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 244,
+      "block": "50db523acc8e48431a29b17d1d536744840d227bed4b829c2ac0d0961e785619",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 245,
+      "block": "0dc9491e9e901d98d685d0bec4ef16fcffc2e45a20b27a241856d17ac4e2b3b6",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 246,
+      "block": "1f3d643b466dfbc2beff38b1c6407aad8b262be002d9597893e11d10ef138e3f",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 247,
+      "block": "2161793cd8e2ec65539f9d4f0a838023e78ad357787b446576f6a4a5c7ca2f2a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 248,
+      "block": "7ccaad5fac4ac0afc90d51c86409595cb0a408656d552e6724274889262d7a88",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 249,
+      "block": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 250,
+      "block": "212903d50a4a95bcfad146e6af037451555bad24d1b6616c1a7ff03196c1cb50",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 251,
+      "block": "1a64a61f6e8c1154d666487563c955fde0214a4a1506ef36b6e2afb4fe544000",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 252,
+      "block": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 253,
+      "block": "2ea1520d58bf9542cb64533817a207926f53865ef077cc7c679b31d616b5e55a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 30000,
+      "miner_total": 4895130000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 254,
+      "block": "0a5e3c1fb3ee6a823abb92a53e8059954d7c7b2c0fbb9296895c6ba48e209983",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 255,
+      "block": "5a8f452b5d75ae8c33d9fd670765ac0f4a95987ba070ab64e8abde3e0b1f824d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 256,
+      "block": "566ab6af585eab9e7d2bb10856a0fa3cc814446c8d5a4adc9879668c05a2017c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 257,
+      "block": "26be65306f08c42ed1ee974f4a16a7179c1f066491626b32030e089cf3eb282a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 258,
+      "block": "337d27361a25c1f271de4f68ee383596fc46ae9c6398149bd5b024e158532a8d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 259,
+      "block": "202e95f53972f3a1ce9d3313339950b68d4a900fc8eb663973a4aac47c47d0cc",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 260,
+      "block": "1e639d9f15f8ba5068a0dd4e9ebaccaec2132f617c2702af8147d187a3d55d6a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 261,
+      "block": "75d7872052f0640470a89425a0e742e77cb27388f517e073579d386837a1631c",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 262,
+      "block": "146cb80c8893c98377481673d1a86ddaeeb540bb1a9f8852d34c2a5d2b220d9a",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 263,
+      "block": "17b00d53831b24c0235a6d1e62f80301b11a099a686482728b1aca55294736b3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 264,
+      "block": "35227e7c7590ed4367e27be8a5bcca07fbc3c540a1478db5e6453fe02b8c9b86",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 265,
+      "block": "37c39153a3855d169278297baa50d2599d650259d583698dd50c50781c7569a3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 266,
+      "block": "5dba0cb7041fe448916f13c90285f1301cd52f694a69d35a6a6c7ceecdd1c4c3",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 267,
+      "block": "31e045763590deab2b08237817b9683183b3eeebbfb4a6dda45fd85e3ec1ac9d",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 268,
+      "block": "011f3f0ad01eb59789c6f96b731397a64c8ee9043274b9922ea8d7d7844ac492",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 269,
+      "block": "179da8292a03ce16d3550fb29d2e4b4c17123176515bf3cb105eb6c463d92bcd",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 270,
+      "block": "659c0d3c26c558b9c362f6fc4495e3682fbd294da52b4bc8c94f8da3f7924ca0",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 271,
+      "block": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 0,
+      "miner_total": 4895100000,
+      "issuance": 4995000000
+    },
+    {
+      "height": 272,
+      "block": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+      "creator": 49950000,
+      "custodian": 49950000,
+      "initial": 0,
+      "fees": 70000,
+      "miner_total": 4895170000,
+      "issuance": 4995000000
+    }
+  ],
+  "totals_polym": {
+    "creator": 13586400000,
+    "custodian": 13586400000,
+    "initial": 1050000000000,
+    "fees": 100000,
+    "miner_total": 1331467300000,
+    "issuance": 2408640000000
+  },
+  "utxos": 834,
+  "utxo_amount_polym": 2408640000000
+}

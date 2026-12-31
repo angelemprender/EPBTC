@@ -1,0 +1,17 @@
+# Operator-local data only; never commit secrets or working runtime state.
+*.gpg
+*.kdbx
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+wallet.dat
+**/.cookie
+**/chainstate/
+**/blocks/
+**/identities/
+**/recovery/
+**/__pycache__/
+**/target/

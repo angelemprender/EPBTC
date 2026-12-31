@@ -1,0 +1,54 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "check": "new_genesis_both_nodes",
+      "status": "PASS",
+      "genesis": "11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399"
+    },
+    {
+      "check": "first_mined_coinbase_exact_initial_and_roles",
+      "status": "PASS",
+      "height": 1
+    },
+    {
+      "check": "immature_coinbase_rejected_by_consensus",
+      "status": "PASS"
+    },
+    {
+      "check": "invalid_transition_payment_signature_missing_carrier_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "worker_absence_stops_node_then_same_valid_block_recovers",
+      "status": "PASS",
+      "rpc_result": "{'error': 'error code: -25\\nerror message:\\nEPB parent state or succession verifier unavailable', 'exit': 25}"
+    },
+    {
+      "check": "next_mined_block_new_custodian",
+      "status": "PASS"
+    },
+    {
+      "check": "natural_more_work_reorg_restores_old_custodian",
+      "status": "PASS",
+      "height": 4
+    },
+    {
+      "check": "orphaned_action_replay_wrong_parent_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "new_branch_designation_and_new_reward",
+      "status": "PASS"
+    },
+    {
+      "check": "authority_rotation_preserves_reward",
+      "status": "PASS"
+    },
+    {
+      "check": "rotated_authority_can_designate",
+      "status": "PASS"
+    }
+  ],
+  "error": "JSONDecodeError('Extra data: line 1 column 3 (char 2)')"
+}

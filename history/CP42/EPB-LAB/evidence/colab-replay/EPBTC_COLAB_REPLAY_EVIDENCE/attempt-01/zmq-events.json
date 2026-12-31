@@ -1,0 +1,80 @@
+[
+  {
+    "node": "A",
+    "topic": "sequence",
+    "hash": "71080d7cc5a0e6c19aa10b7dc1020bd046998f9355e00869db0f381a92b936c7",
+    "sequence": 1,
+    "kind": "C"
+  },
+  {
+    "node": "A",
+    "topic": "hashblock",
+    "hash": "71080d7cc5a0e6c19aa10b7dc1020bd046998f9355e00869db0f381a92b936c7",
+    "sequence": 0
+  },
+  {
+    "node": "B",
+    "topic": "sequence",
+    "hash": "71080d7cc5a0e6c19aa10b7dc1020bd046998f9355e00869db0f381a92b936c7",
+    "sequence": 1,
+    "kind": "C"
+  },
+  {
+    "node": "B",
+    "topic": "hashblock",
+    "hash": "71080d7cc5a0e6c19aa10b7dc1020bd046998f9355e00869db0f381a92b936c7",
+    "sequence": 0
+  },
+  {
+    "node": "A",
+    "topic": "sequence",
+    "hash": "19d0dc5c28ce0dc84c8a339c5214a39253777dad82903a2675bc6ba52a311983",
+    "sequence": 2,
+    "kind": "C"
+  },
+  {
+    "node": "A",
+    "topic": "hashblock",
+    "hash": "19d0dc5c28ce0dc84c8a339c5214a39253777dad82903a2675bc6ba52a311983",
+    "sequence": 1
+  },
+  {
+    "node": "B",
+    "topic": "sequence",
+    "hash": "19d0dc5c28ce0dc84c8a339c5214a39253777dad82903a2675bc6ba52a311983",
+    "sequence": 2,
+    "kind": "C"
+  },
+  {
+    "node": "B",
+    "topic": "hashblock",
+    "hash": "19d0dc5c28ce0dc84c8a339c5214a39253777dad82903a2675bc6ba52a311983",
+    "sequence": 1
+  },
+  {
+    "node": "A",
+    "topic": "sequence",
+    "hash": "792c9ce9762c1397618b5dfb21334a20e9316f53ff3475123c8e81cfc6413eb5",
+    "sequence": 3,
+    "kind": "C"
+  },
+  {
+    "node": "A",
+    "topic": "hashblock",
+    "hash": "792c9ce9762c1397618b5dfb21334a20e9316f53ff3475123c8e81cfc6413eb5",
+    "sequence": 2
+  },
+  {
+    "node": "B",
+    "topic": "sequence",
+    "hash": "792c9ce9762c1397618b5dfb21334a20e9316f53ff3475123c8e81cfc6413eb5",
+    "sequence": 3,
+    "kind": "C"
+  },
+  {
+    "node": "B",
+    "topic": "hashblock",
+    "hash": "792c9ce9762c1397618b5dfb21334a20e9316f53ff3475123c8e81cfc6413eb5",
+    "sequence": 2
+  }
+]

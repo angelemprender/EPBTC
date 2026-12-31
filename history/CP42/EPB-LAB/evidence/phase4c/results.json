@@ -1,0 +1,78 @@
+[
+  {
+    "check": "perfil exacto y economia ratificada; credenciales distintas CP21",
+    "status": "PASS",
+    "profile": "9b39a945fa5660bf5b56484a70ea223f1f53f0df1ced865c1409fee273382392"
+  },
+  {
+    "check": "tres pruebas de posesion hibrida; alteraciones y perfil ajeno rechazados",
+    "status": "PASS"
+  },
+  {
+    "check": "génesis nativo dos nodos, raiz, estado, directorio, sin emision",
+    "status": "PASS",
+    "genesis": "74cc7726aac783d2a00594651cea044b13d69b37171855ee0ffd37e19186e459",
+    "merkle": "54a5792dc0200befa44441741a3d0861f08dc230825e4846da1a68dc9f67b353"
+  },
+  {
+    "check": "prefijo bech32m separado",
+    "status": "PASS",
+    "hrp": "epbtest"
+  },
+  {
+    "check": "bloque de la cadena CP21 no conecta a CP22",
+    "status": "PASS",
+    "response": "prev-blk-not-found"
+  },
+  {
+    "check": "cuatro opciones locales de consenso prohibidas",
+    "status": "PASS"
+  },
+  {
+    "check": "transporte rechaza génesis, perfil y época ajenos antes de escuchar",
+    "status": "PASS"
+  },
+  {
+    "check": "dos nodos conectados únicamente mediante el puente de laboratorio",
+    "status": "PASS"
+  },
+  {
+    "check": "primer bloque propagado; asignación y pagos exactos",
+    "status": "PASS",
+    "creator_polym": 1050049950000,
+    "custodian_polym": 49950000
+  },
+  {
+    "check": "designación híbrida vinculada al nuevo perfil validada por ambos nodos",
+    "status": "PASS"
+  },
+  {
+    "check": "gasto híbrido real de asignación madura con el nuevo génesis",
+    "status": "PASS",
+    "height": 101
+  },
+  {
+    "check": "retarget nativo altura 2016 cotejado con cálculo independiente",
+    "status": "PASS",
+    "observed_seconds": 9206,
+    "clamp_seconds": 302400,
+    "bits_before": "207fffff",
+    "bits_after": "201fffff"
+  },
+  {
+    "check": "sin excepción de dificultad mínima al aumentar el tiempo",
+    "status": "PASS",
+    "height": 2017,
+    "bits": "201fffff"
+  },
+  {
+    "check": "sincronización 2017 y estado monetario coincidente",
+    "status": "PASS",
+    "height": 2017,
+    "tip": "184adc03514d811f1252c37ee9a7fffb573d40fd6b8c36cb7b92aa528c870de5"
+  },
+  {
+    "check": "persistencia de la identidad y estado tras reinicio",
+    "status": "PASS"
+  }
+]

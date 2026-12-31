@@ -1,0 +1,43 @@
+{
+  "schema": "epb-phase4a-economic-draft-v1",
+  "status": "draft-not-ratified-offline-only",
+  "source_checkpoint": 16,
+  "network_activation": false,
+  "genesis": null,
+  "network_identifiers": null,
+  "consensus_suite_schedule": null,
+  "ratification": null,
+  "roles": [
+    {"id": "01", "initial_allocation": true, "periodic_creator": true, "custodian": false, "spending_script": null},
+    {"id": "02", "initial_allocation": false, "periodic_creator": false, "custodian": true, "spending_script": null}
+  ],
+  "fixed_reference": {
+    "atomic_units_per_coin": 100000000,
+    "target_block_seconds": 600,
+    "halving_interval": 210000,
+    "initial_subsidy_polym": 5000000000,
+    "nominal_ceiling_polym": 2100000000000000,
+    "creator_bps": 100,
+    "custodian_bps": 100,
+    "allocation_height": 1,
+    "recovery_first_height": 1,
+    "all_fees_to_miner": true
+  },
+  "proposal": {
+    "initial_allocation_polym": 1050000000000,
+    "recovery_last_height_inclusive": 210000,
+    "selected_option": null,
+    "options": [
+      {"id": "A", "creator_stop_exclusive": 262800, "custodian_stop_exclusive": 420000},
+      {"id": "B", "creator_stop_exclusive": 262801, "custodian_stop_exclusive": 420481}
+    ]
+  },
+  "role_transition": {
+    "future_custodian_flows_only": true,
+    "already_paid_outputs_unchanged": true,
+    "extension_of_duration": false,
+    "percentage_changes": false,
+    "privileged_consensus_authority": false,
+    "authorization_mechanism": null
+  }
+}

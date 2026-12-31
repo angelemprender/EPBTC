@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "non_regtest_start_rejected",
+      "status": "PASS"
+    },
+    {
+      "check": "pruning_rejected_parent_blocks_required",
+      "status": "PASS"
+    },
+    {
+      "check": "cp21_rejects_cp16_datadir_network_magic",
+      "status": "PASS",
+      "cp16_genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+      "cp21_genesis": "11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399"
+    },
+    {
+      "check": "cp21_rejects_cp16_block_index_genesis",
+      "status": "PASS"
+    }
+  ]
+}

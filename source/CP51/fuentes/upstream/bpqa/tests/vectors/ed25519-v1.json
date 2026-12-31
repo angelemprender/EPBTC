@@ -1,0 +1,26 @@
+{
+  "description": "PUBLIC TEST VECTOR: seed bytes 00..1f; never use this key in production",
+  "message": "QlBRQSBpbnRlcm9wZXJhYmxlIHJlZmVyZW5jZSB2ZWN0b3IK",
+  "public_key": {
+    "format": "bpqa-public-key",
+    "version": 1,
+    "algorithm": "ed25519",
+    "key_id": "sha256:7aa7a87512f67d4bf5714c8c3f53b302345a9e3194ca7110e1cec2fb2ea2fc75",
+    "public_key": "A6EHv/POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg="
+  },
+  "envelope": {
+    "format": "bpqa-signature",
+    "version": 1,
+    "profile": "sig.ed25519.v1",
+    "mode": "single",
+    "context": "bpqa.interop/v1",
+    "components": [
+      {
+        "algorithm": "ed25519",
+        "key_id": "sha256:7aa7a87512f67d4bf5714c8c3f53b302345a9e3194ca7110e1cec2fb2ea2fc75",
+        "signature": "5mcFGhqOtJW3+WXJUUUjsx34JKZlCP7k/afPoKvEqZjZOGV06tO1f+qtmURFdgv/aZoktj/Acd8/gwzW9ul8Cw=="
+      }
+    ]
+  },
+  "transcript_hex": "425051412d5349474e41545552452d563100000000010000000e7369672e656432353531392e7631010000000f627071612e696e7465726f702f7631000000010000000765643235353139000000477368613235363a3761613761383735313266363764346266353731346338633366353362333032333435613965333139346361373131306531636563326662326561326663373500000000000000244250514120696e7465726f70657261626c65207265666572656e636520766563746f720a"
+}

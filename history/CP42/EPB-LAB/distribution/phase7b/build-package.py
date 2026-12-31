@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+import argparse,base64,hashlib,io,pathlib,zipfile
+R=pathlib.Path(__file__).resolve().parents[2];D=R/'distribution/phase7b';A=R/'distribution/phase7a';S=R/'distribution/phase5c'
+p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
+files={'epbtc':(D/'epbtc').read_bytes(),'LEEME.md':(D/'LEEME.md').read_bytes(),'node/epb-node.py':(A/'epb-node.py').read_bytes()}
+files['public-net/epb-discovery-public-rehearsal']=(A/'bin/epb-discovery-public-rehearsal').read_bytes()
+files['public-net/epb-peer-public-rehearsal']=(A/'bin/epb-peer-public-rehearsal').read_bytes()
+files['explorer/explorer.py']=(A/'explorer.py').read_bytes()
+files['test/test-7b.py']=(D/'test-7b.py').read_bytes()
+for n in ('wallet.py','epbtc_sdk.py','segwit_addr.py','SDK.md','bin/epb-wallet-rehearsal'):
+    files['wallet/'+n]=(D/n).read_bytes()
+execs={'wallet/bin/epb-wallet-rehearsal','epbtc','public-net/epb-discovery-public-rehearsal','public-net/epb-peer-public-rehearsal'}
+for group in ('bin','public','licenses'):
+    for f in sorted((S/group).iterdir()):
+        assert f.is_file() and not f.is_symlink()
+        name='node/'+group+'/'+f.name;files[name]=f.read_bytes()
+        if group=='bin' and f.name!='SHA256SUMS' and not f.name.endswith('.sha256'):execs.add(name)
+files['SHA256SUMS']=''.join(hashlib.sha256(files[n]).hexdigest()+'  '+n+'\n' for n in sorted(files)).encode()
+buf=io.BytesIO()
+with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    for n in sorted(files):
+        info=zipfile.ZipInfo(n,date_time=(2026,12,27,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
+        z.writestr(info,files[n],compresslevel=6)
+raw=buf.getvalue();digest=hashlib.sha256(raw).hexdigest()
+body=(D/'installer.py').read_text()
+# Set constants before main, outside source content.
+constants='PAYLOAD_SHA='+repr(digest)+'\nPAYLOAD_NAMES='+repr(sorted(files))+'\nEXEC_NAMES='+repr(sorted(execs))+'\n'
+runner='#!/bin/bash\n# EPBTC node rehearsal CP35; no sudo, network or production.\nset -euo pipefail\nexec python3 - "${BASH_SOURCE[0]}" "$@" <<\'PYEND\'\n'+constants+body+'\nPYEND\n: <<\'EPB6_END\'\n# EPB6_PAYLOAD\n'+base64.encodebytes(raw).decode()+'EPB6_END\n'
+a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(runner);a.output.chmod(0o755)
+print('payload',digest,'files',len(files),'script bytes',a.output.stat().st_size)

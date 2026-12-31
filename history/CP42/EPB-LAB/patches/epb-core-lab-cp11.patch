@@ -1,0 +1,974 @@
+--- a/src/bitcoind.cpp
++++ b/src/bitcoind.cpp
+@@ -121,6 +121,8 @@
+         return InitError(Untranslated(strprintf("Error parsing command line arguments: %s", error)));
+     }
+ 
++    if (HelpRequested(args) || args.GetBoolArg("-version", false)) return true;
++
+     if (auto error = common::InitConfig(args)) {
+         return InitError(error->message, error->details);
+     }
+--- a/src/chainparams.cpp
++++ b/src/chainparams.cpp
+@@ -164,6 +164,8 @@
+ 
+ void SelectParams(const ChainType chain)
+ {
++    if (chain != ChainType::REGTEST) throw std::runtime_error("EPB LAB does not support public Bitcoin chains");
++    if (!gArgs.IsArgSet("-datadir")) throw std::runtime_error("EPB LAB requires an explicit private -datadir");
+     SelectBaseParams(chain);
+     globalChainParams = CreateChainParams(gArgs, chain);
+ }
+--- a/src/chainparamsbase.cpp
++++ b/src/chainparamsbase.cpp
+@@ -10,6 +10,7 @@
+ #include <util/chaintype.h>
+ 
+ #include <cassert>
++#include <stdexcept>
+ 
+ void SetupChainParamsBaseOptions(ArgsManager& argsman)
+ {
+@@ -49,13 +50,14 @@
+     case ChainType::SIGNET:
+         return std::make_unique<CBaseChainParams>("signet", 38332);
+     case ChainType::REGTEST:
+-        return std::make_unique<CBaseChainParams>("regtest", 18443);
++        return std::make_unique<CBaseChainParams>("epb-pq-lab", 29543);
+     }
+     assert(false);
+ }
+ 
+ void SelectBaseParams(const ChainType chain)
+ {
++    if (chain != ChainType::REGTEST) throw std::runtime_error("EPB LAB only: explicit -regtest and a private datadir are required");
+     globalChainBaseParams = CreateBaseChainParams(chain);
+     gArgs.SelectConfigNetwork(ChainTypeToString(chain));
+ }
+--- a/src/consensus/params.h
++++ b/src/consensus/params.h
+@@ -88,6 +88,7 @@
+ struct Params {
+     uint256 hashGenesisBlock;
+     int nSubsidyHalvingInterval;
++    bool epb_lab{false}; // Private research chain only
+     /**
+      * Hashes of blocks that
+      * - are known to be consensus valid, and
+--- /dev/null
++++ b/src/epb/bitcoin_adapter.hpp
+@@ -0,0 +1,48 @@
++// Adapter using actual Bitcoin Core types and validated UTXO view.
++// The lookup must be supplied by the validating Chainstate, never by the peer.
++#pragma once
++#include "wire.hpp"
++#include <coins.h>
++#include <primitives/transaction.h>
++#include <bit>
++#include <cstddef>
++#include <stdexcept>
++#include <utility>
++namespace epb3 {
++inline Bytes ScriptBytes(const CScript& script) { return {script.begin(),script.end()}; }
++inline Hash DisplayOrder(const Txid& id) {
++    Hash h{};
++    for(size_t k=0;k<h.size();++k) h[k]=std::to_integer<uint8_t>(id.begin()[h.size()-1-k]);
++    return h;
++}
++template<class Lookup>
++Request BuildRequest(const Hash& genesis,uint32_t height,const CTransaction& tx,uint32_t selected,Lookup&& lookup) {
++    if(tx.IsCoinBase() || tx.vin.empty() || tx.vout.empty() || selected>=tx.vin.size() ||
++        tx.vin.size()>MAX_ITEMS || tx.vout.size()>MAX_ITEMS) throw std::invalid_argument("tx shape");
++    Request r{};
++    r.genesis=genesis;r.height=height;r.version=std::bit_cast<int32_t>(tx.version);r.locktime=tx.nLockTime;r.selected=selected;
++    r.inputs.reserve(tx.vin.size());r.outputs.reserve(tx.vout.size());
++    for(const CTxIn& i:tx.vin){
++        const Coin& c=lookup(i.prevout);
++        if(c.IsSpent()) throw std::invalid_argument("missing or spent prevout");
++        if(c.nHeight>height) throw std::invalid_argument("prevout height");
++        auto script=ScriptBytes(c.out.scriptPubKey);
++        if(!CreationAllowed(script,c.nHeight)) throw std::invalid_argument("prevout suite");
++        r.inputs.push_back({DisplayOrder(i.prevout.hash),i.prevout.n,i.nSequence,c.out.nValue,c.nHeight,std::move(script)});
++    }
++    for(const CTxOut& o:tx.vout){
++        auto script=ScriptBytes(o.scriptPubKey);
++        if(!CreationAllowed(script,height)) throw std::invalid_argument("output suite");
++        r.outputs.push_back({o.nValue,std::move(script)});
++    }
++    const auto suite=Classify(r.inputs[selected].script);
++    if(suite!=Program::Ml && suite!=Program::Slh) throw std::invalid_argument("selected program");
++    const auto& in=tx.vin[selected];
++    if(!in.scriptSig.empty() || in.scriptWitness.stack.size()!=4) throw std::invalid_argument("witness shape");
++    const auto& w=in.scriptWitness.stack;
++    const size_t pk=suite==Program::Ml?1952:32, sig=suite==Program::Ml?3309:17088;
++    if(w[0].size()!=32 || w[1].size()!=pk || w[2].size()!=64 || w[3].size()!=sig) throw std::invalid_argument("witness sizes");
++    for(size_t k=0;k<4;++k)r.witness[k]=w[k];
++    return r;
++}
++}
+--- /dev/null
++++ b/src/epb/lab_pq_gate.h
+@@ -0,0 +1,153 @@
++// EPB phase 3B3 private laboratory ONLY. MIT-compatible native gate.
++// No public network or production funds; phase 3B2 adds lab relay policy.
++#ifndef BITCOIN_EPB_LAB_PQ_GATE_H
++#define BITCOIN_EPB_LAB_PQ_GATE_H
++#include <epb/bitcoin_adapter.hpp>
++#include <crypto/sha256.h>
++#include <coins.h>
++#include <primitives/transaction.h>
++#include <filesystem>
++#include <fstream>
++#include <string>
++#include <array>
++#include <algorithm>
++#include <system_error>
++#ifdef __linux__
++#include <epb/worker_linux.hpp>
++#include <sys/stat.h>
++#endif
++namespace epb3 {
++constexpr unsigned MAX_PQ_INPUTS_PER_TX=16, MAX_PQ_INPUTS_PER_BLOCK=64;
++static_assert(MAX_PQ_INPUTS_PER_TX==MAX_BATCH_ITEMS);
++enum class Gate { Valid, Creation, Authorization, Limit, Unavailable, NeedsConfirmation };
++inline bool Reserved(const CScript& s) {
++    return Classify(ScriptBytes(s))!=Program::Unreserved;
++}
++inline bool TouchesReserved(const CTransaction& tx,const CCoinsViewCache& view) {
++    for(const auto& o:tx.vout)if(Reserved(o.scriptPubKey))return true;
++    if(!tx.IsCoinBase())for(const auto& i:tx.vin)if(Reserved(view.AccessCoin(i.prevout).out.scriptPubKey))return true;
++    return false;
++}
++inline const char* Reason(Gate g) {
++    switch(g){
++        case Gate::Creation:return "bad-epb-pq-creation";
++        case Gate::Authorization:return "bad-epb-pq-authorization";
++        case Gate::Limit:return "bad-epb-pq-limit";
++        case Gate::Unavailable:return "epb-pq-verifier-unavailable";
++        case Gate::NeedsConfirmation:return "epb-pq-confirmed-inputs-required";
++        default:return "";
++    }
++}
++// A protected spend in relay must have all inputs confirmed. This is deliberately
++// stricter than block consensus; no speculative coin heights or unconfirmed signing
++// are needed in this increment. Creation-only transactions may have normal parents.
++inline Gate MempoolShape(const CTransaction& tx,const CCoinsViewCache& view,uint32_t height) {
++    for(const auto& o:tx.vout)if(!CreationAllowed(ScriptBytes(o.scriptPubKey),height))return Gate::Creation;
++    unsigned protected_inputs=0;
++    bool unconfirmed=false;
++    for(const auto& i:tx.vin){
++        const Coin& c=view.AccessCoin(i.prevout);
++        if(c.IsSpent())return Gate::Unavailable;
++        auto p=Classify(ScriptBytes(c.out.scriptPubKey));
++        if(p==Program::ReservedInvalid)return Gate::Authorization;
++        if(p!=Program::Unreserved && ++protected_inputs>MAX_PQ_INPUTS_PER_TX)return Gate::Limit;
++        if(c.nHeight>=height)unconfirmed=true;
++    }
++    if(protected_inputs && unconfirmed)return Gate::NeedsConfirmation;
++    return Gate::Valid;
++}
++inline bool OutputsAllowed(const CTransaction& tx,uint32_t height) {
++    for(const auto& o:tx.vout)if(!CreationAllowed(ScriptBytes(o.scriptPubKey),height))return false;
++    return true;
++}
++inline unsigned ConfirmedProtectedInputs(const CTransaction& tx,const CCoinsViewCache& view) {
++    unsigned count=0;
++    for(const auto& i:tx.vin){
++        const Coin& c=view.AccessCoin(i.prevout);
++        if(!c.IsSpent() && Reserved(c.out.scriptPubKey))++count;
++    }
++    return count;
++}
++#ifdef __linux__
++inline bool TrustedLocalFile(const std::filesystem::path& p) {
++    struct stat st{};
++    // Local installation is trusted like the node itself. Do not accept symlinks,
++    // group/world-writeable workers/manifest, or unexpected ownership.
++    return lstat(p.c_str(),&st)==0 && S_ISREG(st.st_mode) &&
++           (st.st_mode&(S_IWGRP|S_IWOTH))==0 && (st.st_uid==0 || st.st_uid==geteuid());
++}
++inline bool WorkerIntegrity(const std::filesystem::path& p) {
++    auto manifest=p;manifest+=".sha256";
++    if(!TrustedLocalFile(p)||!TrustedLocalFile(manifest))return false;
++    std::ifstream expected{manifest}; std::string hash;
++    if(!(expected>>hash) || hash.size()!=64 ||
++        hash.find_first_not_of("0123456789abcdef")!=std::string::npos)return false;
++    std::string extra;if(expected>>extra)return false;
++    std::ifstream f{p,std::ios::binary}; if(!f)return false;
++    CSHA256 sha;std::array<unsigned char,32768> buf{}; size_t total=0;
++    while(f){
++        f.read(reinterpret_cast<char*>(buf.data()),buf.size());
++        auto n=f.gcount();if(n<0)return false;
++        total+=static_cast<size_t>(n);if(total>64*1024*1024)return false;
++        sha.Write(buf.data(),static_cast<size_t>(n));
++    }
++    if(!f.eof() || f.bad() || total==0)return false;
++    std::array<unsigned char,32> digest{};sha.Finalize(digest.data());
++    constexpr char HEX[]="0123456789abcdef";std::string actual;
++    for(auto b:digest){actual+=HEX[b>>4];actual+=HEX[b&15];}
++    return actual==hash;
++}
++inline Gate VerifyBatch(const Bytes& data,size_t count) {
++    std::error_code ec;
++    auto exe=std::filesystem::read_symlink("/proc/self/exe",ec);
++    if(ec || !exe.is_absolute())return Gate::Unavailable;
++    auto worker=exe.parent_path()/"epb-policy-verify-lab";
++    if(!WorkerIntegrity(worker))return Gate::Unavailable;
++    if(count==0 || count>MAX_BATCH_ITEMS)return Gate::Unavailable;
++    // Keep a scaled local deadline, bounded by the existing supervisor cap.
++    const auto budget=std::chrono::milliseconds{static_cast<int64_t>(std::min<size_t>(count*1000,10000))};
++    switch(InvokeWorker(worker,data,budget,MAX_BATCH)){
++        case Verdict::Valid:return Gate::Valid;
++        case Verdict::Invalid:return Gate::Authorization;
++        default:return Gate::Unavailable;
++    }
++}
++#else
++inline Gate VerifyBatch(const Bytes&,size_t) {return Gate::Unavailable;}
++#endif
++// Must be called after CheckTxInputs (except coinbase), before UpdateCoins, always
++// outside script execution caches and assumevalid. No change to normal scripts.
++inline Gate CheckBlockTx(const CTransaction& tx,const CCoinsViewCache& view,
++                         const uint256& genesis,uint32_t height,unsigned& used) {
++    for(const auto& o:tx.vout)if(!CreationAllowed(ScriptBytes(o.scriptPubKey),height))return Gate::Creation;
++    if(tx.IsCoinBase())return Gate::Valid;
++    std::vector<uint32_t> selected;
++    for(size_t i=0;i<tx.vin.size();++i){
++        const Coin& c=view.AccessCoin(tx.vin[i].prevout);
++        if(c.IsSpent())return Gate::Unavailable; // violates caller invariant
++        const auto p=Classify(ScriptBytes(c.out.scriptPubKey));
++        if(p==Program::ReservedInvalid)return Gate::Authorization;
++        if(p!=Program::Unreserved){
++            if(selected.size()>=MAX_PQ_INPUTS_PER_TX || used>=MAX_PQ_INPUTS_PER_BLOCK-selected.size())return Gate::Limit;
++            selected.push_back(static_cast<uint32_t>(i));
++        }
++    }
++    if(selected.empty())return Gate::Valid;
++    used+=static_cast<unsigned>(selected.size());
++    Hash g{};for(size_t i=0;i<32;++i)g[i]=genesis.begin()[31-i];
++    // Reconstruct all selected inputs; exactly one bounded request for each.
++    // Worker verifies every item in order, with no authorization result cache.
++    std::vector<Bytes> requests;
++    try{
++        requests.reserve(selected.size());
++        for(uint32_t i:selected){
++            auto r=BuildRequest(g,height,tx,i,[&](const COutPoint& p)->const Coin&{return view.AccessCoin(p);});
++            requests.push_back(Encode(r));
++        }
++    } catch(const std::invalid_argument&) {return Gate::Authorization;}
++      catch(const std::exception&) {return Gate::Unavailable;}
++    try { return VerifyBatch(EncodeBatch(requests),requests.size()); }
++    catch(const std::exception&) { return Gate::Unavailable; }
++}
++}
++#endif
+--- /dev/null
++++ b/src/epb/lab_rewards.h
+@@ -0,0 +1,62 @@
++// EPB research candidate, not production economics. MIT, compatible with Bitcoin Core.
++#ifndef BITCOIN_EPB_LAB_REWARDS_H
++#define BITCOIN_EPB_LAB_REWARDS_H
++#include <consensus/amount.h>
++#include <primitives/transaction.h>
++#include <script/script.h>
++#include <array>
++#include <vector>
++namespace epb {
++struct LabReward {
++    CAmount miner;
++    CAmount creator;
++    CAmount custodian;
++    CAmount initial;
++    constexpr CAmount Total() const { return miner + creator + custodian + initial; }
++};
++// Candidate schedule: the initial allocation is offset against the first 210000 subsidies.
++constexpr LabReward Rewards(int height) {
++    if (height <= 0) return {};
++    const int halvings = height / 210000;
++    const CAmount nominal = halvings >= 64 ? 0 : (50 * COIN) >> halvings;
++    const CAmount ordinary = nominal - (height <= 210000 ? 5000000 : 0);
++    const CAmount creator = height < 262800 ? ordinary / 100 : 0;
++    const CAmount custodian = height < 420000 ? ordinary / 100 : 0;
++    return {ordinary - creator - custodian, creator, custodian, height == 1 ? 10500 * COIN : 0};
++}
++// These scripts are intentionally PUBLIC, anyone-can-spend placeholders, only for lab testing.
++// They must never be used on a chain with monetary value. Not a custody/succession implementation.
++inline CScript LabRoleScript(unsigned char tag) {
++    return CScript() << std::vector<unsigned char>{'E','P','B','L','A','B',tag} << OP_DROP << OP_TRUE;
++}
++inline std::array<CAmount,3> RoleAmounts(int height) {
++    const auto reward = Rewards(height);
++    return {reward.creator, reward.custodian, reward.initial};
++}
++inline std::vector<CTxOut> RequiredOutputs(int height) {
++    std::vector<CTxOut> outputs;
++    const auto amounts = RoleAmounts(height);
++    for (unsigned i = 0; i < amounts.size(); ++i) {
++        if (amounts[i] > 0) outputs.emplace_back(amounts[i], LabRoleScript(static_cast<unsigned char>(i+1)));
++    }
++    return outputs;
++}
++inline bool CheckRequiredOutputs(const CTransaction& coinbase, int height) {
++    const auto amounts = RoleAmounts(height);
++    for (unsigned i = 0; i < amounts.size(); ++i) {
++        const auto script = LabRoleScript(static_cast<unsigned char>(i+1));
++        unsigned count = 0;
++        for (const auto& out : coinbase.vout) {
++            if (out.scriptPubKey != script) continue;
++            if (out.nValue != amounts[i] || amounts[i] == 0) return false;
++            ++count;
++        }
++        if (count != (amounts[i] > 0 ? 1U : 0U)) return false;
++    }
++    return true;
++}
++static_assert(Rewards(1).Total() == 1054995000000LL);
++static_assert(Rewards(262800).creator == 0);
++static_assert(Rewards(420000).custodian == 0);
++} // namespace epb
++#endif
+--- /dev/null
++++ b/src/epb/wire.hpp
+@@ -0,0 +1,78 @@
++// C++20 EPB private laboratory wire contract.
++// Inputs must ultimately come from the validated CTransaction and UTXO view.
++#pragma once
++#include <array>
++#include <cstdint>
++#include <stdexcept>
++#include <type_traits>
++#include <vector>
++namespace epb3 {
++using Bytes = std::vector<uint8_t>;
++using Hash = std::array<uint8_t, 32>;
++constexpr size_t MAX_ITEMS=4096, MAX_SCRIPT=10000, MAX_REQUEST=2*1024*1024;
++constexpr size_t MAX_BATCH_ITEMS=16, MAX_BATCH=9+MAX_BATCH_ITEMS*(4+MAX_REQUEST);
++enum class Program { Unreserved, Ml, Slh, ReservedInvalid };
++inline Program Classify(const Bytes& s) {
++    if (s.size()==34 && s[0]==0x52 && s[1]==0x20) return Program::ReservedInvalid;
++    if (s.size()!=35 || s[0]!=0x52 || s[1]!=0x21) return Program::Unreserved;
++    return s[2]==1 ? Program::Ml : s[2]==2 ? Program::Slh : Program::ReservedInvalid;
++}
++inline bool CreationAllowed(const Bytes& s, uint32_t height) {
++    switch (Classify(s)) {
++        case Program::Unreserved: return true;
++        case Program::Ml: return height>=1 && height<140;
++        case Program::Slh: return height>=120;
++        default: return false;
++    }
++}
++inline bool CreationPolicyChanges(uint32_t before,uint32_t after) {
++    Bytes p(35,0);p[0]=0x52;p[1]=0x21;
++    for(uint8_t suite:{uint8_t{1},uint8_t{2}}){
++        p[2]=suite;
++        if(CreationAllowed(p,before)!=CreationAllowed(p,after))return true;
++    }
++    return false;
++}
++struct Prevout { Hash txid{}; uint32_t vout{}, sequence{}; int64_t amount{}; uint32_t created{}; Bytes script; };
++struct Output { int64_t amount{}; Bytes script; };
++struct Request { Hash genesis{}; uint32_t height{}; int32_t version{}; uint32_t locktime{},selected{}; std::vector<Prevout> inputs; std::vector<Output> outputs; std::array<Bytes,4> witness; };
++template<class T> void Append(Bytes& b,T x) {
++    using U=std::make_unsigned_t<T>;
++    U u=static_cast<U>(x);
++    for (size_t i=sizeof(T); i>0; --i) b.push_back(static_cast<uint8_t>(u >> (8*(i-1))));
++}
++inline void Blob(Bytes& b,const Bytes& v,size_t cap) {
++    if(v.size()>cap || b.size()+4+v.size()>MAX_REQUEST) throw std::invalid_argument("field length");
++    Append(b,static_cast<uint32_t>(v.size())); b.insert(b.end(),v.begin(),v.end());
++}
++inline Bytes Encode(const Request& r) {
++    if(r.inputs.size()>MAX_ITEMS || r.outputs.size()>MAX_ITEMS) throw std::invalid_argument("item count");
++    Bytes b{'E','P','B','3',1};
++    b.insert(b.end(),r.genesis.begin(),r.genesis.end());
++    Append(b,r.height); Append(b,r.version); Append(b,r.locktime); Append(b,r.selected);
++    Append(b,static_cast<uint32_t>(r.inputs.size()));
++    for(const auto& i:r.inputs) {
++        b.insert(b.end(),i.txid.begin(),i.txid.end()); Append(b,i.vout); Append(b,i.sequence);
++        Append(b,i.amount); Append(b,i.created); Blob(b,i.script,MAX_SCRIPT);
++    }
++    Append(b,static_cast<uint32_t>(r.outputs.size()));
++    for(const auto& o:r.outputs) {Append(b,o.amount); Blob(b,o.script,MAX_SCRIPT);}
++    constexpr std::array<size_t,4> caps{32,1952,64,17088};
++    for(size_t i=0;i<4;++i) Blob(b,r.witness[i],caps[i]);
++    return b;
++}
++// Transport framing only: every request remains independently verified.
++// Length and count bounds are explicit; no shared process memory.
++inline Bytes EncodeBatch(const std::vector<Bytes>& requests) {
++    if(requests.empty() || requests.size()>MAX_BATCH_ITEMS)throw std::invalid_argument("batch count");
++    Bytes b{'E','P','B','B',1};
++    Append(b,static_cast<uint32_t>(requests.size()));
++    for(const auto& request:requests) {
++        if(request.empty() || request.size()>MAX_REQUEST || b.size()+4+request.size()>MAX_BATCH)
++            throw std::invalid_argument("batch length");
++        Append(b,static_cast<uint32_t>(request.size()));
++        b.insert(b.end(),request.begin(),request.end());
++    }
++    return b;
++}
++}
+--- /dev/null
++++ b/src/epb/worker_linux.hpp
+@@ -0,0 +1,101 @@
++// Private Linux lab process boundary; no shell, network, FFI or shared native memory.
++// One-shot process per transaction (bounded batch), no shared memory.
++#pragma once
++#include "wire.hpp"
++#include <chrono>
++#include <cerrno>
++#include <cstdio>
++#include <cstring>
++#include <filesystem>
++#include <poll.h>
++#include <spawn.h>
++#include <string>
++#include <sys/stat.h>
++#include <sys/wait.h>
++#include <unistd.h>
++#include <fcntl.h>
++#include <signal.h>
++#include <array>
++namespace epb3 {
++enum class Verdict { Valid, Invalid, Unavailable };
++inline const char* Name(Verdict v) {
++    switch(v) {case Verdict::Valid:return "VALID";case Verdict::Invalid:return "INVALID";default:return "UNAVAILABLE";}
++}
++struct ScopedFd {
++    int fd{-1};
++    explicit ScopedFd(int f=-1):fd(f){}
++    ~ScopedFd(){ if(fd>=0)close(fd); }
++    ScopedFd(const ScopedFd&)=delete;ScopedFd& operator=(const ScopedFd&)=delete;
++};
++struct ScopedFile {
++    FILE* f{nullptr};
++    ~ScopedFile(){if(f)fclose(f);}
++};
++inline Verdict InvokeWorker(const std::filesystem::path& path,const Bytes& data,
++                            std::chrono::milliseconds timeout=std::chrono::milliseconds{1000},
++                            size_t max_size=MAX_REQUEST) {
++    if(!path.is_absolute() || max_size>MAX_BATCH || data.size()>max_size ||
++       timeout.count()<1 || timeout.count()>10000) return Verdict::Unavailable;
++    // Anonymous temporary file for bounded input avoids pipe-write deadlock/SIGPIPE.
++    ScopedFile input{tmpfile()};
++    if(!input.f || fchmod(fileno(input.f),0600)!=0 ||
++        fwrite(data.data(),1,data.size(),input.f)!=data.size() ||
++        fflush(input.f)!=0 || fseek(input.f,0,SEEK_SET)!=0) return Verdict::Unavailable;
++    // Ensure the original stdin file descriptor is not inherited after dup2.
++    if(fcntl(fileno(input.f),F_SETFD,FD_CLOEXEC)!=0)return Verdict::Unavailable;
++    int pipes[2];
++    if(pipe2(pipes,O_CLOEXEC)!=0)return Verdict::Unavailable;
++    ScopedFd rd{pipes[0]},wr{pipes[1]},nullfd{open("/dev/null",O_WRONLY|O_CLOEXEC)};
++    if(nullfd.fd<0 || fcntl(rd.fd,F_SETFL,O_NONBLOCK)!=0)return Verdict::Unavailable;
++    // This baseline expects ordinary open standard descriptors.
++    if(fileno(input.f)<3 || rd.fd<3 || wr.fd<3 || nullfd.fd<3)return Verdict::Unavailable;
++    posix_spawn_file_actions_t actions;
++    if(posix_spawn_file_actions_init(&actions)!=0)return Verdict::Unavailable;
++    int err=posix_spawn_file_actions_adddup2(&actions,fileno(input.f),STDIN_FILENO);
++    if(!err)err=posix_spawn_file_actions_adddup2(&actions,wr.fd,STDOUT_FILENO);
++    if(!err)err=posix_spawn_file_actions_adddup2(&actions,nullfd.fd,STDERR_FILENO);
++    auto name=path.string();
++    std::array<char*,2> argv{name.data(),nullptr};
++    // Minimal deterministic environment; no loader override paths or secrets.
++    char lang[]="LANG=C";char lc[]="LC_ALL=C";char path_env[]="PATH=/usr/bin:/bin";
++    std::array<char*,4> env{lang,lc,path_env,nullptr};
++    pid_t pid{};
++    if(!err)err=posix_spawn(&pid,name.c_str(),&actions,nullptr,argv.data(),env.data());
++    posix_spawn_file_actions_destroy(&actions);
++    if(err)return Verdict::Unavailable;
++    close(wr.fd);wr.fd=-1;
++    const auto deadline=std::chrono::steady_clock::now()+timeout;
++    std::string reply;bool eof=false,reaped=false,failed=false;
++    int status=0;
++    while(!reaped || !eof){
++        if(std::chrono::steady_clock::now()>=deadline){failed=true;break;}
++        if(!reaped){
++            auto w=waitpid(pid,&status,WNOHANG);
++            if(w==pid)reaped=true;
++            else if(w<0 && errno!=EINTR){reaped=true;failed=true;break;}
++        }
++        if(!eof){
++            std::array<char,32> b{};
++            auto n=read(rd.fd,b.data(),b.size());
++            if(n>0){reply.append(b.data(),static_cast<size_t>(n));if(reply.size()>16){failed=true;break;}}
++            else if(n==0)eof=true;
++            else if(errno!=EAGAIN && errno!=EINTR){failed=true;break;}
++        }
++        if(reaped && eof)break;
++        auto left=std::chrono::duration_cast<std::chrono::milliseconds>(deadline-std::chrono::steady_clock::now()).count();
++        if(left<=0){failed=true;break;}
++        pollfd pfd{eof?-1:rd.fd,POLLIN|POLLHUP,0};
++        // Poll in short intervals to reap child after output closes.
++        if(poll(&pfd,1,static_cast<int>(left<10?left:10))<0 && errno!=EINTR){failed=true;break;}
++    }
++    if(!reaped){
++        // Only the locally spawned process. Never consider a failure to run a consensus rejection.
++        kill(pid,SIGKILL);
++        while(waitpid(pid,&status,0)<0 && errno==EINTR){}
++    }
++    if(failed || !reaped || !WIFEXITED(status))return Verdict::Unavailable;
++    if(WEXITSTATUS(status)==0 && reply=="VALID\n")return Verdict::Valid;
++    if(WEXITSTATUS(status)==2 && reply=="INVALID\n")return Verdict::Invalid;
++    return Verdict::Unavailable;
++}
++}
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -592,7 +592,8 @@
+         m_chain_type = ChainType::REGTEST;
+         consensus.signet_blocks = false;
+         consensus.signet_challenge.clear();
+-        consensus.nSubsidyHalvingInterval = 150;
++        consensus.nSubsidyHalvingInterval = 210000;
++        consensus.epb_lab = true;
+         consensus.BIP34Height = 1; // Always active unless overridden
+         consensus.BIP34Hash = uint256();
+         consensus.BIP65Height = 1;  // Always active unless overridden
+@@ -617,51 +618,30 @@
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+-        pchMessageStart[0] = 0xfa;
+-        pchMessageStart[1] = 0xbf;
+-        pchMessageStart[2] = 0xb5;
+-        pchMessageStart[3] = 0xda;
+-        nDefaultPort = 18444;
++        pchMessageStart[0] = 0xe7;
++        pchMessageStart[1] = 0x50;
++        pchMessageStart[2] = 0x42;
++        pchMessageStart[3] = 0x02; // Phase 3B1: separate private wire identity
++        nDefaultPort = 29544;
+         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+ 
+         ApplyDeploymentOptions(opts.dep_opts);
+ 
+-        genesis = CreateGenesisBlock(1296688602, 2, 0x207fffff, 1, 50 * COIN);
++        genesis = CreateGenesisBlock("EPB LAB candidate v0 independent research only", CScript() << OP_RETURN, 1766707200, 0, 0x207fffff, 1, 0);
+         consensus.hashGenesisBlock = genesis.GetHash();
+-        assert(consensus.hashGenesisBlock == uint256{"0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"});
+-        assert(genesis.hashMerkleRoot == uint256{"4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"});
++        assert(consensus.hashGenesisBlock == uint256{"3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9"});
++        assert(genesis.hashMerkleRoot == uint256{"643b7b69896b8dfe2c6ebb2c053f691c86e258683c4f7d561aec40239506da87"});
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+-        vSeeds.emplace_back("dummySeed.invalid.");
++        // No DNS seeds in this private research chain.
+ 
+         fDefaultConsistencyChecks = true;
+         m_is_mockable_chain = true;
+ 
+-        m_assumeutxo_data = {
+-            {   // For use by unit tests
+-                .height = 110,
+-                .hash_serialized = AssumeutxoHash{uint256{"86e9a1205b418b16dde3a18a78c730e30137e28466bda5dbf6b33ab8fc05447c"}},
+-                .m_chain_tx_count = 111,
+-                .blockhash = uint256{"135eec25a6fb277884e5824e7aa7d052c4868161c99a5122170b5266f86c273d"},
+-            },
+-            {
+-                // For use by fuzz target src/test/fuzz/utxo_snapshot.cpp
+-                .height = 200,
+-                .hash_serialized = AssumeutxoHash{uint256{"17dcc016d188d16068907cdeb38b75691a118d43053b8cd6a25969419381d13a"}},
+-                .m_chain_tx_count = 201,
+-                .blockhash = uint256{"385901ccbd69dff6bbd00065d01fb8a9e464dede7cfe0372443884f9b1dcf6b9"},
+-            },
+-            {
+-                // For use by test/functional/feature_assumeutxo.py and test/functional/tool_bitcoin_chainstate.py
+-                .height = 299,
+-                .hash_serialized = AssumeutxoHash{uint256{"106b2c56233e378a824cf0d5ff2be42ed32c72f1605c9be288d00942908a40ac"}},
+-                .m_chain_tx_count = 334,
+-                .blockhash = uint256{"0c552ced4721c249a389eb9b08cb8da261cd46f0e7b5f9d064d48f3113406853"},
+-            },
+-        };
++        m_assumeutxo_data.clear(); // No Bitcoin snapshots accepted in this chain.
+ 
+         chainTxData = ChainTxData{
+             .nTime = 0,
+@@ -669,13 +649,13 @@
+             .dTxRate = 0.001, // Set a non-zero rate to make it testable
+         };
+ 
+-        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+-        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+-        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
++        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,95);
++        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,115);
++        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,231);
+         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+ 
+-        bech32_hrp = "bcrt";
++        bech32_hrp = "epblab";
+ 
+         // Copied from Testnet4.
+         m_headers_sync_params = HeadersSyncParams{
+--- a/src/net_processing.cpp
++++ b/src/net_processing.cpp
+@@ -3462,7 +3462,7 @@
+                     // added there when added to the orphanage or rejected for TX_RECONSIDERABLE.
+                     // This should be updated if package submission is ever used for transactions
+                     // that haven't already been validated before.
+-                    ProcessInvalidTx(nodeid, tx, tx_result.m_state, /*first_time_failure=*/false);
++                    if (tx_result.m_state.IsInvalid()) ProcessInvalidTx(nodeid, tx, tx_result.m_state, /*first_time_failure=*/false);
+                     break;
+                 }
+                 case MempoolAcceptResult::ResultType::MEMPOOL_ENTRY:
+@@ -3495,6 +3495,9 @@
+             LogDebug(BCLog::TXPACKAGES, "   accepted orphan tx %s (wtxid=%s)\n", orphanHash.ToString(), orphan_wtxid.ToString());
+             ProcessValidTx(peer.m_id, porphanTx, result.m_replaced_transactions);
+             return true;
++        } else if (state.IsError()) {
++            // Local validation infrastructure error, not a peer rejection.
++            return false;
+         } else if (state.GetResult() != TxValidationResult::TX_MISSING_INPUTS) {
+             LogDebug(BCLog::TXPACKAGES, "   invalid orphan tx %s (wtxid=%s) from peer=%d. %s\n",
+                 orphanHash.ToString(),
+--- a/src/node/miner.cpp
++++ b/src/node/miner.cpp
+@@ -4,6 +4,8 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <node/miner.h>
++#include <epb/lab_rewards.h>
++#include <epb/lab_pq_gate.h>
+ 
+ #include <chain.h>
+ #include <chainparams.h>
+@@ -127,6 +129,7 @@
+ 
+     // These counters do not include coinbase tx
+     nBlockTx = 0;
++    m_epb_pq_inputs = 0;
+     nFees = 0;
+ }
+ 
+@@ -189,6 +192,14 @@
+     const CAmount block_reward{nFees + GetBlockSubsidy(nHeight, chainparams.GetConsensus())};
+     coinbaseTx.vout[0].nValue = block_reward;
+     coinbase_tx.block_reward_remaining = block_reward;
++    if (chainparams.GetConsensus().epb_lab) {
++        for (const auto& out : epb::RequiredOutputs(nHeight)) {
++            coinbaseTx.vout[0].nValue -= out.nValue;
++            coinbase_tx.block_reward_remaining -= out.nValue;
++            coinbaseTx.vout.push_back(out);
++            coinbase_tx.required_outputs.push_back(out);
++        }
++    }
+ 
+     // Start the coinbase scriptSig with the block height as required by BIP34.
+     // Mining clients are expected to append extra data to this prefix, so
+@@ -267,9 +278,16 @@
+ // - transaction finality (locktime)
+ bool BlockAssembler::TestChunkTransactions(const std::vector<CTxMemPoolEntryRef>& txs) const
+ {
++    unsigned pq_inputs{m_epb_pq_inputs};
+     for (const auto tx : txs) {
+         if (!IsFinalTx(tx.get().GetTx(), nHeight, m_lock_time_cutoff)) {
+             return false;
++        }
++        if (chainparams.GetConsensus().epb_lab) {
++            const auto& t = tx.get().GetTx();
++            if (!epb3::OutputsAllowed(t, nHeight)) return false;
++            pq_inputs += epb3::ConfirmedProtectedInputs(t, m_chainstate.CoinsTip());
++            if (pq_inputs > epb3::MAX_PQ_INPUTS_PER_BLOCK) return false;
+         }
+     }
+     return true;
+@@ -283,6 +301,7 @@
+     nBlockWeight += entry.GetTxWeight();
+     ++nBlockTx;
+     nBlockSigOpsCost += entry.GetSigOpCost();
++    if (chainparams.GetConsensus().epb_lab) m_epb_pq_inputs += epb3::ConfirmedProtectedInputs(entry.GetTx(), m_chainstate.CoinsTip());
+     nFees += entry.GetFee();
+ 
+     if (*m_options.print_modified_fee) {
+--- a/src/node/miner.h
++++ b/src/node/miner.h
+@@ -67,6 +67,7 @@
+     uint64_t nBlockWeight;
+     uint64_t nBlockTx;
+     uint64_t nBlockSigOpsCost;
++    unsigned m_epb_pq_inputs{0};
+     CAmount nFees;
+ 
+     // Chain context for the block
+@@ -97,14 +98,14 @@
+     /** Clear the block's state and prepare for assembling a new block */
+     void resetBlock();
+     /** Add a tx to the block */
+-    void AddToBlock(const CTxMemPoolEntry& entry);
++    void AddToBlock(const CTxMemPoolEntry& entry) EXCLUSIVE_LOCKS_REQUIRED(::cs_main);
+ 
+     // Methods for how to add transactions to a block.
+     /** Add transactions based on chunk feerate
+       *
+       * @pre BlockAssembler::m_mempool must not be nullptr
+     */
+-    void addChunks() EXCLUSIVE_LOCKS_REQUIRED(m_mempool->cs);
++    void addChunks() EXCLUSIVE_LOCKS_REQUIRED(m_mempool->cs, ::cs_main);
+ 
+     // helper functions for addChunks()
+     /** Test if a new chunk would "fit" in the block */
+@@ -112,7 +113,7 @@
+     /** Perform locktime checks on each transaction in a chunk:
+       * This check should always succeed, and is here
+       * only as an extra check in case of a bug */
+-    bool TestChunkTransactions(const std::vector<CTxMemPoolEntryRef>& txs) const;
++    bool TestChunkTransactions(const std::vector<CTxMemPoolEntryRef>& txs) const EXCLUSIVE_LOCKS_REQUIRED(::cs_main);
+ };
+ 
+ /**
+--- a/src/rpc/mining.cpp
++++ b/src/rpc/mining.cpp
+@@ -712,7 +712,13 @@
+                 {
+                     {RPCResult::Type::STR_HEX, "key", "values must be in the coinbase (keys may be ignored)"},
+                 }},
+-                {RPCResult::Type::NUM, "coinbasevalue", "maximum allowable input to coinbase transaction, including the generation award and transaction fees (in satoshis)"},
++                {RPCResult::Type::NUM, "coinbasevalue", "maximum miner output (in satoshis), excluding mandatory EPB laboratory outputs"},
++                {RPCResult::Type::ARR, "epblab_required_outputs", /*optional=*/true, "EPB laboratory required non-zero outputs, excluded from coinbasevalue", {
++                    {RPCResult::Type::OBJ, "", "", {
++                        {RPCResult::Type::NUM, "value", "value in Polym"},
++                        {RPCResult::Type::STR_HEX, "scriptPubKey", "required laboratory script"},
++                    }},
++                }},
+                 {RPCResult::Type::STR, "longpollid", "an id to include with a request to longpoll on an update to this template"},
+                 {RPCResult::Type::STR, "target", "The hash target"},
+                 {RPCResult::Type::NUM_TIME, "mintime", "The minimum timestamp appropriate for the next block time, expressed in " + UNIX_EPOCH_TIME + ". Adjusted for the proposed BIP94 timewarp rule."},
+@@ -1056,9 +1062,19 @@
+         result.pushKV("signet_challenge", HexStr(consensusParams.signet_challenge));
+     }
+ 
+-    if (auto coinbase{block_template->getCoinbaseTx()}; coinbase.required_outputs.size() > 0) {
+-        CHECK_NONFATAL(coinbase.required_outputs.size() == 1); // Only one output is currently expected
+-        result.pushKV("default_witness_commitment", HexStr(coinbase.required_outputs[0].scriptPubKey));
++    if (const int witness_index = GetWitnessCommitmentIndex(block); witness_index != NO_WITNESS_COMMITMENT) {
++        result.pushKV("default_witness_commitment", HexStr(block.vtx[0]->vout[witness_index].scriptPubKey));
++    }
++    if (consensusParams.epb_lab) {
++        UniValue required(UniValue::VARR);
++        for (const auto& out : block_template->getCoinbaseTx().required_outputs) {
++            if (out.nValue == 0) continue;
++            UniValue entry(UniValue::VOBJ);
++            entry.pushKV("value", out.nValue);
++            entry.pushKV("scriptPubKey", HexStr(out.scriptPubKey));
++            required.push_back(std::move(entry));
++        }
++        result.pushKV("epblab_required_outputs", std::move(required));
+     }
+ 
+     return result;
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -6,6 +6,8 @@
+ #include <bitcoin-build-config.h> // IWYU pragma: keep
+ 
+ #include <validation.h>
++#include <epb/lab_rewards.h>
++#include <epb/lab_pq_gate.h>
+ 
+ #include <arith_uint256.h>
+ #include <chain.h>
+@@ -150,7 +152,8 @@
+                        const CCoinsViewCache& inputs, script_verify_flags flags, bool cacheSigStore,
+                        bool cacheFullScriptStore, PrecomputedTransactionData& txdata,
+                        ValidationCache& validation_cache,
+-                       std::vector<CScriptCheck>* pvChecks = nullptr)
++                       std::vector<CScriptCheck>* pvChecks = nullptr,
++                       bool epb_reserved_policy = false)
+                        EXCLUSIVE_LOCKS_REQUIRED(cs_main);
+ 
+ bool CheckFinalTxAtTip(const CBlockIndex& active_chain_tip, const CTransaction& tx)
+@@ -382,6 +385,23 @@
+                 assert(!coin.IsSpent());
+                 const auto mempool_spend_height{m_chain.Tip()->nHeight + 1};
+                 if (coin.IsCoinBase() && mempool_spend_height - coin.nHeight < COINBASE_MATURITY) {
++                    return true;
++                }
++            }
++        }
++        if (m_chainman.GetConsensus().epb_lab) {
++            CCoinsViewMemPool mempool_view{&CoinsTip(), *m_mempool};
++            CCoinsViewCache pq_view{&mempool_view};
++            if (epb3::TouchesReserved(tx, pq_view)) {
++                const auto height = m_chain.Height() + 1;
++                auto pq = epb3::MempoolShape(tx, pq_view, height);
++                if (pq == epb3::Gate::Valid) {
++                    unsigned used{0};
++                    pq = epb3::CheckBlockTx(tx, pq_view, m_chainman.GetConsensus().hashGenesisBlock, height, used);
++                }
++                if (pq != epb3::Gate::Valid) {
++                    // A local worker failure evicts from the local pool only.
++                    LogInfo("EPB pool reorg revalidation: %s (%s)", tx.GetHash().ToString(), epb3::Reason(pq));
+                     return true;
+                 }
+             }
+@@ -890,6 +910,14 @@
+         return false; // state filled in by CheckTxInputs
+     }
+ 
++    // EPB relay policy uses the candidate next block height. Expensive
++    // authorization is deferred until fee/size and ordinary scripts pass.
++    if (m_active_chainstate.m_chainman.GetConsensus().epb_lab && epb3::TouchesReserved(tx, m_view)) {
++        const auto pq = epb3::MempoolShape(tx, m_view, m_active_chainstate.m_chain.Height() + 1);
++        if (pq == epb3::Gate::Unavailable) return state.Error(epb3::Reason(pq));
++        if (pq != epb3::Gate::Valid) return state.Invalid(TxValidationResult::TX_NOT_STANDARD, epb3::Reason(pq));
++    }
++
+     if (m_pool.m_opts.require_standard) {
+         state = ValidateInputsStandardness(tx, m_view);
+         if (state.IsInvalid()) {
+@@ -1134,16 +1162,30 @@
+     TxValidationState& state = ws.m_state;
+ 
+     constexpr script_verify_flags scriptVerifyFlags = STANDARD_SCRIPT_VERIFY_FLAGS;
++    const bool epb_reserved_policy = m_active_chainstate.m_chainman.GetConsensus().epb_lab && epb3::TouchesReserved(tx, m_view);
+ 
+     // Check input scripts and signatures.
+     // This is done last to help prevent CPU exhaustion denial-of-service attacks.
+-    if (!CheckInputScripts(tx, state, m_view, scriptVerifyFlags, true, false, ws.m_precomputed_txdata, GetValidationCache())) {
++    if (!CheckInputScripts(tx, state, m_view, scriptVerifyFlags, true, false, ws.m_precomputed_txdata, GetValidationCache(), nullptr, epb_reserved_policy)) {
+         // Detect a failure due to a missing witness so that p2p code can handle rejection caching appropriately.
+         if (!tx.HasWitness() && SpendsNonAnchorWitnessProg(tx, m_view)) {
+             state.Invalid(TxValidationResult::TX_WITNESS_STRIPPED,
+                     state.GetRejectReason(), state.GetDebugMessage());
+         }
+         return false; // state filled in by CheckInputScripts
++    }
++
++    if (epb_reserved_policy) {
++        unsigned used{0};
++        const auto& consensus = m_active_chainstate.m_chainman.GetConsensus();
++        const auto pq = epb3::CheckBlockTx(tx, m_view, consensus.hashGenesisBlock,
++                                           m_active_chainstate.m_chain.Height() + 1, used);
++        if (pq == epb3::Gate::Unavailable) return state.Error(epb3::Reason(pq));
++        if (pq == epb3::Gate::Authorization) {
++            // A bad witness must not poison the non-witness transaction ID.
++            return state.Invalid(tx.HasWitness() ? TxValidationResult::TX_WITNESS_MUTATED : TxValidationResult::TX_WITNESS_STRIPPED, epb3::Reason(pq));
++        }
++        if (pq != epb3::Gate::Valid) return state.Invalid(TxValidationResult::TX_NOT_STANDARD, epb3::Reason(pq));
+     }
+ 
+     return true;
+@@ -1832,6 +1874,7 @@
+ 
+ CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
+ {
++    if (consensusParams.epb_lab) return epb::Rewards(nHeight).Total();
+     int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
+     // Force block reward to zero when right shift is undefined.
+     if (halvings >= 64)
+@@ -2061,7 +2104,7 @@
+                        const CCoinsViewCache& inputs, script_verify_flags flags, bool cacheSigStore,
+                        bool cacheFullScriptStore, PrecomputedTransactionData& txdata,
+                        ValidationCache& validation_cache,
+-                       std::vector<CScriptCheck>* pvChecks)
++                       std::vector<CScriptCheck>* pvChecks, bool epb_reserved_policy)
+ {
+     if (tx.IsCoinBase()) return true;
+ 
+@@ -2078,7 +2121,7 @@
+     CSHA256 hasher = validation_cache.ScriptExecutionCacheHasher();
+     hasher.Write(UCharCast(tx.GetWitnessHash().begin()), 32).Write((unsigned char*)&flags, sizeof(flags)).Finalize(hashCacheEntry.begin());
+     AssertLockHeld(cs_main); //TODO: Remove this requirement by making CuckooCache not require external locks
+-    if (validation_cache.m_script_execution_cache.contains(hashCacheEntry, !cacheFullScriptStore)) {
++    if (!epb_reserved_policy && validation_cache.m_script_execution_cache.contains(hashCacheEntry, !cacheFullScriptStore)) {
+         return true;
+     }
+ 
+@@ -2105,7 +2148,13 @@
+         // spent being checked as a part of CScriptCheck.
+ 
+         // Verify signature
+-        CScriptCheck check(txdata.m_spent_outputs[i], tx, validation_cache.m_signature_cache, i, flags, cacheSigStore, &txdata);
++        auto input_flags = flags;
++        // Only exact native EPB reserved inputs waive the unknown-witness policy.
++        // All other policy flags, and all ordinary inputs, are unchanged.
++        if (epb_reserved_policy && epb3::Reserved(txdata.m_spent_outputs[i].scriptPubKey)) {
++            input_flags &= ~SCRIPT_VERIFY_DISCOURAGE_UPGRADABLE_WITNESS_PROGRAM;
++        }
++        CScriptCheck check(txdata.m_spent_outputs[i], tx, validation_cache.m_signature_cache, i, input_flags, cacheSigStore, &txdata);
+         if (pvChecks) {
+             pvChecks->emplace_back(std::move(check));
+         } else if (auto result = check(); result.has_value()) {
+@@ -2123,7 +2172,7 @@
+         }
+     }
+ 
+-    if (cacheFullScriptStore && !pvChecks) {
++    if (cacheFullScriptStore && !pvChecks && !epb_reserved_policy) {
+         // We executed all of the provided scripts, and were told to
+         // cache the result. Do so now.
+         validation_cache.m_script_execution_cache.insert(hashCacheEntry);
+@@ -2518,6 +2567,8 @@
+     CAmount nFees = 0;
+     int nInputs = 0;
+     int64_t nSigOpsCost = 0;
++    unsigned epb_pq_inputs = 0;
++    bool epb_worker_unavailable = false;
+     blockundo.vtxundo.reserve(block.vtx.size() - 1);
+     for (unsigned int i = 0; i < block.vtx.size(); i++)
+     {
+@@ -2555,6 +2606,23 @@
+             if (!SequenceLocks(tx, nLockTimeFlags, prevheights, *pindex)) {
+                 state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-txns-nonfinal",
+                               "contains a non-BIP68-final transaction " + tx.GetHash().ToString());
++                break;
++            }
++        }
++
++        // Mandatory EPB authorization and creation rules: before updating
++        // UTXOs, independently of assumevalid and script cache. Ordinary
++        // Bitcoin script validation below is not weakened or skipped.
++        if (params.GetConsensus().epb_lab) {
++            const auto pq = epb3::CheckBlockTx(tx, view, params.GetConsensus().hashGenesisBlock,
++                                              pindex->nHeight, epb_pq_inputs);
++            if (pq == epb3::Gate::Unavailable) {
++                epb_worker_unavailable = true;
++                state.Error(epb3::Reason(pq));
++                break;
++            }
++            if (pq != epb3::Gate::Valid) {
++                state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, epb3::Reason(pq));
+                 break;
+             }
+         }
+@@ -2610,6 +2678,9 @@
+         state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-amount",
+                       strprintf("coinbase pays too much (actual=%d vs limit=%d)", block.vtx[0]->GetValueOut(), blockReward));
+     }
++    if (params.GetConsensus().epb_lab && state.IsValid() && !epb::CheckRequiredOutputs(*block.vtx[0], pindex->nHeight)) {
++        state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-payout", "missing, duplicate or incorrect EPB laboratory allocation");
++    }
+     if (control) {
+         auto parallel_result = control->Complete();
+         if (parallel_result.has_value() && state.IsValid()) {
+@@ -2618,6 +2689,9 @@
+     }
+     if (!state.IsValid()) {
+         LogInfo("Block validation error: %s", state.ToString());
++        if (epb_worker_unavailable && !fJustCheck) {
++            return FatalError(m_chainman.GetNotifications(), state, _("EPB verifier unavailable; stopping without declaring the block invalid."));
++        }
+         return false;
+     }
+     const auto time_4{SteadyClock::now()};
+@@ -3084,6 +3158,15 @@
+     }
+     // Update m_chain & related variables.
+     m_chain.SetTip(*pindexNew);
++    if (m_mempool && m_chainman.GetConsensus().epb_lab && epb3::CreationPolicyChanges(pindexNew->nHeight, pindexNew->nHeight + 1)) {
++        // An ordinary forward tip can retire an output suite. Evict the
++        // now-ineligible transactions and their descendants before templates.
++        for (const auto& info : m_mempool->infoAll()) {
++            if (m_mempool->exists(info.tx->GetHash()) && !epb3::OutputsAllowed(*info.tx, pindexNew->nHeight + 1)) {
++                m_mempool->removeRecursive(*info.tx, MemPoolRemovalReason::REORG);
++            }
++        }
++    }
+     m_chainman.UpdateIBDStatus();
+     // Not fired while IBD is active. removeForBlock() above still runs.
+     if (m_mempool && m_chainman.m_options.signals && !m_chainman.IsInitialBlockDownload()) {

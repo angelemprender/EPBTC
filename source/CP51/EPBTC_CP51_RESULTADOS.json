@@ -1,0 +1,162 @@
+{
+  "checkpoint": "CP51",
+  "project": "EPBTC / BPQA 0.2.0",
+  "completed_at_utc": "2026-12-30T02:27:29.436394+00:00",
+  "verdict": "PASS_TARGETED_INTEGRATION_CANDIDATE_READY_FOR_LOCAL_PREPARATION",
+  "development_scope_closed": true,
+  "public_launch": false,
+  "production_installation_performed": false,
+  "identity": {
+    "genesis": "00000000d2cdbb180eaa2dacdf93f769665ad42c17f95dab995c72e07405cdea",
+    "profile": "0364042391f42071b82e4aab02bdba5c8a0ce943031f0d3d02d705b6680d8347",
+    "public_file_sha256": {
+      "genesis-possession.json": "2798f89d184429ed0895f2e6f91ccf5c8875ca17fe325786bfebd2f29a0b5c48",
+      "genesis.json": "b980df49d5c7e669b470e3b4188a1a9fb661bd51137f3f62f6e457fbab52c87f",
+      "profile.json": "1ee0559c6c5b79bb5ad2d908cb9f02d603654a7f6d2c3b6902c5f5fe745bf29a",
+      "reward-addresses.json": "da3b34bb21f8643e25bb24bdebfcfeed8154fa150d591db9edff2e269ed2fdc1",
+      "role-01.json": "361ebf61949ec8d77820971ada39fe3a02716b80f62f4fcd4d8603b0b7d0f3ce",
+      "role-02.json": "a222b2048292f938cfbd58196aa12cc79e42ddd74840056277aaf66e513a9648"
+    }
+  },
+  "prior": {
+    "CP50_sha256": "00dfcf9c998af04398680e704bb1430930ad84d6c8c523154e47d1a52b02e1d3",
+    "CP44_11blocks_SHA256": "512ec63edfe480c4b98e80219fe388cef9582b0acfb90699350f0826a30ab366",
+    "CP44_11blocks_status": "PASS",
+    "CP44_max_height_verified": 164,
+    "note": "prior tests not re-run and not attributed to CP51"
+  },
+  "implementation": {
+    "Rust_build": "rustc 1.100.1; --offline --locked --release --features epb6-candidate; exact CP50 8-file patch",
+    "source_scope": "CP42 sidecar + 3 changed files; BPQA + 5 changed files; no added product targets; unused CP48 lab binaries omitted from delivered source; actual public candidate generated identity",
+    "node_core_change": false,
+    "wallet_gui_or_SDK_change": false,
+    "new_functions": false,
+    "binaries_sha256": {
+      "epb-discovery-public-rehearsal": "efbdc76f7c645bb302eb05695307dfed6e139497f6c613fc4a47c170c52b2d7d",
+      "epb-peer-lab": "7d576e8d9ceadac405c28bf7abdbceb49fa0d5b157e9e8a27d840c89aff5e934",
+      "epb-peer-public-rehearsal": "63710385b04f43684d578c9df2643ac70aab8478ec1cbda91d075e9e493ec840",
+      "epb-policy-verify-lab": "595e282883664d02877359ef53c817d5ccf22aa55fb262cbf23803f6ef67db5c",
+      "epb-tunnel-lab": "4e2bfb74f8349922da9bb095c571faa8178c014841ae23653b398ecc4fc2fbe9",
+      "epb-wallet-rehearsal": "f449ceb78f834e7bedfb15aab7988cff73ab4053cbc73d2c05da9ea1f3887371"
+    },
+    "glibc_max_needed": "2.34"
+  },
+  "targeted_integration": {
+    "checks": [
+      {
+        "check": "existing_encrypted_wallet_read_only",
+        "status": "PASS",
+        "suite": 1
+      },
+      {
+        "check": "same_txid_and_size_new_witness",
+        "status": "PASS",
+        "suite": 1
+      },
+      {
+        "check": "candidate_wallet_native_block_and_mempool_gate",
+        "status": "PASS",
+        "suite": 1
+      },
+      {
+        "check": "cross_version_native_gate",
+        "status": "PASS",
+        "suite": 1
+      },
+      {
+        "check": "native_gate_rejects_modified_synthetic_witness",
+        "status": "PASS",
+        "suite": 1
+      },
+      {
+        "check": "existing_encrypted_wallet_read_only",
+        "status": "PASS",
+        "suite": 2
+      },
+      {
+        "check": "same_txid_and_size_new_witness",
+        "status": "PASS",
+        "suite": 2
+      },
+      {
+        "check": "candidate_wallet_native_block_and_mempool_gate",
+        "status": "PASS",
+        "suite": 2
+      },
+      {
+        "check": "cross_version_native_gate",
+        "status": "PASS",
+        "suite": 2
+      },
+      {
+        "check": "native_gate_rejects_modified_synthetic_witness",
+        "status": "PASS",
+        "suite": 2
+      },
+      {
+        "check": "existing_encrypted_wallet_read_only",
+        "status": "PASS",
+        "suite": 3
+      },
+      {
+        "check": "same_txid_and_size_new_witness",
+        "status": "PASS",
+        "suite": 3
+      },
+      {
+        "check": "candidate_wallet_native_block_and_mempool_gate",
+        "status": "PASS",
+        "suite": 3
+      },
+      {
+        "check": "cross_version_native_gate",
+        "status": "PASS",
+        "suite": 3
+      },
+      {
+        "check": "native_gate_rejects_modified_synthetic_witness",
+        "status": "PASS",
+        "suite": 3
+      },
+      {
+        "check": "encrypted_transport_loopback_existing_test_single_roundtrip",
+        "status": "PASS"
+      }
+    ],
+    "pass": 16,
+    "fail": 0,
+    "scope": "actual candidate wallet binaries with unchanged CP44 SDK and encrypted synthetic vaults; native CP42 C++ authorization gate CheckBlockTx/CheckMempoolTx with synthetic in-memory coins and actual worker binaries; previous-version signing and verification cross-check; loopback transport (synthetic identities). No live chain or full daemon."
+  },
+  "packaging_checks": {
+    "exact_CP50_source_hashes": "PASS",
+    "six_rust_binaries_candidate_feature": "PASS",
+    "copy_and_manifest_inert_fixture": "PASS",
+    "tampered_inert_manifest_rejected": "PASS",
+    "notes": "Initial compile error in lab-only C++ harness (consteval constructor used for runtime string) fixed using FromHex and explicit bounded fixture height cast; final harness compiled and ran. Product code unchanged. Staging test uses inert source fixture; not a test of user’s real installation."
+  },
+  "native_gate_scope": {
+    "headers": "CP42 C++ gate and adapter from existing patched source",
+    "primitive_source_match": {
+      "coins.cpp": "bed8e14ab614c1f2042260c9612abe46a12d96470413fb25f1f7112a2c36a940",
+      "primitives/transaction.cpp": "82fdf15e4e4e08c60511428910bec05170cae594445d1b8b67e9fa9739d8fb9e"
+    },
+    "primitive_link": "precompiled local Core static libraries; both corresponding sources byte-identical in local build source vs CP42",
+    "not_full_node": true
+  },
+  "remains": "One operator-side preparation on Mint against real CP44 installed software. No update to original live node or datadir. Check native probe and local disposable wallet; preserve old runtime. No additional development checkpoint planned; packaging/publication after operator authorization.",
+  "limits": [
+    "Full bitcoind daemon and GUI visual operation not exercised here; previous CP44 reports apply to prior binaries.",
+    "No mining, no actual live wallet or secret used, no publication and no Internet test.",
+    "No independent physical side-channel assessment or crypto certification."
+  ],
+  "evidence_sha256": {
+    "evidencia/CP44_ALCANCE.md": "70dae99b18c4bd020b510134049714d3e2c6179e75f976e66f34fdb983cfb481",
+    "evidencia/native-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidencia/native-gate.cpp": "9a31ec043a6f959aed51933ca65c4e6359d134211a37dd0eb72092f971a2b0ef",
+    "evidencia/old-build.log": "996d612478878295909d156bace5a16b7a40f960fe052f36babed658713d9958",
+    "evidencia/peer-smoke.log": "842e7bb2f35066b544f2fde22ccd8fc6c12f2daf10432978427b758c4904a275",
+    "evidencia/rust-build.log": "d5f749d6cc3e15e674a8786b9dc86d06a4309523cc27db99f4010de17a0ee221",
+    "evidencia/test-cp51.py": "f263783cd9d67124dff01d62446a03efc0eb47239f1f5896e6a738a4e653cf74",
+    "evidencia/wallet-native.log": "00a39b4b668e89f15bb92ebc18ebe18ae41ebae2cfdf1d288a58497d177ede73"
+  }
+}

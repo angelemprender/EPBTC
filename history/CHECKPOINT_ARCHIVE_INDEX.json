@@ -1,0 +1,122 @@
+[
+  {
+    "file": "EPBTC_CHECKPOINT_01.tar.gz",
+    "bytes": 15446264,
+    "sha256": "a81a40420e3627b5ba2a601b97e57182a4c22a867431ac8de7cc619f94a101d8"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_02.tar.gz",
+    "bytes": 15460900,
+    "sha256": "cbde2d6d58e5e47d6bc624f9094c6b02fd6150be3a89f43e09d6724a1a5b896e"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_03.tar.gz",
+    "bytes": 15481679,
+    "sha256": "5ec465250b6cb13152cdcbc431a8d7f71bb94f784f597a00135c97cd772b638f"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_04.tar.gz",
+    "bytes": 15573492,
+    "sha256": "92c4738c5ddef670b1c364db14cfa3b5d3ed46057c2a5d085cd805d628311128"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_05.tar.gz",
+    "bytes": 15601162,
+    "sha256": "d0814536648869f50630e7e11478f2250458aae6bf0637939be5de20438d33b8"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_06.tar.gz",
+    "bytes": 15632111,
+    "sha256": "b509a605edad6d2e097a64fcd5f988522097cf9d71e6442bbb2a86a785e36440"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_15.zip",
+    "bytes": 17149965,
+    "sha256": "26ec1cba561ee7376065dc8b18856cdb8b4e684ba834a398a83ad8916c6f5057"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_16.zip",
+    "bytes": 17601074,
+    "sha256": "d5f634e093dec8da238fbe41fa63fcef2cdf8c60e94c759ec3892f9442d9380e"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_17.zip",
+    "bytes": 17630429,
+    "sha256": "3c5aaf44c93c48366197ac411035cdc9641f3fd872d268ab30dcadec36d17316"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_18.zip",
+    "bytes": 17944546,
+    "sha256": "f5d597bbc7b218ad8afc1279e1a1e601d46bd3ed3176f57a5daabc2dc23ea24d"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_19.zip",
+    "bytes": 17979103,
+    "sha256": "7752059f9743458c52467298928c54a2d8a60cd5db2750bfd5a2d59e55a6b1eb"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_30.zip",
+    "bytes": 79805147,
+    "sha256": "e38784c3276864d490e057429378eda71931f9943b232204ee60c2b8dfd71b13"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_31.zip",
+    "bytes": 79849927,
+    "sha256": "708d3722b69cc7cb2a5feb5b1f92afdcdeaecc9dc83455a87f31dcc432623bc9"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_32.zip",
+    "bytes": 80474799,
+    "sha256": "46f57bdf7cc7c11d6d0474882a571da5b4fe5cf978a9f8e724dac61fc8eabfa0"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_33.zip",
+    "bytes": 80596686,
+    "sha256": "2bf18e8f792d8f5db3319e3103a7e95c440dcd5f79d8aa70231e9bec397755f1"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_34.zip",
+    "bytes": 81821415,
+    "sha256": "a0e29e77178e1a517849a6b4d723a1c2e43c7f93841ba64dbfbb69924391dc25"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_35.zip",
+    "bytes": 82117655,
+    "sha256": "0ade32383350b991d8cf3ce8b81e736daecfc6f528473038c0d2a018c7ba0061"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_36.zip",
+    "bytes": 82145091,
+    "sha256": "9704368f27193fcca59a1ac01a46bfda42adb60ad3f8b56d62772b05ba1d7f5d"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_37.zip",
+    "bytes": 82166385,
+    "sha256": "b9192e0ebdaa09a216381759828ddf072b941f623a48cd30c71875f4f724e6ca"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_38.zip",
+    "bytes": 82699898,
+    "sha256": "5bddf7c9a1752c8b83ce107a92ed9f2622b11da2b1cab64b18597c1e9a2b40be"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_39.zip",
+    "bytes": 88750189,
+    "sha256": "2b3325055a730f240158cb24bf299bc8ba49001a2373011baef84e9e9c73906d"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_40.zip",
+    "bytes": 88768739,
+    "sha256": "192fcbccf30e541e9030a54deccfad551103b93017541b63195fa042e6fdc863"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_41.zip",
+    "bytes": 88787782,
+    "sha256": "85b08938441a2d614b5ebe9111018d4093cbdcb3a97f18cb8cc060ee27c7b344"
+  },
+  {
+    "file": "EPBTC_CHECKPOINT_42.zip",
+    "bytes": 88804307,
+    "sha256": "b4de0802533de27c3e6cb903aed9de455cfcd00fa751d761df3affed38916210"
+  }
+]

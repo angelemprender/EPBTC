@@ -1,0 +1,327 @@
+diff --git a/src/bitcoind.cpp b/src/bitcoind.cpp
+index 88e73be..bfd6e64 100644
+--- a/src/bitcoind.cpp
++++ b/src/bitcoind.cpp
+@@ -121,6 +121,8 @@ static bool ParseArgs(NodeContext& node, int argc, char* argv[])
+         return InitError(Untranslated(strprintf("Error parsing command line arguments: %s", error)));
+     }
+ 
++    if (HelpRequested(args) || args.GetBoolArg("-version", false)) return true;
++
+     if (auto error = common::InitConfig(args)) {
+         return InitError(error->message, error->details);
+     }
+diff --git a/src/chainparams.cpp b/src/chainparams.cpp
+index bab4384..9018e07 100644
+--- a/src/chainparams.cpp
++++ b/src/chainparams.cpp
+@@ -164,6 +164,8 @@ std::unique_ptr<const CChainParams> CreateChainParams(const ArgsManager& args, c
+ 
+ void SelectParams(const ChainType chain)
+ {
++    if (chain != ChainType::REGTEST) throw std::runtime_error("EPB LAB does not support public Bitcoin chains");
++    if (!gArgs.IsArgSet("-datadir")) throw std::runtime_error("EPB LAB requires an explicit private -datadir");
+     SelectBaseParams(chain);
+     globalChainParams = CreateChainParams(gArgs, chain);
+ }
+diff --git a/src/chainparamsbase.cpp b/src/chainparamsbase.cpp
+index f62e455..77773ed 100644
+--- a/src/chainparamsbase.cpp
++++ b/src/chainparamsbase.cpp
+@@ -10,6 +10,7 @@
+ #include <util/chaintype.h>
+ 
+ #include <cassert>
++#include <stdexcept>
+ 
+ void SetupChainParamsBaseOptions(ArgsManager& argsman)
+ {
+@@ -49,13 +50,14 @@ std::unique_ptr<CBaseChainParams> CreateBaseChainParams(const ChainType chain)
+     case ChainType::SIGNET:
+         return std::make_unique<CBaseChainParams>("signet", 38332);
+     case ChainType::REGTEST:
+-        return std::make_unique<CBaseChainParams>("regtest", 18443);
++        return std::make_unique<CBaseChainParams>("epb-lab", 29443);
+     }
+     assert(false);
+ }
+ 
+ void SelectBaseParams(const ChainType chain)
+ {
++    if (chain != ChainType::REGTEST) throw std::runtime_error("EPB LAB only: explicit -regtest and a private datadir are required");
+     globalChainBaseParams = CreateBaseChainParams(chain);
+     gArgs.SelectConfigNetwork(ChainTypeToString(chain));
+ }
+diff --git a/src/consensus/params.h b/src/consensus/params.h
+index 99096e0..c771918 100644
+--- a/src/consensus/params.h
++++ b/src/consensus/params.h
+@@ -88,6 +88,7 @@ struct BIP9Deployment {
+ struct Params {
+     uint256 hashGenesisBlock;
+     int nSubsidyHalvingInterval;
++    bool epb_lab{false}; // Private research chain only
+     /**
+      * Hashes of blocks that
+      * - are known to be consensus valid, and
+diff --git a/src/epb/lab_rewards.h b/src/epb/lab_rewards.h
+new file mode 100644
+index 0000000..5c69441
+--- /dev/null
++++ b/src/epb/lab_rewards.h
+@@ -0,0 +1,62 @@
++// EPB research candidate, not production economics. MIT, compatible with Bitcoin Core.
++#ifndef BITCOIN_EPB_LAB_REWARDS_H
++#define BITCOIN_EPB_LAB_REWARDS_H
++#include <consensus/amount.h>
++#include <primitives/transaction.h>
++#include <script/script.h>
++#include <array>
++#include <vector>
++namespace epb {
++struct LabReward {
++    CAmount miner;
++    CAmount creator;
++    CAmount custodian;
++    CAmount initial;
++    constexpr CAmount Total() const { return miner + creator + custodian + initial; }
++};
++// Candidate schedule: the initial allocation is offset against the first 210000 subsidies.
++constexpr LabReward Rewards(int height) {
++    if (height <= 0) return {};
++    const int halvings = height / 210000;
++    const CAmount nominal = halvings >= 64 ? 0 : (50 * COIN) >> halvings;
++    const CAmount ordinary = nominal - (height <= 210000 ? 5000000 : 0);
++    const CAmount creator = height < 262800 ? ordinary / 100 : 0;
++    const CAmount custodian = height < 420000 ? ordinary / 100 : 0;
++    return {ordinary - creator - custodian, creator, custodian, height == 1 ? 10500 * COIN : 0};
++}
++// These scripts are intentionally PUBLIC, anyone-can-spend placeholders, only for lab testing.
++// They must never be used on a chain with monetary value. Not a custody/succession implementation.
++inline CScript LabRoleScript(unsigned char tag) {
++    return CScript() << std::vector<unsigned char>{'E','P','B','L','A','B',tag} << OP_DROP << OP_TRUE;
++}
++inline std::array<CAmount,3> RoleAmounts(int height) {
++    const auto reward = Rewards(height);
++    return {reward.creator, reward.custodian, reward.initial};
++}
++inline std::vector<CTxOut> RequiredOutputs(int height) {
++    std::vector<CTxOut> outputs;
++    const auto amounts = RoleAmounts(height);
++    for (unsigned i = 0; i < amounts.size(); ++i) {
++        if (amounts[i] > 0) outputs.emplace_back(amounts[i], LabRoleScript(static_cast<unsigned char>(i+1)));
++    }
++    return outputs;
++}
++inline bool CheckRequiredOutputs(const CTransaction& coinbase, int height) {
++    const auto amounts = RoleAmounts(height);
++    for (unsigned i = 0; i < amounts.size(); ++i) {
++        const auto script = LabRoleScript(static_cast<unsigned char>(i+1));
++        unsigned count = 0;
++        for (const auto& out : coinbase.vout) {
++            if (out.scriptPubKey != script) continue;
++            if (out.nValue != amounts[i] || amounts[i] == 0) return false;
++            ++count;
++        }
++        if (count != (amounts[i] > 0 ? 1U : 0U)) return false;
++    }
++    return true;
++}
++static_assert(Rewards(1).Total() == 1054995000000LL);
++static_assert(Rewards(262800).creator == 0);
++static_assert(Rewards(420000).custodian == 0);
++} // namespace epb
++#endif
+diff --git a/src/kernel/chainparams.cpp b/src/kernel/chainparams.cpp
+index a071833..a9360ec 100644
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -592,7 +592,8 @@ public:
+         m_chain_type = ChainType::REGTEST;
+         consensus.signet_blocks = false;
+         consensus.signet_challenge.clear();
+-        consensus.nSubsidyHalvingInterval = 150;
++        consensus.nSubsidyHalvingInterval = 210000;
++        consensus.epb_lab = true;
+         consensus.BIP34Height = 1; // Always active unless overridden
+         consensus.BIP34Hash = uint256();
+         consensus.BIP65Height = 1;  // Always active unless overridden
+@@ -617,51 +618,30 @@ public:
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+-        pchMessageStart[0] = 0xfa;
+-        pchMessageStart[1] = 0xbf;
+-        pchMessageStart[2] = 0xb5;
+-        pchMessageStart[3] = 0xda;
+-        nDefaultPort = 18444;
++        pchMessageStart[0] = 0xe7;
++        pchMessageStart[1] = 0x50;
++        pchMessageStart[2] = 0x42;
++        pchMessageStart[3] = 0x01;
++        nDefaultPort = 29444;
+         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+ 
+         ApplyDeploymentOptions(opts.dep_opts);
+ 
+-        genesis = CreateGenesisBlock(1296688602, 2, 0x207fffff, 1, 50 * COIN);
++        genesis = CreateGenesisBlock("EPB LAB candidate v0 independent research only", CScript() << OP_RETURN, 1766707200, 0, 0x207fffff, 1, 0);
+         consensus.hashGenesisBlock = genesis.GetHash();
+-        assert(consensus.hashGenesisBlock == uint256{"0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206"});
+-        assert(genesis.hashMerkleRoot == uint256{"4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b"});
++        assert(consensus.hashGenesisBlock == uint256{"3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9"});
++        assert(genesis.hashMerkleRoot == uint256{"643b7b69896b8dfe2c6ebb2c053f691c86e258683c4f7d561aec40239506da87"});
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+-        vSeeds.emplace_back("dummySeed.invalid.");
++        // No DNS seeds in this private research chain.
+ 
+         fDefaultConsistencyChecks = true;
+         m_is_mockable_chain = true;
+ 
+-        m_assumeutxo_data = {
+-            {   // For use by unit tests
+-                .height = 110,
+-                .hash_serialized = AssumeutxoHash{uint256{"86e9a1205b418b16dde3a18a78c730e30137e28466bda5dbf6b33ab8fc05447c"}},
+-                .m_chain_tx_count = 111,
+-                .blockhash = uint256{"135eec25a6fb277884e5824e7aa7d052c4868161c99a5122170b5266f86c273d"},
+-            },
+-            {
+-                // For use by fuzz target src/test/fuzz/utxo_snapshot.cpp
+-                .height = 200,
+-                .hash_serialized = AssumeutxoHash{uint256{"17dcc016d188d16068907cdeb38b75691a118d43053b8cd6a25969419381d13a"}},
+-                .m_chain_tx_count = 201,
+-                .blockhash = uint256{"385901ccbd69dff6bbd00065d01fb8a9e464dede7cfe0372443884f9b1dcf6b9"},
+-            },
+-            {
+-                // For use by test/functional/feature_assumeutxo.py and test/functional/tool_bitcoin_chainstate.py
+-                .height = 299,
+-                .hash_serialized = AssumeutxoHash{uint256{"106b2c56233e378a824cf0d5ff2be42ed32c72f1605c9be288d00942908a40ac"}},
+-                .m_chain_tx_count = 334,
+-                .blockhash = uint256{"0c552ced4721c249a389eb9b08cb8da261cd46f0e7b5f9d064d48f3113406853"},
+-            },
+-        };
++        m_assumeutxo_data.clear(); // No Bitcoin snapshots accepted in this chain.
+ 
+         chainTxData = ChainTxData{
+             .nTime = 0,
+@@ -669,13 +649,13 @@ public:
+             .dTxRate = 0.001, // Set a non-zero rate to make it testable
+         };
+ 
+-        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,111);
+-        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,196);
+-        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,239);
++        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,95);
++        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,115);
++        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,231);
+         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+ 
+-        bech32_hrp = "bcrt";
++        bech32_hrp = "epblab";
+ 
+         // Copied from Testnet4.
+         m_headers_sync_params = HeadersSyncParams{
+diff --git a/src/node/miner.cpp b/src/node/miner.cpp
+index 358df02..c460138 100644
+--- a/src/node/miner.cpp
++++ b/src/node/miner.cpp
+@@ -4,6 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <node/miner.h>
++#include <epb/lab_rewards.h>
+ 
+ #include <chain.h>
+ #include <chainparams.h>
+@@ -189,6 +190,14 @@ std::unique_ptr<CBlockTemplate> BlockAssembler::CreateNewBlock()
+     const CAmount block_reward{nFees + GetBlockSubsidy(nHeight, chainparams.GetConsensus())};
+     coinbaseTx.vout[0].nValue = block_reward;
+     coinbase_tx.block_reward_remaining = block_reward;
++    if (chainparams.GetConsensus().epb_lab) {
++        for (const auto& out : epb::RequiredOutputs(nHeight)) {
++            coinbaseTx.vout[0].nValue -= out.nValue;
++            coinbase_tx.block_reward_remaining -= out.nValue;
++            coinbaseTx.vout.push_back(out);
++            coinbase_tx.required_outputs.push_back(out);
++        }
++    }
+ 
+     // Start the coinbase scriptSig with the block height as required by BIP34.
+     // Mining clients are expected to append extra data to this prefix, so
+diff --git a/src/rpc/mining.cpp b/src/rpc/mining.cpp
+index fac63f7..d7bc247 100644
+--- a/src/rpc/mining.cpp
++++ b/src/rpc/mining.cpp
+@@ -712,7 +712,13 @@ static RPCMethod getblocktemplate()
+                 {
+                     {RPCResult::Type::STR_HEX, "key", "values must be in the coinbase (keys may be ignored)"},
+                 }},
+-                {RPCResult::Type::NUM, "coinbasevalue", "maximum allowable input to coinbase transaction, including the generation award and transaction fees (in satoshis)"},
++                {RPCResult::Type::NUM, "coinbasevalue", "maximum miner output (in satoshis), excluding mandatory EPB laboratory outputs"},
++                {RPCResult::Type::ARR, "epblab_required_outputs", /*optional=*/true, "EPB laboratory required non-zero outputs, excluded from coinbasevalue", {
++                    {RPCResult::Type::OBJ, "", "", {
++                        {RPCResult::Type::NUM, "value", "value in Polym"},
++                        {RPCResult::Type::STR_HEX, "scriptPubKey", "required laboratory script"},
++                    }},
++                }},
+                 {RPCResult::Type::STR, "longpollid", "an id to include with a request to longpoll on an update to this template"},
+                 {RPCResult::Type::STR, "target", "The hash target"},
+                 {RPCResult::Type::NUM_TIME, "mintime", "The minimum timestamp appropriate for the next block time, expressed in " + UNIX_EPOCH_TIME + ". Adjusted for the proposed BIP94 timewarp rule."},
+@@ -1056,9 +1062,19 @@ static RPCMethod getblocktemplate()
+         result.pushKV("signet_challenge", HexStr(consensusParams.signet_challenge));
+     }
+ 
+-    if (auto coinbase{block_template->getCoinbaseTx()}; coinbase.required_outputs.size() > 0) {
+-        CHECK_NONFATAL(coinbase.required_outputs.size() == 1); // Only one output is currently expected
+-        result.pushKV("default_witness_commitment", HexStr(coinbase.required_outputs[0].scriptPubKey));
++    if (const int witness_index = GetWitnessCommitmentIndex(block); witness_index != NO_WITNESS_COMMITMENT) {
++        result.pushKV("default_witness_commitment", HexStr(block.vtx[0]->vout[witness_index].scriptPubKey));
++    }
++    if (consensusParams.epb_lab) {
++        UniValue required(UniValue::VARR);
++        for (const auto& out : block_template->getCoinbaseTx().required_outputs) {
++            if (out.nValue == 0) continue;
++            UniValue entry(UniValue::VOBJ);
++            entry.pushKV("value", out.nValue);
++            entry.pushKV("scriptPubKey", HexStr(out.scriptPubKey));
++            required.push_back(std::move(entry));
++        }
++        result.pushKV("epblab_required_outputs", std::move(required));
+     }
+ 
+     return result;
+diff --git a/src/validation.cpp b/src/validation.cpp
+index c85a3af..30814eb 100644
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -6,6 +6,7 @@
+ #include <bitcoin-build-config.h> // IWYU pragma: keep
+ 
+ #include <validation.h>
++#include <epb/lab_rewards.h>
+ 
+ #include <arith_uint256.h>
+ #include <chain.h>
+@@ -1832,6 +1833,7 @@ PackageMempoolAcceptResult ProcessNewPackage(Chainstate& active_chainstate, CTxM
+ 
+ CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
+ {
++    if (consensusParams.epb_lab) return epb::Rewards(nHeight).Total();
+     int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
+     // Force block reward to zero when right shift is undefined.
+     if (halvings >= 64)
+@@ -2610,6 +2612,9 @@ bool Chainstate::ConnectBlock(const CBlock& block, BlockValidationState& state,
+         state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-amount",
+                       strprintf("coinbase pays too much (actual=%d vs limit=%d)", block.vtx[0]->GetValueOut(), blockReward));
+     }
++    if (params.GetConsensus().epb_lab && state.IsValid() && !epb::CheckRequiredOutputs(*block.vtx[0], pindex->nHeight)) {
++        state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-payout", "missing, duplicate or incorrect EPB laboratory allocation");
++    }
+     if (control) {
+         auto parallel_result = control->Complete();
+         if (parallel_result.has_value() && state.IsValid()) {

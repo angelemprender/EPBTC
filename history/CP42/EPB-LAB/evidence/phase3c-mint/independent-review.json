@@ -1,0 +1,142 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "zip_crc_complete_sha256_manifests",
+      "status": "PASS",
+      "preflight_entries": 1,
+      "run_entries": 22,
+      "package_entries": 530
+    },
+    {
+      "name": "mint_native_preflight_and_helper_checks",
+      "status": "PASS",
+      "preflight_passed": 9,
+      "helper_tests": 6,
+      "platform": "Linux",
+      "python": "3.12.3",
+      "libc": [
+        "glibc",
+        "2.39"
+      ]
+    },
+    {
+      "name": "native_13_checks_match_raw_execution_log",
+      "status": "PASS",
+      "native_checks": 13,
+      "nodes": 3,
+      "tunnel_pairs": 2
+    },
+    {
+      "name": "exact_cp15_and_binary_provenance",
+      "status": "PASS",
+      "cp15_files": 506,
+      "package_binaries": 8,
+      "execution_binary_hashes": 6
+    },
+    {
+      "name": "recalculated_272_reward_rows",
+      "status": "PASS",
+      "totals_polym": {
+        "creator": 13586400000,
+        "custodian": 13586400000,
+        "initial": 1050000000000,
+        "fees": 100000,
+        "miner_total": 1331467300000,
+        "issuance": 2408640000000
+      },
+      "utxos": 834
+    },
+    {
+      "name": "reconstructed_canonical_chain_from_all_six_zmq_paths",
+      "status": "PASS",
+      "records": 3332,
+      "stage_path_checks": 20,
+      "paths": [
+        {
+          "node": "A",
+          "transport": "tcp",
+          "records": 560,
+          "connects": 276,
+          "disconnects": 4,
+          "canonical_blocks": 272
+        },
+        {
+          "node": "A",
+          "transport": "unix",
+          "records": 560,
+          "connects": 276,
+          "disconnects": 4,
+          "canonical_blocks": 272
+        },
+        {
+          "node": "B",
+          "transport": "tcp",
+          "records": 560,
+          "connects": 276,
+          "disconnects": 4,
+          "canonical_blocks": 272
+        },
+        {
+          "node": "B",
+          "transport": "unix",
+          "records": 560,
+          "connects": 276,
+          "disconnects": 4,
+          "canonical_blocks": 272
+        },
+        {
+          "node": "C",
+          "transport": "tcp",
+          "records": 546,
+          "connects": 272,
+          "disconnects": 0,
+          "canonical_blocks": 272
+        },
+        {
+          "node": "C",
+          "transport": "unix",
+          "records": 546,
+          "connects": 272,
+          "disconnects": 0,
+          "canonical_blocks": 272
+        }
+      ]
+    },
+    {
+      "name": "archived_observation_merkle_proofs",
+      "status": "PASS",
+      "snapshot_proofs_rechecked": 24,
+      "final_proofs_reported_by_runtime": 24,
+      "final_root": "974973c194b110dbf962e36e4a71c334caae0faf68d71cb4bdfb7647910f961f"
+    },
+    {
+      "name": "journal_hash_chains_recomputed",
+      "status": "PASS",
+      "entries": {
+        "A": 8,
+        "B": 8,
+        "C": 6
+      }
+    },
+    {
+      "name": "actual_adapter_log_matches_event_observation",
+      "status": "PASS",
+      "scenario_seconds": 4.153414636999969,
+      "fallback_seconds": 120
+    },
+    {
+      "name": "node_logs_confirm_final_tip_verifychain_and_shutdown",
+      "status": "PASS",
+      "epb_nodes": 3,
+      "isolated_original_bitcoin": 1,
+      "bridge_processes": 4
+    }
+  ],
+  "received_archives": {
+    "EPBTC_RESULTADOS_3C_20261227T170738706533Z.zip": "64c1d54002c68b91e235383d17b1f292230e60ee1562bdcb7fe7ffa35617aaa4",
+    "EPBTC_RESULTADOS_3C_20261227T170827187183Z.zip": "5524c376e2d51d68a7148cdb055ffd2cd7372b4fe4cda329232072e873e69307"
+  },
+  "mint_package_sha256": "c7f35646ae9e4bd409b9b579193be13c75a3350963cc41f7cc2d89319b70cecb",
+  "scope": "Offline validation of returned evidence; not an independent recreation of the Mint run, not a public-network/security audit. Final 24 proofs are runtime reports; 24 milestone proofs were separately archived and rechecked."
+}

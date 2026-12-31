@@ -1,0 +1,532 @@
+{
+  "status": "offline economic candidate, not ratified, no keys/scripts, no real value",
+  "network_activation": false,
+  "options": {
+    "A": {
+      "fingerprint_sha256": "ae196a9e54b63401bd765b55a4b8ec2cacaf621b184cbc828afea79b977f0acf",
+      "creator_reward_blocks": 262799,
+      "custodian_reward_blocks": 419999,
+      "creator_target_days": "1824.993055555555555555555556",
+      "custodian_target_days": "2916.659722222222222222222222",
+      "all_scheduled_subsidies_claimed": {
+        "polym": {
+          "nominal": 2099994997690000,
+          "reserve_offset": 1050000000000,
+          "creator_periodic": 11809450000000,
+          "creator_initial": 1050000000000,
+          "personal": 12859450000000,
+          "custodian": 15739450000000,
+          "miner_subsidy": 2071396097690000,
+          "issuance": 2099994997690000
+        },
+        "epbtc": {
+          "nominal": "20999949.9769",
+          "reserve_offset": "10500",
+          "creator_periodic": "118094.5",
+          "creator_initial": "10500",
+          "personal": "128594.5",
+          "custodian": "157394.5",
+          "miner_subsidy": "20713960.9769",
+          "issuance": "20999949.9769"
+        }
+      },
+      "boundary_vectors": [
+        {
+          "height": 0,
+          "issuance_polym": 0,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 0,
+          "reserve_offset_polym": 0,
+          "logical_outputs": []
+        },
+        {
+          "height": 1,
+          "issuance_polym": 1054995000000,
+          "personal_polym": 1050049950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 1050000000000,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 1050049950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 2,
+          "issuance_polym": 4995000000,
+          "personal_polym": 49950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 209999,
+          "issuance_polym": 4995000000,
+          "personal_polym": 49950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 210000,
+          "issuance_polym": 2495000000,
+          "personal_polym": 24950000,
+          "creator_periodic_polym": 24950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 24950000,
+          "miner_subsidy_polym": 2445100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 24950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 24950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2445100000
+            }
+          ]
+        },
+        {
+          "height": 210001,
+          "issuance_polym": 2500000000,
+          "personal_polym": 25000000,
+          "creator_periodic_polym": 25000000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2450000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2450000000
+            }
+          ]
+        },
+        {
+          "height": 262799,
+          "issuance_polym": 2500000000,
+          "personal_polym": 25000000,
+          "creator_periodic_polym": 25000000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2450000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2450000000
+            }
+          ]
+        },
+        {
+          "height": 262800,
+          "issuance_polym": 2500000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2475000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2475000000
+            }
+          ]
+        },
+        {
+          "height": 419999,
+          "issuance_polym": 2500000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2475000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2475000000
+            }
+          ]
+        },
+        {
+          "height": 420000,
+          "issuance_polym": 1250000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 1250000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "miner",
+              "amount_polym": 1250000000
+            }
+          ]
+        },
+        {
+          "height": 6930000,
+          "issuance_polym": 0,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 0,
+          "reserve_offset_polym": 0,
+          "logical_outputs": []
+        }
+      ]
+    },
+    "B": {
+      "fingerprint_sha256": "abb6a216f0559c0c67c710f3f90a07fb3da724abbe042fbaab290069aa0173e9",
+      "creator_reward_blocks": 262800,
+      "custodian_reward_blocks": 420480,
+      "creator_target_days": "1825",
+      "custodian_target_days": "2920",
+      "all_scheduled_subsidies_claimed": {
+        "polym": {
+          "nominal": 2099994997690000,
+          "reserve_offset": 1050000000000,
+          "creator_periodic": 11809475000000,
+          "creator_initial": 1050000000000,
+          "personal": 12859475000000,
+          "custodian": 15745462500000,
+          "miner_subsidy": 2071390060190000,
+          "issuance": 2099994997690000
+        },
+        "epbtc": {
+          "nominal": "20999949.9769",
+          "reserve_offset": "10500",
+          "creator_periodic": "118094.75",
+          "creator_initial": "10500",
+          "personal": "128594.75",
+          "custodian": "157454.625",
+          "miner_subsidy": "20713900.6019",
+          "issuance": "20999949.9769"
+        }
+      },
+      "boundary_vectors": [
+        {
+          "height": 0,
+          "issuance_polym": 0,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 0,
+          "reserve_offset_polym": 0,
+          "logical_outputs": []
+        },
+        {
+          "height": 1,
+          "issuance_polym": 1054995000000,
+          "personal_polym": 1050049950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 1050000000000,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 1050049950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 2,
+          "issuance_polym": 4995000000,
+          "personal_polym": 49950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 209999,
+          "issuance_polym": 4995000000,
+          "personal_polym": 49950000,
+          "creator_periodic_polym": 49950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 49950000,
+          "miner_subsidy_polym": 4895100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 49950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 4895100000
+            }
+          ]
+        },
+        {
+          "height": 210000,
+          "issuance_polym": 2495000000,
+          "personal_polym": 24950000,
+          "creator_periodic_polym": 24950000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 24950000,
+          "miner_subsidy_polym": 2445100000,
+          "reserve_offset_polym": 5000000,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 24950000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 24950000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2445100000
+            }
+          ]
+        },
+        {
+          "height": 210001,
+          "issuance_polym": 2500000000,
+          "personal_polym": 25000000,
+          "creator_periodic_polym": 25000000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2450000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2450000000
+            }
+          ]
+        },
+        {
+          "height": 262800,
+          "issuance_polym": 2500000000,
+          "personal_polym": 25000000,
+          "creator_periodic_polym": 25000000,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2450000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "01",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2450000000
+            }
+          ]
+        },
+        {
+          "height": 262801,
+          "issuance_polym": 2500000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 25000000,
+          "miner_subsidy_polym": 2475000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "02",
+              "amount_polym": 25000000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 2475000000
+            }
+          ]
+        },
+        {
+          "height": 420000,
+          "issuance_polym": 1250000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 12500000,
+          "miner_subsidy_polym": 1237500000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "02",
+              "amount_polym": 12500000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 1237500000
+            }
+          ]
+        },
+        {
+          "height": 420480,
+          "issuance_polym": 1250000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 12500000,
+          "miner_subsidy_polym": 1237500000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "02",
+              "amount_polym": 12500000
+            },
+            {
+              "role_id": "miner",
+              "amount_polym": 1237500000
+            }
+          ]
+        },
+        {
+          "height": 420481,
+          "issuance_polym": 1250000000,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 1250000000,
+          "reserve_offset_polym": 0,
+          "logical_outputs": [
+            {
+              "role_id": "miner",
+              "amount_polym": 1250000000
+            }
+          ]
+        },
+        {
+          "height": 6930000,
+          "issuance_polym": 0,
+          "personal_polym": 0,
+          "creator_periodic_polym": 0,
+          "creator_initial_polym": 0,
+          "custodian_polym": 0,
+          "miner_subsidy_polym": 0,
+          "reserve_offset_polym": 0,
+          "logical_outputs": []
+        }
+      ]
+    }
+  }
+}

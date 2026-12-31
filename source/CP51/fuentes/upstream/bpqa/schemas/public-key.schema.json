@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:bpqa:1:public-key",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "algorithm",
+    "key_id",
+    "public_key"
+  ],
+  "properties": {
+    "format": {
+      "const": "bpqa-public-key"
+    },
+    "version": {
+      "const": 1
+    },
+    "algorithm": {
+      "type": "string",
+      "pattern": "^[a-z0-9_.:/-]{1,128}$"
+    },
+    "key_id": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "public_key": {
+      "type": "string",
+      "contentEncoding": "base64",
+      "minLength": 4,
+      "maxLength": 87384
+    }
+  }
+}

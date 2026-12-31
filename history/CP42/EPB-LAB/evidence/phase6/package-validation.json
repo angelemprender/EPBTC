@@ -1,0 +1,24 @@
+{
+  "manifest_entries": 25,
+  "package_sha256": "66518abaf3bf4427bc7da66276e4b228939c3675401d734f9d33dabb0d007c8c",
+  "exact_CP28_entries": 23,
+  "selftest": {
+    "status": "PASS",
+    "checks": [
+      "01_paquete_sin_claves_ni_firmador_de_fixture",
+      "02_instalacion_real_verificada",
+      "03_permisos_de_instalacion",
+      "04_no_sobrescribe_instalacion_existente",
+      "05_impide_datos_dentro_del_paquete",
+      "06_identidad_local_persistente_en_directorio_separado",
+      "07_exportacion_solo_publica",
+      "08_detecta_alteracion_y_no_borra",
+      "09_preserva_archivos_no_pertenecientes_al_paquete",
+      "10_retirada_del_software_preserva_datos",
+      "11_reinstalacion_conserva_identidad",
+      "12_limpieza_sin_tocar_el_directorio_del_nodo"
+    ],
+    "count": 12,
+    "scope": "installation; no live network"
+  }
+}

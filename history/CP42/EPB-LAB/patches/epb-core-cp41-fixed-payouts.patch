@@ -1,0 +1,138 @@
+--- a/src/epb/live_state.h
++++ b/src/epb/live_state.h
+@@ -1,54 +1,41 @@
+-// CP21 private regtest variant. State comes exclusively from authenticated parent block.
++// CP41: fixed economic destinations committed to the compiled genesis.
++// No authority, succession action, mutable parent state or verifier process.
+ #pragma once
+-#define EPB4_REGTEST 1
+-#include "carrier.hpp"
+-#include <chain.h>
+-#include <consensus/merkle.h>
+-#include <node/blockstorage.h>
++#include <epb/coinbase_contract.hpp>
++#include <epb/regtest_identity.hpp>
++#include <util/strencodings.h>
++#include <algorithm>
+ 
+ namespace epb4live {
+-inline epb3::Hash DisplayHash(const uint256& hash){epb3::Hash g{};for(size_t i=0;i<32;++i)g[i]=hash.begin()[31-i];return g;}
+-inline epb4wire::Context ParentContext(const CBlockIndex& parent,const uint256& genesis){
+-    return {DisplayHash(genesis),epb4wire::Profile(),DisplayHash(parent.GetBlockHash()),static_cast<uint32_t>(parent.nHeight)};
++enum class Verdict { Valid, Invalid, Unavailable };
++inline std::optional<epb4::Destinations> ParseFixedDestinations(const std::vector<unsigned char>& v) {
++    constexpr std::array<unsigned char,5> magic{'E','P','B','S',2};
++    if(v.size()!=75||!std::equal(magic.begin(),magic.end(),v.begin()))return std::nullopt;
++    const auto valid=[&](size_t i){
++        return v[i]==0x52&&v[i+1]==0x21&&v[i+2]==3&&
++          std::any_of(v.begin()+i+3,v.begin()+i+35,[](auto b){return b!=0;});
++    };
++    if(!valid(5)||!valid(40))return std::nullopt;
++    epb4::Destinations d{CScript(v.begin()+5,v.begin()+40),CScript(v.begin()+40,v.end())};
++    if(d.personal==d.custodian||!epb4::ProtectedShape(d.personal)||!epb4::ProtectedShape(d.custodian))return std::nullopt;
++    return d;
+ }
+-// ReadBlock verifies expected block hash; independently verify transaction Merkle root
+-// because disk corruption in the tx section need not change the header.
+-inline std::optional<epb4wire::State> ReadParent(const CBlockIndex& parent,const node::BlockManager& manager){
+-    try {
+-        CBlock block;
+-        if(!manager.ReadBlock(block,parent)||block.vtx.empty())return std::nullopt;
+-        bool mutated=false;
+-        if(BlockMerkleRoot(block,&mutated)!=block.hashMerkleRoot||mutated)return std::nullopt;
+-        if(parent.nHeight==0){
+-            if(DisplayHash(parent.GetBlockHash())!=GENESIS_BYTES||block.vtx[0]->vout.size()!=1)return std::nullopt;
+-            const auto state=epb4wire::Tagged(block.vtx[0]->vout[0].scriptPubKey);
+-            if(!state||*state!=epb4wire::Hex(STATE)||block.vtx[0]->vout[0].nValue!=0)return std::nullopt;
+-            return epb4wire::State::Parse(*state);
+-        }
+-        return epb4wire::Carrier::Parse(*block.vtx[0]).state;
+-    }catch(const std::exception&){return std::nullopt;}
++inline const std::optional<epb4::Destinations>& FixedDestinations() {
++    static const auto result=ParseFixedDestinations(ParseHex(STATE));
++    return result;
+ }
+-inline std::optional<std::filesystem::path> WorkerPath(){
+-#ifdef __linux__
+-    std::error_code ec;const auto p=std::filesystem::read_symlink("/proc/self/exe",ec);
+-    if(ec||!p.is_absolute())return std::nullopt;
+-    return p.parent_path()/"epb-succession-verify-lab";
+-#else
+-    return std::nullopt;
+-#endif
++inline bool FixedCreationAllowed(const CScript& s,int h){return h>=1&&epb4::ProtectedShape(s);}
++inline bool Reserved(const CScript& script){
++    auto pc=script.begin();opcodetype op;std::vector<unsigned char> b;
++    if(!script.GetOp(pc,op)||op!=OP_RETURN||!script.GetOp(pc,op,b)||b.size()<4)return false;
++    const std::string_view prefix(reinterpret_cast<const char*>(b.data()),4);
++    return prefix=="EPBS"||prefix=="EPBC";
+ }
+-inline epb4wire::Verdict Check(const CTransaction& cb,const CBlockIndex& parent,const node::BlockManager& manager,const uint256& genesis,CAmount fees){
+-    using epb4wire::Verdict;
+-    // No carrier after the last custodial payment; standard subsidy cap remains checked.
+-    if(parent.nHeight>=epb4::CUSTODIAN_END-1){
+-        try{for(const auto& o:cb.vout)if(epb4wire::Tagged(o.scriptPubKey))return Verdict::Invalid;}
+-        catch(const std::invalid_argument&){return Verdict::Invalid;}
+-        return Verdict::Valid;
+-    }
+-    const auto before=ReadParent(parent,manager);
+-    if(!before)return Verdict::Unavailable;
+-    const auto path=WorkerPath();
+-    // Empty path makes action verification unavailable, but main path needs no worker.
+-    return epb4wire::Verify(cb,ParentContext(parent,genesis),*before,fees,path.value_or(std::filesystem::path{}));
++inline Verdict Check(const CTransaction& cb,int height,const uint256& genesis,CAmount fees){
++    const auto& d=FixedDestinations();
++    if(!d||genesis!=uint256{GENESIS})return Verdict::Unavailable;
++    if(height<1)return Verdict::Invalid;
++    for(const auto& o:cb.vout)if(Reserved(o.scriptPubKey))return Verdict::Invalid;
++    return epb4::Check(cb,height,fees,*d,FixedCreationAllowed)==epb4::Result::Ok?Verdict::Valid:Verdict::Invalid;
+ }
+ }
+--- a/src/node/miner.cpp
++++ b/src/node/miner.cpp
+@@ -125,7 +125,7 @@
+ {
+     // Reserve space for fixed-size block header, txs count, and coinbase tx.
+     nBlockWeight = *Assert(m_options.block_reserved_weight);
+-    if (chainparams.GetConsensus().epb_lab) nBlockWeight += 4000; // Reserve compact carrier and role outputs.
++    if (chainparams.GetConsensus().epb_lab) nBlockWeight += 4000; // Conservative reserve for fixed role outputs.
+     nBlockSigOpsCost = m_options.coinbase_output_max_additional_sigops;
+ 
+     // These counters do not include coinbase tx
+@@ -194,13 +194,9 @@
+     coinbaseTx.vout[0].nValue = block_reward;
+     coinbase_tx.block_reward_remaining = block_reward;
+     if (chainparams.GetConsensus().epb_lab && nHeight < epb4::CUSTODIAN_END) {
+-        const auto before = epb4live::ReadParent(*pindexPrev, m_chainstate.m_blockman);
+-        if (!before) throw std::runtime_error("EPB parent state unavailable");
+-        for (const auto& out : epb4wire::Outputs(*before, {})) {
+-            coinbaseTx.vout.push_back(out);
+-            coinbase_tx.required_outputs.push_back(out);
+-        }
+-        const auto required = epb4::Required(nHeight, before->Destinations(), epb4wire::FixtureCreationAllowed);
++        const auto& destinations = epb4live::FixedDestinations();
++        if (!destinations) throw std::runtime_error("EPB fixed genesis destinations invalid");
++        const auto required = epb4::Required(nHeight, *destinations, epb4live::FixedCreationAllowed);
+         if (!required) throw std::runtime_error("EPB payout context invalid");
+         for (const auto& out : *required) {
+             coinbaseTx.vout[0].nValue -= out.nValue;
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -2677,12 +2677,12 @@
+                       strprintf("coinbase pays too much (actual=%d vs limit=%d)", block.vtx[0]->GetValueOut(), blockReward));
+     }
+     if (params.GetConsensus().epb_lab && state.IsValid()) {
+-        const auto v = epb4live::Check(*block.vtx[0], *pindex->pprev, m_blockman, params.GetConsensus().hashGenesisBlock, nFees);
+-        if (v == epb4wire::Verdict::Invalid) {
+-            state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-state", "incorrect EPB laboratory payment or state transition");
+-        } else if (v == epb4wire::Verdict::Unavailable) {
++        const auto v = epb4live::Check(*block.vtx[0], pindex->nHeight, params.GetConsensus().hashGenesisBlock, nFees);
++        if (v == epb4live::Verdict::Invalid) {
++            state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-state", "incorrect EPB fixed genesis payment or obsolete state carrier");
++        } else if (v == epb4live::Verdict::Unavailable) {
+             epb_worker_unavailable = true;
+-            state.Error("EPB parent state or succession verifier unavailable");
++            state.Error("EPB fixed genesis destinations unavailable");
+         }
+     }
+     if (control) {

@@ -1,0 +1,54 @@
+[
+  {
+    "check": "perfil exacto y economia ratificada; credenciales distintas CP21",
+    "status": "PASS",
+    "profile": "5f33ac7f473e742537449377772df822a3c8e9dbadbf6e57880c1d20ccf55533"
+  },
+  {
+    "check": "tres pruebas de posesion hibrida; alteraciones y perfil ajeno rechazados",
+    "status": "PASS"
+  },
+  {
+    "check": "génesis nativo dos nodos, raiz, estado, directorio, sin emision",
+    "status": "PASS",
+    "genesis": "2688134a54e34dc81b15790f2db256af3406001855020811ca1847d7de4a6beb",
+    "merkle": "01e779d25a54b91a0d120dc9fba0ef586b1cffe1460cb882c378eee038c055c1"
+  },
+  {
+    "check": "prefijo bech32m separado",
+    "status": "PASS",
+    "hrp": "epbtest"
+  },
+  {
+    "check": "bloque de la cadena CP21 no conecta a CP22",
+    "status": "PASS",
+    "response": "prev-blk-not-found"
+  },
+  {
+    "check": "cuatro opciones locales de consenso prohibidas",
+    "status": "PASS"
+  },
+  {
+    "check": "transporte rechaza génesis, perfil y época ajenos antes de escuchar",
+    "status": "PASS"
+  },
+  {
+    "check": "dos nodos conectados únicamente mediante el puente de laboratorio",
+    "status": "PASS"
+  },
+  {
+    "check": "primer bloque propagado; asignación y pagos exactos",
+    "status": "PASS",
+    "creator_polym": 1050049950000,
+    "custodian_polym": 49950000
+  },
+  {
+    "check": "designación híbrida vinculada al nuevo perfil validada por ambos nodos",
+    "status": "PASS"
+  },
+  {
+    "check": "gasto híbrido real de asignación madura con el nuevo génesis",
+    "status": "PASS",
+    "height": 101
+  }
+]

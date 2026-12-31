@@ -1,0 +1,27 @@
+{
+  "cpp_patch_paths_changed": [
+    "src/epb/bitcoin_adapter.hpp",
+    "src/epb/wire.hpp",
+    "src/policy/policy.cpp"
+  ],
+  "cpp_patch_paths_new": [
+    "src/epb/suite_registry.hpp"
+  ],
+  "cpp_patch_paths_removed": [],
+  "rust_workspace": {
+    "changed": [
+      "Cargo.lock",
+      "Cargo.toml",
+      "src/bin/epb-policy-test-signer.rs",
+      "src/lib.rs",
+      "src/policy_v2.rs",
+      "tests/policy_phase3.rs"
+    ],
+    "new": [
+      "src/bin/epb-policy-registry-lab.rs",
+      "src/ml_dsa87.rs",
+      "src/suite_registry.rs"
+    ],
+    "removed": []
+  }
+}

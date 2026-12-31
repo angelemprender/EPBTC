@@ -1,0 +1,14 @@
+{
+  "status": "FAIL",
+  "local_boundary": "native UNIX, CP23 Core",
+  "checks": [
+    {
+      "check": "release binary integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "compiled CP23 refuses missing/ TCP proxy and direct P2P listener",
+      "status": "PASS"
+    }
+  ]
+}

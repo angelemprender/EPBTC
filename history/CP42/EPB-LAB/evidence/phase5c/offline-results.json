@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "scope": "offline 5C; no active node or sockets; synthetic workers",
+  "checks": [
+    {
+      "check": "Ceremonia CP27, tres pruebas híbridas y alcance sin valor",
+      "status": "PASS"
+    },
+    {
+      "check": "Manifiestos de binarios y documentos públicos",
+      "status": "PASS"
+    },
+    {
+      "check": "Wrapper verifica el perfil compilado y ejecutables",
+      "status": "PASS"
+    },
+    {
+      "check": "C++ enlazado: génesis exacto, bytes, raíz Merkle y hash del perfil",
+      "status": "PASS"
+    },
+    {
+      "check": "PoW de ensayo, timestamp, nonce y emisión cero",
+      "status": "PASS"
+    },
+    {
+      "check": "Identidad de red y selector nativos coinciden con perfil firmado",
+      "status": "PASS"
+    },
+    {
+      "check": "Sin semillas públicas, snapshots ni red de producción",
+      "status": "PASS"
+    },
+    {
+      "check": "PoW retarget y límite de laboratorio coinciden con perfil",
+      "status": "PASS"
+    },
+    {
+      "check": "11 alturas monetarias de frontera cotejadas con la ratificación",
+      "status": "PASS"
+    },
+    {
+      "check": "Daemon C++ y cliente RPC arrancan en modo versión",
+      "status": "PASS"
+    },
+    {
+      "check": "C++ rechaza cadenas Bitcoin públicas",
+      "status": "PASS"
+    },
+    {
+      "check": "C++ rechaza ausencia de proxy y proxy TCP",
+      "status": "PASS"
+    },
+    {
+      "check": "No se permite sobreescribir activación de consenso",
+      "status": "PASS"
+    },
+    {
+      "check": "Túnel Rust selecciona nuevo alcance; rechaza génesis, perfil y época ajenos antes de escuchar",
+      "status": "PASS"
+    },
+    {
+      "check": "Proxy Rust ejecutable y configuración privada requerida",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker de sucesión: acción híbrida sintética válida en perfil nuevo",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker CP23 no acepta frame del nuevo perfil",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker de sucesión rechaza perfil ajeno",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker de autorización: gasto híbrido sintético, alcance nuevo",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker CP23 no acepta gasto del nuevo alcance",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker nuevo rechaza génesis anterior",
+      "status": "PASS"
+    },
+    {
+      "check": "Worker nuevo rechaza firma PQ modificada",
+      "status": "PASS"
+    }
+  ],
+  "error": null
+}

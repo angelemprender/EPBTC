@@ -1,0 +1,195 @@
+{
+  "checkpoint": "CP50",
+  "project": "EPBTC / BPQA 0.2.0",
+  "completed_at_utc": "2026-12-30T02:16:22.624792+00:00",
+  "verdict": "PASS_TARGETED_SIGNING_HARDENING_LAB_ONLY",
+  "prior": {
+    "CP49_report_sha256": "2056ea68115dbdf2b0069134de5697e6de9ec93d95a71c69f3707565524de6b9",
+    "CP46_CP48_successful_functional_cases": 180,
+    "CP49_product_controls_pass": 19,
+    "note": "Historical observations and tests are separate; do not treat them as a full retest of CP50."
+  },
+  "scope": "Independent offline builds, disposable synthetic keys and messages, targeted signing interoperability and failure handling; no production keys, mining, live node, public network or consensus modifications.",
+  "environment": {
+    "toolchain": "Rust 1.100.1",
+    "build": "release; --offline --locked",
+    "reference_source_hashes_match_CP49": true,
+    "package_identities_unchanged": {
+      "BPQA_workspace": 93,
+      "sidecar": 75
+    },
+    "cloud_upload": false,
+    "production_changes": false
+  },
+  "implementation": {
+    "ML-DSA-65_and_87": "ml-dsa 0.1.3 expanded_key().sign_randomized with getrandom::SysRng; original empty context; errors propagated as CryptoFailure",
+    "SLH-DSA-SHAKE-128f": "slh-dsa 0.2.0 try_sign_with_context with 16-byte system randomizer stored in application-owned Zeroizing buffer; original empty context; entropy failure returns Randomness",
+    "deterministic_fallback": false,
+    "unchanged": "verification, key derivation, keygen, KEM, transport, consensus, genesis, wallet and node state. No new dependency versions."
+  },
+  "algorithms": [
+    {
+      "algorithm": "ML-DSA-65",
+      "public_key_bytes": 1952,
+      "signature_bytes": 3309,
+      "baseline_control_same_key_message_equal": true,
+      "checks": {
+        "fresh_randomness_observed_same_key_message": "PASS",
+        "public_key_and_signature_lengths_preserved": "PASS",
+        "old_verifier_accepts_both_new_signatures": "PASS",
+        "new_verifier_accepts_old_signature": "PASS",
+        "cross_version_rejects_altered_message_and_signature_in_both_directions": "PASS",
+        "synthetic_entropy_failure_returns_error_no_signature": "PASS"
+      },
+      "raw_old_verifies_new": {
+        "algorithm": "ML-DSA-65",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      },
+      "raw_new_verifies_old": {
+        "algorithm": "ML-DSA-65",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      }
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "public_key_bytes": 2592,
+      "signature_bytes": 4627,
+      "baseline_control_same_key_message_equal": true,
+      "checks": {
+        "fresh_randomness_observed_same_key_message": "PASS",
+        "public_key_and_signature_lengths_preserved": "PASS",
+        "old_verifier_accepts_both_new_signatures": "PASS",
+        "new_verifier_accepts_old_signature": "PASS",
+        "cross_version_rejects_altered_message_and_signature_in_both_directions": "PASS",
+        "synthetic_entropy_failure_returns_error_no_signature": "PASS"
+      },
+      "raw_old_verifies_new": {
+        "algorithm": "ML-DSA-87",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      },
+      "raw_new_verifies_old": {
+        "algorithm": "ML-DSA-87",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      }
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "public_key_bytes": 32,
+      "signature_bytes": 17088,
+      "baseline_control_same_key_message_equal": true,
+      "checks": {
+        "fresh_randomness_observed_same_key_message": "PASS",
+        "public_key_and_signature_lengths_preserved": "PASS",
+        "old_verifier_accepts_both_new_signatures": "PASS",
+        "new_verifier_accepts_old_signature": "PASS",
+        "cross_version_rejects_altered_message_and_signature_in_both_directions": "PASS",
+        "synthetic_entropy_failure_returns_error_no_signature": "PASS"
+      },
+      "raw_old_verifies_new": {
+        "algorithm": "SLH-DSA-SHAKE-128f",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      },
+      "raw_new_verifies_old": {
+        "algorithm": "SLH-DSA-SHAKE-128f",
+        "altered_message_rejected": true,
+        "altered_signature_rejected": true,
+        "valid_a": true,
+        "valid_b": true
+      }
+    }
+  ],
+  "counts": {
+    "targeted_grouped_checks_pass": 18,
+    "targeted_grouped_checks_fail": 0,
+    "baseline_classification_controls_not_scored": 3,
+    "note": "6 grouped checks per algorithm; two distinct candidate signatures verified by each old verifier; repeated identical baseline signatures count once per algorithm; negative tests grouped; no inflation by per-assertion counts."
+  },
+  "source_patch_verification": {
+    "status": "PASS",
+    "modified_paths": 8,
+    "patch_applied_to_pristine_copy_byte_identical_to_candidate": true,
+    "before_after_sha256": {
+      "epb-sidecar/Cargo.lock": {
+        "baseline": "245a44acc5892727fcb87d7432972c5cec2435c9aa32eb96fe8e0d476129b4dd",
+        "candidate": "c17f54894bef81d898350e4f0de16fcdb19b8b210ff4be1c7e447d426654a0df"
+      },
+      "epb-sidecar/Cargo.toml": {
+        "baseline": "f536b869292b911087cdc8108d70f9714f8cb9ef1a59c876e18f835f8f3c4fef",
+        "candidate": "d0f624d88ab7a5b5bb5a8155a46bf22871f2b93ba82157d365a9c4d346fc8ce8"
+      },
+      "epb-sidecar/src/ml_dsa87.rs": {
+        "baseline": "59f1f0a9804bba6a5cd1ab4bbf9e48bcc537181c9dbe7464c121c5b758c4133e",
+        "candidate": "33b2e056a54d943bcb22957175344d6dc8d487af12ebb27975a057cf5ed75c1d"
+      },
+      "upstream/bpqa/Cargo.lock": {
+        "baseline": "71af70c7877efbd9fe9a8f9ead0e57f93ef06a630e7793e303e34eb400e04bc5",
+        "candidate": "1d7c6f18835a28946d464da1d01159649264a09be8922000eeb50b45ba87c953"
+      },
+      "upstream/bpqa/Cargo.toml": {
+        "baseline": "e0562f8206c82d01d18fbbdba3981c776c00a2f9e58c0ae1523bc4bf8266952b",
+        "candidate": "1dfd63e7a68b5f397604a3c4dac68a59ff63ea1c288d19372f3df7ac1b5d1fd3"
+      },
+      "upstream/bpqa/crates/bpqa-modules-pqc/Cargo.toml": {
+        "baseline": "84244ea7bec0197312b84f931b994394bc125ae59c27b981d23586d613ef5d27",
+        "candidate": "b25b21689af82cf975d217ba36d1961e70bc112455228c270554ba6156c30507"
+      },
+      "upstream/bpqa/crates/bpqa-modules-pqc/src/ml_dsa.rs": {
+        "baseline": "e80abd98f7cfc57558be57a13fe925286fb7136c1380d2cdc5c7a665e6a8d9e3",
+        "candidate": "1754a71b1ef08a7e929e8a38ac082d3e3a8136e12d435a50a98e641a53b669d2"
+      },
+      "upstream/bpqa/crates/bpqa-modules-pqc/src/slh_dsa.rs": {
+        "baseline": "45a1b264d78ded27b7008079fb8000062c2765d074a594247463bd47ba51d6c5",
+        "candidate": "cc7a24cde80b331963544d074ae7a1ae871aaf6f432c3e7f0266260d351ba0df"
+      }
+    }
+  },
+  "evidence_sha256": {
+    "CP50.patch": "7a83eaaa8f24486c81f0c9524d73c79340795602150558d9a57e8c1f76928b70",
+    "epb-cp50-compat.rs": "958741972e7e33ff74dd912f9ab79e987aa252a940572fa54f37554ecdce776f",
+    "evidence/baseline-build.log": "ddc65e4ecb7df9ddd2ebd20f3f8dc1274587c0e7962ca2733d9b7efd9092f493",
+    "evidence/baseline-public-fixtures.json": "4ef4a5dd301661c8f938b74c87d4793a354186dcf39c59b05912ef5ef8b169c0",
+    "evidence/bpqa-entropy.log": "561005b9260a73da9ed54b3e47b260b493af51bfd7b162a8067aef55ddeca32b",
+    "evidence/candidate-build.log": "2f6d882ee9c8d2e23894ac7544b76d2259a55ff43111c1593ac858f631969613",
+    "evidence/candidate-public-fixtures.json": "1724dd7bfbd8a333247c9b2606319a3eab434266e2bbe6ceddc6154c45135e3b",
+    "evidence/new-verifies-old.json": "efbf3e38e5a7856b1307fa2f8b344cab611414cbfc038f1a7fb61d0ad5ce1984",
+    "evidence/old-verifies-new.json": "efbf3e38e5a7856b1307fa2f8b344cab611414cbfc038f1a7fb61d0ad5ce1984",
+    "evidence/sidecar-entropy.log": "89b3e54014f1f0895ae39e90a4e24af394a80c7df164745a1514b8b47dddad79"
+  },
+  "binary_sha256": {
+    "baseline_lab": "728dbb431ca511bf959d10a2d213593c3ad75269c0415ac55326f6c482b0d5dd",
+    "candidate_lab": "2cccada9a8788c99dfc38f143d1e5d75e9e3f906fc91b2b16b4a27432c1ac197"
+  },
+  "limitations": [
+    "Hedged signing is a defense-in-depth choice and the previous deterministic mode is permitted, not evidence of a proven exploit.",
+    "No FIPS certification, physical side-channel testing, validated RBG or quantum resource estimate.",
+    "Injected failure is synthetic and applies to signing, not an actual OS failure or to key generation or encapsulation.",
+    "Complete cleanup of dependency intermediates and short-lived RNG state in unchanged routes remains unverified.",
+    "Targeted provider-level compatibility does not establish full node/wallet integration or production readiness of CP50. No rollout performed.",
+    "Public-network deployment testing deferred by operator."
+  ],
+  "references": [
+    {
+      "name": "NIST FIPS 204, section 3.4",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "name": "NIST FIPS 205, section 9.2",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    }
+  ]
+}

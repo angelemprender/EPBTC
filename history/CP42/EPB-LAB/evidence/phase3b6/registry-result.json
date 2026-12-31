@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "creation_comparisons": 1942,
+  "dimension_comparisons": 3,
+  "transition_comparisons": 280,
+  "transition_heights": [
+    1,
+    120,
+    140,
+    250,
+    270
+  ],
+  "historical_vectors_old_and_new_worker": [
+    "ml_before_transition",
+    "ml_to_slh",
+    "ml_after_creation_retirement",
+    "slh_after_transition"
+  ]
+}

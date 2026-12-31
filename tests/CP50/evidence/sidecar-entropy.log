@@ -1,0 +1,9 @@
+   Compiling epb-sidecar v0.1.0 (/workspace/scratch/0d45e7cb8e41/.cp50-hardening/epb-sidecar)
+    Finished `release` profile [optimized] target(s) in 4.85s
+     Running unittests src/bin/epb-cp50-compat.rs (/workspace/scratch/0d45e7cb8e41/.cp50-hardening/target/release/build/epb-sidecar/b8eda1cf47f69aef/out/epb_cp50_compat-b8eda1cf47f69aef)
+
+running 1 test
+test ml_dsa87::cp50_entropy_tests::cp50_entropy_failure_returns_error ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

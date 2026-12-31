@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "algorithm": "ML-DSA-65",
+      "observation": "DETERMINISTIC_BEHAVIOR",
+      "same_message_same_disposable_key_equal_signatures": true,
+      "scope": "behavior classification, not security pass/fail; source review required"
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "observation": "DETERMINISTIC_BEHAVIOR",
+      "same_message_same_disposable_key_equal_signatures": true,
+      "scope": "behavior classification, not security pass/fail; source review required"
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "observation": "DETERMINISTIC_BEHAVIOR",
+      "same_message_same_disposable_key_equal_signatures": true,
+      "scope": "behavior classification, not security pass/fail; source review required"
+    }
+  ]
+}

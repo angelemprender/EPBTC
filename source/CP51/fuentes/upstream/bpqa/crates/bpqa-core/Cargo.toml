@@ -1,0 +1,18 @@
+[package]
+name = "bpqa-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bpqa-contracts = { path = "../bpqa-contracts" }
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+bpqa-modules-classical = { path = "../bpqa-modules-classical" }
+bpqa-modules-pqc = { path = "../bpqa-modules-pqc" }
+
+[lints]
+workspace = true

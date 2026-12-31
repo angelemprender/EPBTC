@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "case": "SecretBytes: not Clone",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "SecretBytes: not Serialize",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "RawKeyPair: not Clone",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "RawKeyPair: not Serialize",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "RawEncapsulation: not Clone",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "RawEncapsulation: not Serialize",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Encapsulation: not Clone",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Encapsulation: not Serialize",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Session: not Clone",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Session: not Serialize",
+      "kind": "compile-time negative trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "ML-DSA-65 signing key",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "ML-DSA-87 signing key",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "SLH-DSA-SHAKE-128f signing key",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "ML-KEM-768 decapsulation key",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Zeroizing<Vec<u8>>",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "Zeroizing<[u8;32]>",
+      "kind": "compile-time ZeroizeOnDrop trait assertion",
+      "status": "PASS"
+    },
+    {
+      "case": "RawKeyPair",
+      "kind": "nested debug redaction (synthetic bytes, no dump retained)",
+      "status": "PASS"
+    },
+    {
+      "case": "RawEncapsulation",
+      "kind": "nested debug redaction (synthetic bytes, no dump retained)",
+      "status": "PASS"
+    },
+    {
+      "case": "Encapsulation",
+      "kind": "nested debug redaction (synthetic bytes, no dump retained)",
+      "status": "PASS"
+    }
+  ],
+  "scope": "compile-time traits and nested debug redaction, not physical memory inspection or side-channel proof"
+}

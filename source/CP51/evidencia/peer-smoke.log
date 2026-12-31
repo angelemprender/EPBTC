@@ -1,0 +1,9 @@
+   Compiling epb-sidecar v0.1.0 (/workspace/scratch/0d45e7cb8e41/.cp51-integration/epb-sidecar)
+    Finished `release` profile [optimized] target(s) in 26.05s
+     Running tests/core.rs (/workspace/scratch/0d45e7cb8e41/.cp50-hardening/target/release/build/epb-sidecar/64a1d59def702280/out/core-64a1d59def702280)
+
+running 1 test
+test encrypted_loopback_transport ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.14s
+

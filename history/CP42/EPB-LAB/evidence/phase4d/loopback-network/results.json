@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "local_boundary": "loopback substitute, CP22 Core",
+  "checks": [
+    {
+      "check": "release binary integrity",
+      "status": "PASS"
+    },
+    {
+      "check": "compiled CP23 refuses missing/ TCP proxy and direct P2P listener",
+      "status": "PASS"
+    },
+    {
+      "check": "three local independent private credentials",
+      "status": "PASS"
+    },
+    {
+      "check": "manual pin registry rejects public destination and replacement",
+      "status": "PASS"
+    },
+    {
+      "check": "three Core nodes and two pinned hybrid links",
+      "status": "PASS",
+      "boundary": "TCP substitute"
+    },
+    {
+      "check": "SOCKS refuses unknown label, wrong port and numeric destination",
+      "status": "PASS"
+    },
+    {
+      "check": "forward relay across two hops and independent block reader",
+      "status": "PASS",
+      "height": 3
+    },
+    {
+      "check": "reverse relay and UTXO hash match",
+      "status": "PASS",
+      "height": 5,
+      "utxo": "f933e37b94d46b0cea177313601e78a04a034620756ee91d7cac9ba1b2e76927"
+    },
+    {
+      "check": "intermediate peer outage; independent state retained; no route fallback",
+      "status": "PASS"
+    },
+    {
+      "check": "reconnection through fresh authenticated links and catch-up",
+      "status": "PASS",
+      "height": 7
+    },
+    {
+      "check": "persistent chain after shutdown and restart",
+      "status": "PASS"
+    },
+    {
+      "check": "all test processes stopped",
+      "status": "PASS"
+    }
+  ]
+}

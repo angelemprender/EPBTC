@@ -1,0 +1,794 @@
+[
+  {
+    "cycle": 1,
+    "suite": "ordinary",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 0,
+    "wire_transaction_bytes": 3256,
+    "fixture_signing_ms_excluded_from_admission": 23.782404000485258,
+    "admission_rpc_ms": [
+      7.281748000423249,
+      5.860939000740473,
+      5.680135999682534,
+      6.33080300030997,
+      3.819817000476178,
+      3.937493000194081,
+      4.912028000035207,
+      4.040386000269791
+    ],
+    "admission_wall_ms": 12.984057999346987,
+    "admission_to_both_pools_ms": 3871.9801009992807,
+    "template_ms": 3.9780970000720117,
+    "confirm_and_sync_ms": 22.746001999621512,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.03,
+        "reaped_children_cpu_s": 0.0
+      },
+      "B": {
+        "self_cpu_s": 0.02,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 59948,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 54636,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      22416,
+      22416
+    ],
+    "mempool_vbytes": [
+      3104,
+      3104
+    ],
+    "height": 220
+  },
+  {
+    "cycle": 1,
+    "suite": "ML",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 346488,
+    "fixture_signing_ms_excluded_from_admission": 162.0287690002442,
+    "admission_rpc_ms": [
+      60.433412999373104,
+      34.59323800052516,
+      49.24989200026175,
+      69.28667800002586,
+      40.17214899977262,
+      37.893474999691534,
+      37.03181200035033,
+      26.44722099921637
+    ],
+    "admission_wall_ms": 98.18698700019013,
+    "admission_to_both_pools_ms": 4419.8226470007285,
+    "template_ms": 81.97232899965456,
+    "confirm_and_sync_ms": 96.46627799975249,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.08,
+        "reaped_children_cpu_s": 0.14
+      },
+      "B": {
+        "self_cpu_s": 0.04,
+        "reaped_children_cpu_s": 0.05
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 64508,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 55916,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      371600,
+      371600
+    ],
+    "mempool_vbytes": [
+      88912,
+      88912
+    ],
+    "height": 221
+  },
+  {
+    "cycle": 1,
+    "suite": "SLH",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 1105336,
+    "fixture_signing_ms_excluded_from_admission": 2451.7869589999464,
+    "admission_rpc_ms": [
+      105.96144600003754,
+      148.71258200037119,
+      250.34826099999918,
+      191.94237800002156,
+      191.80480700015323,
+      147.81878299982054,
+      145.67241900022054,
+      129.6380109997699
+    ],
+    "admission_wall_ms": 384.26904500011005,
+    "admission_to_both_pools_ms": 5170.234233999508,
+    "template_ms": 240.91795399999683,
+    "confirm_and_sync_ms": 345.32306300025084,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.14,
+        "reaped_children_cpu_s": 0.79
+      },
+      "B": {
+        "self_cpu_s": 0.05,
+        "reaped_children_cpu_s": 0.3
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 75900,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58220,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      1130384,
+      1130384
+    ],
+    "mempool_vbytes": [
+      278624,
+      278624
+    ],
+    "height": 222
+  },
+  {
+    "cycle": 2,
+    "suite": "ML",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 346488,
+    "fixture_signing_ms_excluded_from_admission": 104.10752900043008,
+    "admission_rpc_ms": [
+      26.249100000313774,
+      26.149050000640273,
+      49.42429200036713,
+      52.55170200052817,
+      53.36488599914446,
+      45.22950099999434,
+      29.100959000061266,
+      34.1422910005349
+    ],
+    "admission_wall_ms": 89.78487199965457,
+    "admission_to_both_pools_ms": 2724.8205129999405,
+    "template_ms": 62.59702299939818,
+    "confirm_and_sync_ms": 109.99398400053906,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.07,
+        "reaped_children_cpu_s": 0.14
+      },
+      "B": {
+        "self_cpu_s": 0.04,
+        "reaped_children_cpu_s": 0.05
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 77008,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58348,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      371600,
+      371600
+    ],
+    "mempool_vbytes": [
+      88912,
+      88912
+    ],
+    "height": 223
+  },
+  {
+    "cycle": 2,
+    "suite": "SLH",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 1105336,
+    "fixture_signing_ms_excluded_from_admission": 2493.2591309998315,
+    "admission_rpc_ms": [
+      94.71874400060187,
+      175.06911600048625,
+      173.96965100033412,
+      134.87266799984354,
+      165.29721000006248,
+      162.0678549998047,
+      164.81763600040722,
+      164.76614700059145
+    ],
+    "admission_wall_ms": 341.50544200019795,
+    "admission_to_both_pools_ms": 2707.1671240000796,
+    "template_ms": 234.81210400041164,
+    "confirm_and_sync_ms": 336.6528050000852,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.19,
+        "reaped_children_cpu_s": 0.74
+      },
+      "B": {
+        "self_cpu_s": 0.08,
+        "reaped_children_cpu_s": 0.31
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 83536,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58556,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      1130384,
+      1130384
+    ],
+    "mempool_vbytes": [
+      278624,
+      278624
+    ],
+    "height": 224
+  },
+  {
+    "cycle": 2,
+    "suite": "ordinary",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 0,
+    "wire_transaction_bytes": 3256,
+    "fixture_signing_ms_excluded_from_admission": 22.919328999705613,
+    "admission_rpc_ms": [
+      6.834927999989304,
+      5.3415449992826325,
+      7.24561300012283,
+      5.213276999711525,
+      5.293308999171131,
+      3.748162999727356,
+      4.122678000385349,
+      3.666575000352168
+    ],
+    "admission_wall_ms": 12.841406999541505,
+    "admission_to_both_pools_ms": 5429.204539999773,
+    "template_ms": 3.534747000230709,
+    "confirm_and_sync_ms": 36.48531399994681,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.02,
+        "reaped_children_cpu_s": 0.0
+      },
+      "B": {
+        "self_cpu_s": 0.02,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 82732,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58556,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      22416,
+      22416
+    ],
+    "mempool_vbytes": [
+      3104,
+      3104
+    ],
+    "height": 225
+  },
+  {
+    "cycle": 3,
+    "suite": "SLH",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 1105336,
+    "fixture_signing_ms_excluded_from_admission": 2418.8841440000033,
+    "admission_rpc_ms": [
+      138.31332199970348,
+      94.11732900025527,
+      116.24275499980286,
+      215.72506800021074,
+      187.79476399959094,
+      198.80972400005703,
+      178.56114900041575,
+      119.30935400050657
+    ],
+    "admission_wall_ms": 338.38447499965696,
+    "admission_to_both_pools_ms": 5463.050593999469,
+    "template_ms": 218.41410900015035,
+    "confirm_and_sync_ms": 348.4552519994395,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.11,
+        "reaped_children_cpu_s": 0.77
+      },
+      "B": {
+        "self_cpu_s": 0.06,
+        "reaped_children_cpu_s": 0.31
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 95276,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58324,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      1130384,
+      1130384
+    ],
+    "mempool_vbytes": [
+      278624,
+      278624
+    ],
+    "height": 226
+  },
+  {
+    "cycle": 3,
+    "suite": "ordinary",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 0,
+    "wire_transaction_bytes": 3256,
+    "fixture_signing_ms_excluded_from_admission": 24.304001000018616,
+    "admission_rpc_ms": [
+      5.831278000187012,
+      5.158196000593307,
+      6.64697999945929,
+      5.052923000221199,
+      3.80712400055927,
+      4.128599999603466,
+      3.6122780002187937,
+      3.924450999875262
+    ],
+    "admission_wall_ms": 12.45024700074282,
+    "admission_to_both_pools_ms": 2173.4779759999583,
+    "template_ms": 3.929278999748931,
+    "confirm_and_sync_ms": 19.505530999595067,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.01,
+        "reaped_children_cpu_s": 0.0
+      },
+      "B": {
+        "self_cpu_s": 0.02,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 84596,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 58324,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      22416,
+      22416
+    ],
+    "mempool_vbytes": [
+      3104,
+      3104
+    ],
+    "height": 227
+  },
+  {
+    "cycle": 3,
+    "suite": "ML",
+    "tx_count": 8,
+    "inputs": 64,
+    "protected_inputs": 64,
+    "wire_transaction_bytes": 346488,
+    "fixture_signing_ms_excluded_from_admission": 133.81649700022535,
+    "admission_rpc_ms": [
+      27.490415999636753,
+      35.26369400060503,
+      57.87333399985073,
+      31.371834999845305,
+      40.40445600003295,
+      39.615787000002456,
+      50.18973599999299,
+      27.12276100010058
+    ],
+    "admission_wall_ms": 86.82228699944972,
+    "admission_to_both_pools_ms": 3338.613502000044,
+    "template_ms": 53.614235000168264,
+    "confirm_and_sync_ms": 86.94956300041667,
+    "cpu": {
+      "A": {
+        "self_cpu_s": 0.07,
+        "reaped_children_cpu_s": 0.14
+      },
+      "B": {
+        "self_cpu_s": 0.03,
+        "reaped_children_cpu_s": 0.06
+      },
+      "supervisor_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "supervisor_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_A": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      },
+      "bridge_B": {
+        "self_cpu_s": 0.0,
+        "reaped_children_cpu_s": 0.0
+      }
+    },
+    "sampled_peaks": {
+      "A": {
+        "rss_KiB": 86772,
+        "threads": 32
+      },
+      "B": {
+        "rss_KiB": 57264,
+        "threads": 31
+      },
+      "supervisor_A": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "supervisor_B": {
+        "rss_KiB": 9856,
+        "threads": 1
+      },
+      "bridge_A": {
+        "rss_KiB": 2012,
+        "threads": 2
+      },
+      "bridge_B": {
+        "rss_KiB": 2008,
+        "threads": 2
+      },
+      "node_children_observed": {
+        "count": 0,
+        "rss_KiB_sum": 0
+      }
+    },
+    "mempool_usage_bytes": [
+      371600,
+      371600
+    ],
+    "mempool_vbytes": [
+      88912,
+      88912
+    ],
+    "height": 228
+  }
+]

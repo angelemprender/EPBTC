@@ -1,0 +1,23 @@
+{
+  "status": "simulation only; assumes every scheduled subsidy is fully claimed, excludes transaction fees and unspendable genesis reward",
+  "units": "Polym, and EPBTC display as decimal strings",
+  "total_polym": 2099994997690000,
+  "totals_polym": {
+    "nominal_subsidy": 2099994997690000,
+    "reserve_offset": 1050000000000,
+    "miner_subsidy": 2071396097690000,
+    "creator_periodic": 11809450000000,
+    "custodian": 15739450000000,
+    "creator_initial": 1050000000000
+  },
+  "totals_epbtc": {
+    "nominal_subsidy": "20999949.9769",
+    "reserve_offset": "10500",
+    "miner_subsidy": "20713960.9769",
+    "creator_periodic": "118094.5",
+    "custodian": "157394.5",
+    "creator_initial": "10500"
+  },
+  "creator_combined_polym": 12859450000000,
+  "creator_combined_epbtc": "128594.5"
+}

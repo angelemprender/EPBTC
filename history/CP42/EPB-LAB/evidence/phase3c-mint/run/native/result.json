@@ -1,0 +1,581 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "three_independent_nodes_two_authenticated_links_three_read_only_observers",
+      "status": "PASS"
+    },
+    {
+      "name": "native_unix_0600_and_both_zmq_transports_configured_on_each_node",
+      "status": "PASS"
+    },
+    {
+      "name": "three_observers_reconcile_without_adapter_and_mature_history",
+      "status": "PASS"
+    },
+    {
+      "name": "natural_three_node_reorg_crosses_suite3_activation_observers_agree",
+      "status": "PASS"
+    },
+    {
+      "name": "original_migration_parent_child_reconfirmed_after_height_change",
+      "status": "PASS"
+    },
+    {
+      "name": "native_tcp_and_unix_zmq_order_across_both_reorgs",
+      "status": "PASS"
+    },
+    {
+      "name": "natural_reorg_crosses_retirement_evicts_old_creation_and_descendant_all_nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "real_zmq_adapter_triggers_unix_refresh_before_poll_fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "three_suite_mixed_payment_miner_C_no_observer_dependency_then_observer_catches_up",
+      "status": "PASS"
+    },
+    {
+      "name": "canonical_full_chain_monetary_audit_every_reward_fee_and_utxo_amount",
+      "status": "PASS"
+    },
+    {
+      "name": "original_bitcoin_private_regtest_distinct_genesis_and_bidirectional_block_rejection",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_final_proofs_journals_and_verifychain_all_three_nodes",
+      "status": "PASS"
+    },
+    {
+      "name": "clean_shutdown_all_nodes_observers_and_no_external_peers",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "binaries": {
+      "node": "2a722dcd3757508817dace6a201db4de452fc139400419ba60564a3ba8de9e98",
+      "worker": "d2fd82523da1c0f0cf55b466efeb83d684d379f89e3972a85da39a36a5a48285",
+      "tunnel": "c524ad28f04c5ac80c74d1a6187a3ba481331ad9a540ff5074fc9a9ef2ca79b1",
+      "observer_native": "ab2884345154a319a85cc7dd4a2482f1820c5c521f8dba1d009773ffc633025f",
+      "signer": "4b40e6845d71d2738f6535c8d83edadafa57e9009f2516d6500da298074d9ec0",
+      "original_bitcoin": "5c60dab35d992aaee70250c10d5cc71989d43a20812eee904f4b55dcc71baad7"
+    },
+    "native_event_verification": {
+      "initial_history": [
+        {
+          "node": "A",
+          "transport": "tcp",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        },
+        {
+          "node": "A",
+          "transport": "unix",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        },
+        {
+          "node": "B",
+          "transport": "tcp",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        },
+        {
+          "node": "B",
+          "transport": "unix",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        },
+        {
+          "node": "C",
+          "transport": "tcp",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        },
+        {
+          "node": "C",
+          "transport": "unix",
+          "expected": [
+            [
+              "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+              "C"
+            ]
+          ],
+          "tip": "01bc6c063ad9d3968841fbcdbfda0ec8ef3c4a9b5075c8c0ae19c765aa258f22",
+          "records_received": 498
+        }
+      ],
+      "activation_reorg": [
+        {
+          "node": "A",
+          "transport": "tcp",
+          "expected": [
+            [
+              "652980c1aaeb3a23306bf1d254dd91523d2b29f1fa5c65a89fe95c6c62005c4c",
+              "D"
+            ],
+            [
+              "30c2f69cefb9db181d75b917e415b1af8c013ff72f2468f0c7f79928a3873d7e",
+              "D"
+            ],
+            [
+              "212903d50a4a95bcfad146e6af037451555bad24d1b6616c1a7ff03196c1cb50",
+              "C"
+            ],
+            [
+              "1a64a61f6e8c1154d666487563c955fde0214a4a1506ef36b6e2afb4fe544000",
+              "C"
+            ],
+            [
+              "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+              "C"
+            ]
+          ],
+          "tip": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+          "records_received": 512
+        },
+        {
+          "node": "A",
+          "transport": "unix",
+          "expected": [
+            [
+              "652980c1aaeb3a23306bf1d254dd91523d2b29f1fa5c65a89fe95c6c62005c4c",
+              "D"
+            ],
+            [
+              "30c2f69cefb9db181d75b917e415b1af8c013ff72f2468f0c7f79928a3873d7e",
+              "D"
+            ],
+            [
+              "212903d50a4a95bcfad146e6af037451555bad24d1b6616c1a7ff03196c1cb50",
+              "C"
+            ],
+            [
+              "1a64a61f6e8c1154d666487563c955fde0214a4a1506ef36b6e2afb4fe544000",
+              "C"
+            ],
+            [
+              "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+              "C"
+            ]
+          ],
+          "tip": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+          "records_received": 512
+        },
+        {
+          "node": "B",
+          "transport": "tcp",
+          "expected": [
+            [
+              "652980c1aaeb3a23306bf1d254dd91523d2b29f1fa5c65a89fe95c6c62005c4c",
+              "D"
+            ],
+            [
+              "30c2f69cefb9db181d75b917e415b1af8c013ff72f2468f0c7f79928a3873d7e",
+              "D"
+            ],
+            [
+              "212903d50a4a95bcfad146e6af037451555bad24d1b6616c1a7ff03196c1cb50",
+              "C"
+            ],
+            [
+              "1a64a61f6e8c1154d666487563c955fde0214a4a1506ef36b6e2afb4fe544000",
+              "C"
+            ],
+            [
+              "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+              "C"
+            ]
+          ],
+          "tip": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+          "records_received": 512
+        },
+        {
+          "node": "B",
+          "transport": "unix",
+          "expected": [
+            [
+              "652980c1aaeb3a23306bf1d254dd91523d2b29f1fa5c65a89fe95c6c62005c4c",
+              "D"
+            ],
+            [
+              "30c2f69cefb9db181d75b917e415b1af8c013ff72f2468f0c7f79928a3873d7e",
+              "D"
+            ],
+            [
+              "212903d50a4a95bcfad146e6af037451555bad24d1b6616c1a7ff03196c1cb50",
+              "C"
+            ],
+            [
+              "1a64a61f6e8c1154d666487563c955fde0214a4a1506ef36b6e2afb4fe544000",
+              "C"
+            ],
+            [
+              "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+              "C"
+            ]
+          ],
+          "tip": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+          "records_received": 512
+        }
+      ],
+      "retirement_reorg": [
+        {
+          "node": "A",
+          "transport": "tcp",
+          "expected": [
+            [
+              "410f11cf840ad709409d49ef705aa630d70c049e6782ede518580bfe79bedd8a",
+              "D"
+            ],
+            [
+              "5f2d9eba0909637a05e7a34bdfc91ff14c58a9ed0a908a053e6aa1d8c364d6be",
+              "D"
+            ],
+            [
+              "179da8292a03ce16d3550fb29d2e4b4c17123176515bf3cb105eb6c463d92bcd",
+              "C"
+            ],
+            [
+              "659c0d3c26c558b9c362f6fc4495e3682fbd294da52b4bc8c94f8da3f7924ca0",
+              "C"
+            ],
+            [
+              "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+              "C"
+            ]
+          ],
+          "tip": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+          "records_received": 556
+        },
+        {
+          "node": "A",
+          "transport": "unix",
+          "expected": [
+            [
+              "410f11cf840ad709409d49ef705aa630d70c049e6782ede518580bfe79bedd8a",
+              "D"
+            ],
+            [
+              "5f2d9eba0909637a05e7a34bdfc91ff14c58a9ed0a908a053e6aa1d8c364d6be",
+              "D"
+            ],
+            [
+              "179da8292a03ce16d3550fb29d2e4b4c17123176515bf3cb105eb6c463d92bcd",
+              "C"
+            ],
+            [
+              "659c0d3c26c558b9c362f6fc4495e3682fbd294da52b4bc8c94f8da3f7924ca0",
+              "C"
+            ],
+            [
+              "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+              "C"
+            ]
+          ],
+          "tip": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+          "records_received": 556
+        },
+        {
+          "node": "B",
+          "transport": "tcp",
+          "expected": [
+            [
+              "410f11cf840ad709409d49ef705aa630d70c049e6782ede518580bfe79bedd8a",
+              "D"
+            ],
+            [
+              "5f2d9eba0909637a05e7a34bdfc91ff14c58a9ed0a908a053e6aa1d8c364d6be",
+              "D"
+            ],
+            [
+              "179da8292a03ce16d3550fb29d2e4b4c17123176515bf3cb105eb6c463d92bcd",
+              "C"
+            ],
+            [
+              "659c0d3c26c558b9c362f6fc4495e3682fbd294da52b4bc8c94f8da3f7924ca0",
+              "C"
+            ],
+            [
+              "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+              "C"
+            ]
+          ],
+          "tip": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+          "records_received": 556
+        },
+        {
+          "node": "B",
+          "transport": "unix",
+          "expected": [
+            [
+              "410f11cf840ad709409d49ef705aa630d70c049e6782ede518580bfe79bedd8a",
+              "D"
+            ],
+            [
+              "5f2d9eba0909637a05e7a34bdfc91ff14c58a9ed0a908a053e6aa1d8c364d6be",
+              "D"
+            ],
+            [
+              "179da8292a03ce16d3550fb29d2e4b4c17123176515bf3cb105eb6c463d92bcd",
+              "C"
+            ],
+            [
+              "659c0d3c26c558b9c362f6fc4495e3682fbd294da52b4bc8c94f8da3f7924ca0",
+              "C"
+            ],
+            [
+              "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+              "C"
+            ]
+          ],
+          "tip": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698",
+          "records_received": 556
+        }
+      ],
+      "last_block": [
+        {
+          "node": "A",
+          "transport": "tcp",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 560
+        },
+        {
+          "node": "A",
+          "transport": "unix",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 560
+        },
+        {
+          "node": "B",
+          "transport": "tcp",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 560
+        },
+        {
+          "node": "B",
+          "transport": "unix",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 560
+        },
+        {
+          "node": "C",
+          "transport": "tcp",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 546
+        },
+        {
+          "node": "C",
+          "transport": "unix",
+          "expected": [
+            [
+              "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+              "C"
+            ]
+          ],
+          "tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+          "records_received": 546
+        }
+      ]
+    },
+    "activation_reorg": {
+      "ancestor": 249,
+      "losing_tip": "652980c1aaeb3a23306bf1d254dd91523d2b29f1fa5c65a89fe95c6c62005c4c",
+      "winning_tip": "39bf0f7bbc3ee1c234e853a104e5a35fd8cd3c4aeadec56f34b219a9d3906181",
+      "resurrected_A": {
+        "d52190f207840384441ee3111b2b190087399f8b3aa58ebda3d9f50889009ad6": true,
+        "f8c2199e29dcfa4c20036d1c0861681098656021c0f40b74f18ee8067a5cc9ef": true
+      },
+      "resurrected_B": {
+        "d52190f207840384441ee3111b2b190087399f8b3aa58ebda3d9f50889009ad6": true,
+        "f8c2199e29dcfa4c20036d1c0861681098656021c0f40b74f18ee8067a5cc9ef": true
+      }
+    },
+    "native_adapter": {
+      "result": {
+        "changed": true,
+        "known_ancestor": 271,
+        "previous_tip": [
+          126,
+          198,
+          214,
+          27,
+          186,
+          48,
+          170,
+          253,
+          13,
+          165,
+          8,
+          248,
+          39,
+          128,
+          90,
+          166,
+          34,
+          244,
+          192,
+          15,
+          158,
+          21,
+          135,
+          81,
+          64,
+          86,
+          129,
+          103,
+          113,
+          248,
+          134,
+          152
+        ],
+        "revision": 8,
+        "tip": [
+          82,
+          41,
+          164,
+          0,
+          65,
+          57,
+          28,
+          36,
+          64,
+          196,
+          75,
+          237,
+          74,
+          60,
+          194,
+          85,
+          226,
+          46,
+          154,
+          130,
+          54,
+          207,
+          43,
+          114,
+          19,
+          172,
+          10,
+          194,
+          56,
+          121,
+          251,
+          117
+        ]
+      },
+      "elapsed_since_before_payment_seconds": 4.153414636999969,
+      "fallback_seconds": 120
+    },
+    "separate_network": {
+      "stock_genesis": "0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206",
+      "epb_genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+      "stock_reject_epb_block": "prev-blk-not-found",
+      "epb_reject_stock_block": "prev-blk-not-found"
+    },
+    "retirement_reorg": {
+      "ancestor": 268,
+      "losing_tip": "410f11cf840ad709409d49ef705aa630d70c049e6782ede518580bfe79bedd8a",
+      "winning_tip": "7ec6d61bba30aafd0da508f827805aa622f4c00f9e1587514056816771f88698"
+    },
+    "final_height": 272,
+    "final_tip": "5229a40041391c2440c44bed4a3cc255e22e9a8236cf2b7213ac0ac23879fb75",
+    "utxo_hash": "a01558fd2f52c6395d69489be0ca0616ac46df1fd3f57f205f61a85d9265e2c5",
+    "utxos": 834,
+    "utxo_amount_polym": 2408640000000,
+    "observer_root": "974973c194b110dbf962e36e4a71c334caae0faf68d71cb4bdfb7647910f961f",
+    "journal_details": {
+      "A": {
+        "entries": 8,
+        "journal_head": "1f5d84e297822604b8d1d4187b09194a669d0ef264edb5982d447e4cfce48cce"
+      },
+      "B": {
+        "entries": 8,
+        "journal_head": "1f5d84e297822604b8d1d4187b09194a669d0ef264edb5982d447e4cfce48cce"
+      },
+      "C": {
+        "entries": 6,
+        "journal_head": "1e8e8768f7105c5d77678786d377873eddebeac2860afe0bdc817e1158da5c16"
+      }
+    },
+    "proof_count_final": 24,
+    "monetary_totals_polym": {
+      "creator": 13586400000,
+      "custodian": 13586400000,
+      "initial": 1050000000000,
+      "fees": 100000,
+      "miner_total": 1331467300000,
+      "issuance": 2408640000000
+    },
+    "live_nodes": 3,
+    "authenticated_link_pairs": 2,
+    "no_public_peers": true,
+    "node_and_bridge_pids_unchanged": true,
+    "observer_transport": "native UNIX IPC, ZMQ TCP and UNIX, real notification adapter"
+  },
+  "not_production": true
+}

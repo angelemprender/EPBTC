@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED",
+  "scope": "CP29 native rehearsal; no production",
+  "expected_checks": 20,
+  "checks": [],
+  "error": "AF_UNIX/TCP preflight blocked: [Errno 1] Operation not permitted",
+  "metadata": {
+    "profile": "05b4e77242089d448573a272a9651e7dfb9030fe6067292933fd3b1da27c5fa3",
+    "genesis": "4151cf472324d641ce1b33e1ceb727384dbc839f7c53d62f5d20b612d7f47bb4",
+    "purpose": "rehearsal",
+    "public_launch": false,
+    "value": false,
+    "transport": "native UNIX + hybrid loopback",
+    "binary_manifest_sha256": "26b573a7e46f8ce13f92258e5472fb5cc1df05036a42cabc4bf9d37a1616593b",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+  }
+}

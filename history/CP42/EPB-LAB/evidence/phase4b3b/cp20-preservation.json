@@ -1,0 +1,18 @@
+{
+  "cp20_archive_sha256": "e0285881598041401a828e7ad0f399aa375e6e23b95f1892fcf84ec7cad6197b",
+  "unchanged_prior_manifest_entries": 599,
+  "changed_prior_manifest_entries": [
+    "./README.md",
+    "./STATUS.md",
+    "./epb-sidecar/Cargo.toml",
+    "./epb-sidecar/src/policy_v2.rs",
+    "./epb-sidecar/src/suite_registry.rs",
+    "./reference/phase4/carrier.hpp",
+    "./reference/phase4/carrier.rs",
+    "./scripts/generate-lab-suite-registry.py",
+    "./spec/phase4-roadmap.md"
+  ],
+  "cp16_patch_and_cp18_economics_unchanged": true,
+  "cp20_default_profile_regression": "PASS 16 Rust + 40 native + 10 process checks",
+  "cp21_overlay_separate": true
+}

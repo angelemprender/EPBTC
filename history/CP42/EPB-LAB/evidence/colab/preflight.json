@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-26T20:07:17.315617+00:00",
+  "kernel": "6.6.159+",
+  "architecture": "x86_64",
+  "python": "3.13.18",
+  "tools": {
+    "g++": true,
+    "cmake": true,
+    "ninja": false,
+    "rustc": false,
+    "cargo": false
+  },
+  "checks": {
+    "AF_UNIX": "PASS",
+    "AF_NETLINK_ROUTE": "PASS",
+    "TCP loopback": "PASS",
+    "ZeroMQ IPC + TCP loopback": "PASS"
+  }
+}

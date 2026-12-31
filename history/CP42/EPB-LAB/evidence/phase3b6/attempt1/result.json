@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "two_unmodified_cp13_nodes_build_mature_history",
+      "status": "PASS"
+    },
+    {
+      "name": "rolling_upgrade_first_node_old_payments_continue_and_new_suite_early_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "second_node_upgraded_in_place_no_reindex_and_detached_old_validator",
+      "status": "PASS"
+    },
+    {
+      "name": "activation_250_old_signed_funds_migrate_old_offline_validator_rejects",
+      "status": "PASS",
+      "old_validator": "bad-epb-pq-creation"
+    },
+    {
+      "name": "new_suite_requires_exact_shapes_and_both_signatures_mixed_spend_valid",
+      "status": "PASS"
+    },
+    {
+      "name": "suite2_creation_retired_at_270_existing_output_preserved_pending_creation_evicted",
+      "status": "PASS"
+    },
+    {
+      "name": "all_three_suites_verify_together_after_retirement",
+      "status": "PASS"
+    },
+    {
+      "name": "transport_scope_mismatch_closed_then_reconnect_new_scope_without_node_restart",
+      "status": "PASS"
+    },
+    {
+      "name": "new_worker_rebuilds_entire_chainstate_and_all_historical_suites",
+      "status": "PASS"
+    },
+    {
+      "name": "clean_shutdown_final_same_utxo",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "binaries": {
+      "old_node": "4faa6aca3f6edd1588a3d4a224b783a8e67ddd2f48fb3dfe1799aac753631307",
+      "old_worker": "6fceebe56483a4ba52de05178eb256f5b1efc2e3cf71dde3badbc0be08c041aa",
+      "new_node": "2a722dcd3757508817dace6a201db4de452fc139400419ba60564a3ba8de9e98",
+      "new_worker": "d2fd82523da1c0f0cf55b466efeb83d684d379f89e3972a85da39a36a5a48285"
+    },
+    "unchanged_transport_binary_sha256": "9524f6b33784b7201d806eeaa293779e64bd78b41c48e96e7d0313e5492dfa63",
+    "rolling_upgrade_first_ms": 1263.528870999835,
+    "rolling_upgrade_second_including_detached_copy_ms": 688.5008950002884,
+    "transport_scope_rotation_and_next_block_ms": 1960.0338870004634,
+    "reindex_chainstate_verify_and_reconnect_ms": 3263.6027049993572,
+    "registry_sha256": "d47194050c9e0f30a4424a956beda2f6e88273cd807b0f07f2303741ccea2567",
+    "final_height": 271,
+    "final_tip": "49cff00f8b730b88078ec1fa24f811ecdf9d74f865b0e9ec1d7cf25dbcf75b56",
+    "utxo_hash": "8cadf16b8488b53ce757e31eb3bec2996bcf7d444a458c497f0be4ae8fac1174",
+    "utxos": 830,
+    "no_public_peers": true,
+    "no_new_genesis": true,
+    "reused_node_data": true,
+    "old_validator_rejects_new_suite": true,
+    "transport_algorithms_unchanged": true
+  },
+  "not_production": true
+}

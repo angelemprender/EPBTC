@@ -1,0 +1,16 @@
+{"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 1}
+{"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 1}
+{"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 1}
+{"check": "cross_version_native_gate", "status": "PASS", "suite": 1}
+{"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 1}
+{"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 2}
+{"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 2}
+{"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 2}
+{"check": "cross_version_native_gate", "status": "PASS", "suite": 2}
+{"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 2}
+{"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 3}
+{"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 3}
+{"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 3}
+{"check": "cross_version_native_gate", "status": "PASS", "suite": 3}
+{"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 3}
+{"status": "PASS", "checks": [{"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 1}, {"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 1}, {"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 1}, {"check": "cross_version_native_gate", "status": "PASS", "suite": 1}, {"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 1}, {"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 2}, {"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 2}, {"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 2}, {"check": "cross_version_native_gate", "status": "PASS", "suite": 2}, {"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 2}, {"check": "existing_encrypted_wallet_read_only", "status": "PASS", "suite": 3}, {"check": "same_txid_and_size_new_witness", "status": "PASS", "suite": 3}, {"check": "candidate_wallet_native_block_and_mempool_gate", "status": "PASS", "suite": 3}, {"check": "cross_version_native_gate", "status": "PASS", "suite": 3}, {"check": "native_gate_rejects_modified_synthetic_witness", "status": "PASS", "suite": 3}], "scope": "unchanged CP44 wallet/SDK; actual candidate Rust binaries; exact CP42 C++ gate on synthetic coins; no full daemon or P2P; no real chain or keys"}

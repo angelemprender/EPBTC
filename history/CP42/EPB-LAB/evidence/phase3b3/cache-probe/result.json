@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "same_fixture_sources_and_confirmed_outputs",
+      "status": "PASS",
+      "height": 120,
+      "utxos": 396
+    },
+    {
+      "name": "same_wtxid_warm_admission_still_requires_live_verified_worker",
+      "status": "PASS"
+    },
+    {
+      "name": "warm_block_proposal_no_cache_bypass_same_block_then_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "clean_shutdown_cache_probe",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "binary_hashes": {
+      "old-bin": {
+        "bitcoind": "85d24b7c7917bd6f55d88e477f2344dfa1c341c319d97573481295649a812ea7",
+        "bitcoin-cli": "321ca2e396bca7ae30e57353d323b68dd63e4d7bc4f9313e72bae7f5339382e5",
+        "epb-policy-verify-lab": "9f46cc3c26224a90f97c38f8a6693d4cd5b03f1693cb741eefb66e9c12326b93"
+      },
+      "new-bin": {
+        "bitcoind": "cddef3a74d8eac66b86ac05fd59d4bdb97c4f3ee9bec900c0bd8847df2052c3e",
+        "bitcoin-cli": "321ca2e396bca7ae30e57353d323b68dd63e4d7bc4f9313e72bae7f5339382e5",
+        "epb-policy-verify-lab": "6fceebe56483a4ba52de05178eb256f5b1efc2e3cf71dde3badbc0be08c041aa"
+      }
+    },
+    "platform": {
+      "machine": "x86_64",
+      "kernel": "6.18.64",
+      "logical_cpus": 9,
+      "affinity_cpus": 9,
+      "samples": 9
+    },
+    "final_snapshot": {
+      "height": 121,
+      "bestblock": "25ddbdf3c97e826401155d41d6b9f711e8c022c4b3627782b9a4cd521b30e449",
+      "txouts": 384,
+      "hash_serialized_3": "4da9446d69b4b73e93e42e4eb588e9aa9766f40ce22a40a9564a0fb2c9eae1a9",
+      "total_amount": "16543.94936000"
+    }
+  },
+  "not_production": true
+}

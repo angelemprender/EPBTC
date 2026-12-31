@@ -1,0 +1,1 @@
+CP44 candidato local. Mismo génesis y binarios CP42. No activación pública automática. Conservar el datadir y respaldos CP43. Consulte LEEME.md del kit.

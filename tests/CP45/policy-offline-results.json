@@ -1,0 +1,87 @@
+{
+  "scope": "CP38 rehearsal offline policy; synthetic UTXOs; no chain acceptance or consensus migration",
+  "checks": [
+    {
+      "suite": 1,
+      "destination_suite": 2,
+      "case": "both_signatures_valid",
+      "expected": "VALID",
+      "observed": "VALID",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "suite": 1,
+      "destination_suite": 2,
+      "case": "altered_classical_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "suite": 1,
+      "destination_suite": 2,
+      "case": "altered_pq_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "suite": 2,
+      "destination_suite": 3,
+      "case": "both_signatures_valid",
+      "expected": "VALID",
+      "observed": "VALID",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "suite": 2,
+      "destination_suite": 3,
+      "case": "altered_classical_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "suite": 2,
+      "destination_suite": 3,
+      "case": "altered_pq_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "suite": 3,
+      "destination_suite": 1,
+      "case": "both_signatures_valid",
+      "expected": "VALID",
+      "observed": "VALID",
+      "returncode": 0,
+      "status": "PASS"
+    },
+    {
+      "suite": 3,
+      "destination_suite": 1,
+      "case": "altered_classical_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    },
+    {
+      "suite": 3,
+      "destination_suite": 1,
+      "case": "altered_pq_signature",
+      "expected": "INVALID",
+      "observed": "INVALID",
+      "returncode": 2,
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

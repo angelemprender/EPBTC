@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "two_node_handshake_through_two_hybrid_bridge_processes",
+      "status": "PASS",
+      "detail": {
+        "node_a_peers": 1,
+        "node_b_peers": 1,
+        "scope": "loopback private chain"
+      }
+    },
+    {
+      "test": "block_propagated_A_to_B",
+      "status": "PASS",
+      "detail": "77132c407a746957e4c875601d95c289016685631f85a7172935f36fd7894451"
+    },
+    {
+      "test": "blocks_propagated_B_to_A",
+      "status": "PASS",
+      "detail": "268529eb9186deae5cb4b87fe0e24ac57811b299534af971676cb751ab3e5b93"
+    },
+    {
+      "test": "same_chain_tip",
+      "status": "PASS",
+      "detail": 3
+    }
+  ],
+  "not_production": true
+}

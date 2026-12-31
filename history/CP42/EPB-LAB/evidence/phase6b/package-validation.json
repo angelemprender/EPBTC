@@ -1,0 +1,9 @@
+{
+  "binary_cp28_exact_entries": 23,
+  "installed_package_entries": 28,
+  "script_sha256": "c36f08f4f51b24dea46ca70977580995554182a175bd80b5cc3f0ff42cfa6ee8",
+  "discovery_binary_sha256": "3a043828d5fc22194d44842605570edc1a7fb6a72b48e94b520d5e2dc7168cd1",
+  "native_route": "BLOCKED_AF_UNIX:PermissionError",
+  "new_integration_checks": 12,
+  "rust_unit_groups": 3
+}

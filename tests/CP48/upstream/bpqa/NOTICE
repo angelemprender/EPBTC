@@ -1,0 +1,15 @@
+Arquitectura Bifurcada Postcuántica (BPQA), versión 0.2.0.
+Implementación de referencia y especificación BPQA/1.
+
+La versión 0.1.0 suministrada como base declaraba:
+  Apache License 2.0
+  Copyright (c) 2026 BPQA Project
+
+Se conservan los nombres de los paquetes y la división general del workspace.
+Los contratos, proveedores y motor de ejecución se han reimplementado.
+Las modificaciones y los archivos nuevos se distribuyen bajo GPL-3.0-only.
+El aviso anterior y una copia de Apache-2.0 se conservan en LICENSES/.
+Cada dependencia mantiene su licencia; consultar docs/DEPENDENCIES.md.
+
+La especificación BPQA/1 es experimental. No representa aprobación de NIST,
+certificación FIPS ni un estándar adoptado por organismos externos.

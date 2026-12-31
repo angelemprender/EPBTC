@@ -1,0 +1,36 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "strict_policy_two_nodes_sync_protected_chain_via_persistent_tunnels",
+      "status": "PASS"
+    },
+    {
+      "name": "strict_ordinary_unknown_witness_and_bad_protected_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "strict_submitpackage_admits_and_relays_unconfirmed_protected_child",
+      "status": "PASS"
+    },
+    {
+      "name": "automatic_reconnect_same_bridge_processes_natural_reorg_worker_error_local_only",
+      "status": "PASS"
+    },
+    {
+      "name": "same_protected_package_recovers_after_worker_restore_and_confirms_after_height_change",
+      "status": "PASS"
+    },
+    {
+      "name": "suite",
+      "status": "FAIL",
+      "error": "AssertionError()"
+    }
+  ],
+  "details": {
+    "node_sha256": "4faa6aca3f6edd1588a3d4a224b783a8e67ddd2f48fb3dfe1799aac753631307",
+    "worker_sha256": "6fceebe56483a4ba52de05178eb256f5b1efc2e3cf71dde3badbc0be08c041aa",
+    "tunnel_sha256": "9524f6b33784b7201d806eeaa293779e64bd78b41c48e96e7d0313e5492dfa63"
+  },
+  "not_production": true
+}

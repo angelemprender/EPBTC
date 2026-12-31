@@ -1,0 +1,17 @@
+{
+  "schema": "epbtc-quantum-evidence-v1",
+  "baseline_date": "2026-12-27",
+  "status": "NOT_RUN",
+  "horizons": [
+    {"date": "2031-12-27", "assessment": "UNDETERMINED", "supporting_studies": []},
+    {"date": "2036-12-27", "assessment": "UNDETERMINED", "supporting_studies": []}
+  ],
+  "studies": [],
+  "study_required_fields": ["source_url_or_doi", "publication_date", "algorithm_and_parameters", "model_and_threat_assumptions", "tool_version_or_method", "logical_resources_if_reported", "physical_resources_if_reported", "error_correction_assumptions", "hardware_and_runtime_assumptions", "uncertainty_and_limitations", "raw_output_sha256_if_available"],
+  "rules": [
+    "Missing values remain null, never invented.",
+    "A standard or toy simulation does not establish a forecast.",
+    "No forecast from performance timings.",
+    "Forecasts, if supported, conditional and dated."
+  ]
+}

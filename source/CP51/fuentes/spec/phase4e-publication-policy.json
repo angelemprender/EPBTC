@@ -1,0 +1,22 @@
+{
+  "schema": "epb-development-publication-policy-v1",
+  "date": "2026-12-27",
+  "checkpoint": 25,
+  "supersedes": "CP24 formal review and audit publication gates",
+  "decision_source": "Creator's explicit instructions in conversation",
+  "formal_review_required_before_development": false,
+  "internal_formal_review_required_before_launch": false,
+  "external_audit_required_before_launch": false,
+  "community_review_required_before_launch": false,
+  "community_testing": "After the network is operational, open and voluntary, without a mandatory third-party auditor.",
+  "functional_engineering_tests": "Continue as part of building and operating the network; not a formal audit or review gate.",
+  "technical_backlog": "Informational and implementation-specific; not a certification or audit checklist blocking development or launch.",
+  "release_model": "Open source, publicly testable network and voluntary community feedback after operation.",
+  "launch_authorized_by_this_document": false,
+  "launch_status": "No public launch performed in CP25; identity, parameters and actual launch to be instructed separately.",
+  "security_claim": "No certification or guarantee of quantum resistance, invulnerability or monetary savings.",
+  "consensus_changed": false,
+  "economic_rules_changed": false,
+  "network_code_changed": false,
+  "scope": "Documentary policy only; no change to software, wallets, genesis or rules."
+}

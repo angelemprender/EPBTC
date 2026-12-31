@@ -1,0 +1,87 @@
+{
+  "phase": "3C",
+  "source_checkpoint": 15,
+  "mode": "run",
+  "status": "PASS",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.3",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "preflight": [
+    {
+      "check": "integridad_paquete",
+      "status": "PASS",
+      "detail": "530 archivos verificados"
+    },
+    {
+      "check": "plataforma",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "espacio_disponible",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "compatibilidad_binaria",
+      "status": "PASS",
+      "detail": "{'.build/epb-core-lab/bin/bitcoind': 'Bitcoin Core daemon version v32.1.0 bitcoind', '.build/bitcoin-baseline/bin/bitcoind': 'Bitcoin Core daemon version v32.1 bitcoind'}"
+    },
+    {
+      "check": "pyzmq",
+      "status": "PASS",
+      "detail": "pyzmq 27.1.0, libzmq 4.3.5, IPC anunciado"
+    },
+    {
+      "check": "UNIX",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "NETLINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv4",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv6",
+      "status": "PASS",
+      "detail": "OK"
+    }
+  ],
+  "tests": [
+    {
+      "name": "helper-tests",
+      "exit": 0
+    },
+    {
+      "name": "native",
+      "exit": 0
+    }
+  ],
+  "offline_default_route_check": true,
+  "acceptance": {
+    "checks": 13,
+    "final_height": 272,
+    "utxos": 834,
+    "proofs": 24,
+    "native_event_paths": 20,
+    "native_transport": "native UNIX IPC, ZMQ TCP and UNIX, real notification adapter",
+    "binaries": {
+      "node": "2a722dcd3757508817dace6a201db4de452fc139400419ba60564a3ba8de9e98",
+      "worker": "d2fd82523da1c0f0cf55b466efeb83d684d379f89e3972a85da39a36a5a48285",
+      "tunnel": "c524ad28f04c5ac80c74d1a6187a3ba481331ad9a540ff5074fc9a9ef2ca79b1",
+      "observer_native": "ab2884345154a319a85cc7dd4a2482f1820c5c521f8dba1d009773ffc633025f",
+      "signer": "4b40e6845d71d2738f6535c8d83edadafa57e9009f2516d6500da298074d9ec0",
+      "original_bitcoin": "5c60dab35d992aaee70250c10d5cc71989d43a20812eee904f4b55dcc71baad7"
+    }
+  }
+}

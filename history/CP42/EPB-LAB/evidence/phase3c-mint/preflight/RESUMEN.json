@@ -1,0 +1,61 @@
+{
+  "phase": "3C",
+  "source_checkpoint": 15,
+  "mode": "preflight",
+  "status": "PREFLIGHT_PASS",
+  "platform": "Linux",
+  "arch": "x86_64",
+  "python": "3.12.3",
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "preflight": [
+    {
+      "check": "integridad_paquete",
+      "status": "PASS",
+      "detail": "530 archivos verificados"
+    },
+    {
+      "check": "plataforma",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "espacio_disponible",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "compatibilidad_binaria",
+      "status": "PASS",
+      "detail": "{'.build/epb-core-lab/bin/bitcoind': 'Bitcoin Core daemon version v32.1.0 bitcoind', '.build/bitcoin-baseline/bin/bitcoind': 'Bitcoin Core daemon version v32.1 bitcoind'}"
+    },
+    {
+      "check": "pyzmq",
+      "status": "PASS",
+      "detail": "pyzmq 27.1.0, libzmq 4.3.5, IPC anunciado"
+    },
+    {
+      "check": "UNIX",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "NETLINK",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv4",
+      "status": "PASS",
+      "detail": "OK"
+    },
+    {
+      "check": "TCPv6",
+      "status": "PASS",
+      "detail": "OK"
+    }
+  ],
+  "tests": []
+}

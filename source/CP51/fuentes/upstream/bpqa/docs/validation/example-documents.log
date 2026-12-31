@@ -1,0 +1,4 @@
+   Compiling bpqa-cli v0.2.0 (<project>/crates/bpqa-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running `target/debug/examples/documents`
+Document approved with 2 required signature(s).

@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "strict_policy_two_nodes_sync_protected_chain_via_persistent_tunnels",
+      "status": "PASS"
+    },
+    {
+      "name": "strict_ordinary_unknown_witness_and_bad_protected_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "strict_submitpackage_admits_and_relays_unconfirmed_protected_child",
+      "status": "PASS"
+    },
+    {
+      "name": "automatic_reconnect_same_bridge_processes_natural_reorg_worker_error_local_only",
+      "status": "PASS"
+    },
+    {
+      "name": "same_protected_package_recovers_after_worker_restore_and_confirms_after_height_change",
+      "status": "PASS"
+    },
+    {
+      "name": "real_p2p_orphan_reconsidered_and_confirmed_under_strict_policy",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_unconfirmed_input_mixed_with_ordinary_script_validated",
+      "status": "PASS"
+    },
+    {
+      "name": "retired_unconfirmed_parent_and_descendant_evicted_but_confirmed_parent_child_remains",
+      "status": "PASS"
+    },
+    {
+      "name": "child_signature_survives_parent_confirmation_and_suite_retirement",
+      "status": "PASS"
+    },
+    {
+      "name": "template_counts_unconfirmed_parent_input_in_64_of_65_limit",
+      "status": "PASS"
+    },
+    {
+      "name": "65_protected_inputs_confirmed_over_two_blocks_without_overshooting_cap",
+      "status": "PASS"
+    },
+    {
+      "name": "backend_restart_recovers_connection_same_bridge_pids_and_new_authenticated_sessions",
+      "status": "PASS",
+      "sessions": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "independent_utxo_commitments_match_and_clean_shutdown",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "node_sha256": "4faa6aca3f6edd1588a3d4a224b783a8e67ddd2f48fb3dfe1799aac753631307",
+    "worker_sha256": "6fceebe56483a4ba52de05178eb256f5b1efc2e3cf71dde3badbc0be08c041aa",
+    "tunnel_sha256": "9524f6b33784b7201d806eeaa293779e64bd78b41c48e96e7d0313e5492dfa63",
+    "workload": {
+      "protected_inputs_admitted": 65,
+      "template_inputs": 64,
+      "admission_ms_single_run": 131.324435,
+      "template_ms_single_run": 52.280608,
+      "node_rss_before_KiB": 59312,
+      "node_rss_after_KiB": 63068
+    },
+    "final_height": 143,
+    "final_tip": "50aa31125fc82fac2b11acb817e18ea6a57c33be0c1f8f8d5d2806c89f151334",
+    "utxo_hash": "34b35f63f3024b6d3ee35edaf64e976332377e3fc5bc91072a85bfd2d0fdcf83",
+    "utxos": 445,
+    "no_public_peers": true,
+    "strict_relay": true,
+    "bridge_pids_unchanged": true,
+    "bridge_sessions": [
+      3,
+      3
+    ],
+    "network": "loopback private regtest; both persistent bridges + isolated synthetic orphan peer"
+  },
+  "not_production": true
+}

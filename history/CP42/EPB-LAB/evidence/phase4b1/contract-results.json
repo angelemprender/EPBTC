@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "offline Bitcoin types, not connected to ConnectBlock/miner, no custody or keys",
+  "native_transaction_checks": 22,
+  "native_vs_python_vectors": 47,
+  "ratification_profile_match": true,
+  "totals_polym": {
+    "nominal": 2099994997690000,
+    "reserve_offset": 1050000000000,
+    "creator_periodic": 11809475000000,
+    "creator_initial": 1050000000000,
+    "personal": 12859475000000,
+    "custodian": 15745462500000,
+    "miner_subsidy": 2071390060190000,
+    "issuance": 2099994997690000
+  }
+}

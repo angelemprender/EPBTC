@@ -1,0 +1,510 @@
+--- a/src/epb/suite_registry.hpp
++++ b/src/epb/suite_registry.hpp
+@@ -6,9 +6,9 @@
+ namespace epb3 {
+ struct SuiteSpec { uint8_t id; uint32_t start, end; size_t pk, sig; };
+ inline constexpr std::array<SuiteSpec, 3> SUITES{{
+-    {1, 1, 140, 1952, 3309},
+-    {2, 120, 270, 32, 17088},
+-    {3, 250, 0, 2592, 4627},
++    {1, 1, 0, 1952, 3309},
++    {2, 1, 0, 32, 17088},
++    {3, 1, 0, 2592, 4627},
+ }};
+ inline constexpr size_t MAX_PQ_KEY=2592, MAX_PQ_SIGNATURE=17088;
+ inline constexpr const SuiteSpec* FindSuite(uint8_t id) {
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -949,6 +949,7 @@
+ bool AppInitParameterInteraction(const ArgsManager& args)
+ {
+     const CChainParams& chainparams = Params();
++    if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("CP21 is private regtest only."));
+     // ********************************************************* Step 2: parameter interactions
+ 
+     // also see: InitParameterInteraction()
+@@ -1028,6 +1029,7 @@
+         g_local_services = ServiceFlags(g_local_services | NODE_COMPACT_FILTERS);
+     }
+ 
++    if (chainparams.GetConsensus().epb_lab && args.GetIntArg("-prune", 0)) return InitError(Untranslated("CP21 private regtest requires all parent block data; pruning disabled."));
+     if (args.GetIntArg("-prune", 0)) {
+         if (args.GetBoolArg("-txindex", DEFAULT_TXINDEX))
+             return InitError(_("Prune mode is incompatible with -txindex."));
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -4,6 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <kernel/chainparams.h>
++#include <epb/regtest_identity.hpp>
+ 
+ #include <chainparamsseeds.h>
+ #include <consensus/amount.h>
+@@ -621,18 +622,18 @@
+         pchMessageStart[0] = 0xe7;
+         pchMessageStart[1] = 0x50;
+         pchMessageStart[2] = 0x42;
+-        pchMessageStart[3] = 0x02; // Phase 3B1: separate private wire identity
+-        nDefaultPort = 29544;
++        pchMessageStart[3] = 0x21; // CP21 separate private wire identity
++        nDefaultPort = 29545;
+         nPruneAfterHeight = opts.fastprune ? 100 : 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+ 
+         ApplyDeploymentOptions(opts.dep_opts);
+ 
+-        genesis = CreateGenesisBlock("EPB LAB candidate v0 independent research only", CScript() << OP_RETURN, 1766707200, 0, 0x207fffff, 1, 0);
++        genesis = CreateGenesisBlock(epb4live::TIMESTAMP, CScript() << OP_RETURN << ParseHex(epb4live::STATE), epb4live::TIME, epb4live::NONCE, 0x207fffff, 1, 0);
+         consensus.hashGenesisBlock = genesis.GetHash();
+-        assert(consensus.hashGenesisBlock == uint256{"3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9"});
+-        assert(genesis.hashMerkleRoot == uint256{"643b7b69896b8dfe2c6ebb2c053f691c86e258683c4f7d561aec40239506da87"});
++        assert(consensus.hashGenesisBlock == uint256{epb4live::GENESIS});
++        assert(genesis.hashMerkleRoot == uint256{epb4live::MERKLE});
+ 
+         vFixedSeeds.clear(); //!< Regtest mode doesn't have any fixed seeds.
+         vSeeds.clear();
+@@ -655,7 +656,7 @@
+         base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+         base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+ 
+-        bech32_hrp = "epblab";
++        bech32_hrp = "epb21lab";
+ 
+         // Copied from Testnet4.
+         m_headers_sync_params = HeadersSyncParams{
+--- a/src/node/miner.cpp
++++ b/src/node/miner.cpp
+@@ -4,7 +4,7 @@
+ // file COPYING or http://www.opensource.org/licenses/mit-license.php.
+ 
+ #include <node/miner.h>
+-#include <epb/lab_rewards.h>
++#include <epb/live_state.h>
+ #include <epb/lab_pq_gate.h>
+ 
+ #include <chain.h>
+@@ -125,6 +125,7 @@
+ {
+     // Reserve space for fixed-size block header, txs count, and coinbase tx.
+     nBlockWeight = *Assert(m_options.block_reserved_weight);
++    if (chainparams.GetConsensus().epb_lab) nBlockWeight += 4000; // Reserve compact carrier and role outputs.
+     nBlockSigOpsCost = m_options.coinbase_output_max_additional_sigops;
+ 
+     // These counters do not include coinbase tx
+@@ -192,8 +193,16 @@
+     const CAmount block_reward{nFees + GetBlockSubsidy(nHeight, chainparams.GetConsensus())};
+     coinbaseTx.vout[0].nValue = block_reward;
+     coinbase_tx.block_reward_remaining = block_reward;
+-    if (chainparams.GetConsensus().epb_lab) {
+-        for (const auto& out : epb::RequiredOutputs(nHeight)) {
++    if (chainparams.GetConsensus().epb_lab && nHeight < epb4::CUSTODIAN_END) {
++        const auto before = epb4live::ReadParent(*pindexPrev, m_chainstate.m_blockman);
++        if (!before) throw std::runtime_error("EPB parent state unavailable");
++        for (const auto& out : epb4wire::Outputs(*before, {})) {
++            coinbaseTx.vout.push_back(out);
++            coinbase_tx.required_outputs.push_back(out);
++        }
++        const auto required = epb4::Required(nHeight, before->Destinations(), epb4wire::FixtureCreationAllowed);
++        if (!required) throw std::runtime_error("EPB payout context invalid");
++        for (const auto& out : *required) {
+             coinbaseTx.vout[0].nValue -= out.nValue;
+             coinbase_tx.block_reward_remaining -= out.nValue;
+             coinbaseTx.vout.push_back(out);
+--- a/src/validation.cpp
++++ b/src/validation.cpp
+@@ -6,7 +6,7 @@
+ #include <bitcoin-build-config.h> // IWYU pragma: keep
+ 
+ #include <validation.h>
+-#include <epb/lab_rewards.h>
++#include <epb/live_state.h>
+ #include <epb/lab_pq_gate.h>
+ 
+ #include <arith_uint256.h>
+@@ -1872,7 +1872,7 @@
+ 
+ CAmount GetBlockSubsidy(int nHeight, const Consensus::Params& consensusParams)
+ {
+-    if (consensusParams.epb_lab) return epb::Rewards(nHeight).Total();
++    if (consensusParams.epb_lab) { const auto r=epb4::RewardAt(nHeight); return r ? r->Issuance() : 0; }
+     int halvings = nHeight / consensusParams.nSubsidyHalvingInterval;
+     // Force block reward to zero when right shift is undefined.
+     if (halvings >= 64)
+@@ -2676,8 +2676,14 @@
+         state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-amount",
+                       strprintf("coinbase pays too much (actual=%d vs limit=%d)", block.vtx[0]->GetValueOut(), blockReward));
+     }
+-    if (params.GetConsensus().epb_lab && state.IsValid() && !epb::CheckRequiredOutputs(*block.vtx[0], pindex->nHeight)) {
+-        state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-payout", "missing, duplicate or incorrect EPB laboratory allocation");
++    if (params.GetConsensus().epb_lab && state.IsValid()) {
++        const auto v = epb4live::Check(*block.vtx[0], *pindex->pprev, m_blockman, params.GetConsensus().hashGenesisBlock, nFees);
++        if (v == epb4wire::Verdict::Invalid) {
++            state.Invalid(BlockValidationResult::BLOCK_CONSENSUS, "bad-cb-epb-state", "incorrect EPB laboratory payment or state transition");
++        } else if (v == epb4wire::Verdict::Unavailable) {
++            epb_worker_unavailable = true;
++            state.Error("EPB parent state or succession verifier unavailable");
++        }
+     }
+     if (control) {
+         auto parallel_result = control->Complete();
+--- /dev/null
++++ b/src/epb/live_state.h
+@@ -0,0 +1,54 @@
++// CP21 private regtest variant. State comes exclusively from authenticated parent block.
++#pragma once
++#define EPB4_REGTEST 1
++#include "carrier.hpp"
++#include <chain.h>
++#include <consensus/merkle.h>
++#include <node/blockstorage.h>
++
++namespace epb4live {
++inline epb3::Hash DisplayHash(const uint256& hash){epb3::Hash g{};for(size_t i=0;i<32;++i)g[i]=hash.begin()[31-i];return g;}
++inline epb4wire::Context ParentContext(const CBlockIndex& parent,const uint256& genesis){
++    return {DisplayHash(genesis),epb4wire::Profile(),DisplayHash(parent.GetBlockHash()),static_cast<uint32_t>(parent.nHeight)};
++}
++// ReadBlock verifies expected block hash; independently verify transaction Merkle root
++// because disk corruption in the tx section need not change the header.
++inline std::optional<epb4wire::State> ReadParent(const CBlockIndex& parent,const node::BlockManager& manager){
++    try {
++        CBlock block;
++        if(!manager.ReadBlock(block,parent)||block.vtx.empty())return std::nullopt;
++        bool mutated=false;
++        if(BlockMerkleRoot(block,&mutated)!=block.hashMerkleRoot||mutated)return std::nullopt;
++        if(parent.nHeight==0){
++            if(DisplayHash(parent.GetBlockHash())!=GENESIS_BYTES||block.vtx[0]->vout.size()!=1)return std::nullopt;
++            const auto state=epb4wire::Tagged(block.vtx[0]->vout[0].scriptPubKey);
++            if(!state||*state!=epb4wire::Hex(STATE)||block.vtx[0]->vout[0].nValue!=0)return std::nullopt;
++            return epb4wire::State::Parse(*state);
++        }
++        return epb4wire::Carrier::Parse(*block.vtx[0]).state;
++    }catch(const std::exception&){return std::nullopt;}
++}
++inline std::optional<std::filesystem::path> WorkerPath(){
++#ifdef __linux__
++    std::error_code ec;const auto p=std::filesystem::read_symlink("/proc/self/exe",ec);
++    if(ec||!p.is_absolute())return std::nullopt;
++    return p.parent_path()/"epb-succession-verify-lab";
++#else
++    return std::nullopt;
++#endif
++}
++inline epb4wire::Verdict Check(const CTransaction& cb,const CBlockIndex& parent,const node::BlockManager& manager,const uint256& genesis,CAmount fees){
++    using epb4wire::Verdict;
++    // No carrier after the last custodial payment; standard subsidy cap remains checked.
++    if(parent.nHeight>=epb4::CUSTODIAN_END-1){
++        try{for(const auto& o:cb.vout)if(epb4wire::Tagged(o.scriptPubKey))return Verdict::Invalid;}
++        catch(const std::invalid_argument&){return Verdict::Invalid;}
++        return Verdict::Valid;
++    }
++    const auto before=ReadParent(parent,manager);
++    if(!before)return Verdict::Unavailable;
++    const auto path=WorkerPath();
++    // Empty path makes action verification unavailable, but main path needs no worker.
++    return epb4wire::Verify(cb,ParentContext(parent,genesis),*before,fees,path.value_or(std::filesystem::path{}));
++}
++}
+--- /dev/null
++++ b/src/epb/carrier.hpp
+@@ -0,0 +1,185 @@
++// Offline CP20 native carrier. NOT compiled into a node.
++// Caller must provide actual validated parent state and chain context at integration.
++#pragma once
++#include "coinbase_contract.hpp"
++#include <crypto/sha256.h>
++#include <epb/lab_pq_gate.h>
++#include <span>
++#include <string_view>
++#include <stdexcept>
++#include <limits>
++#ifdef EPB4_REGTEST
++#include "regtest_identity.hpp"
++#endif
++
++namespace epb4wire {
++using epb3::Bytes; using epb3::Hash;
++constexpr size_t STATE_LEN=400, MAX_ACTION=48*1024, CHUNK=2048, MAX_CHUNKS=MAX_ACTION/CHUNK;
++constexpr size_t MAX_REQUEST=5+3*32+4+2*STATE_LEN+4+MAX_ACTION;
++inline constexpr std::array<uint8_t,5> STATE_MAGIC{'E','P','B','S',1}, CHUNK_MAGIC{'E','P','B','C',1}, ACTION_MAGIC{'E','P','B','A',1}, REQUEST_MAGIC{'E','P','B','W',1};
++inline Hash FixtureChain(){
++#ifdef EPB4_REGTEST
++    return epb4live::GENESIS_BYTES;
++#else
++    Hash a{};a.fill(0x42);return a;
++#endif
++}
++inline Bytes String(std::string_view s){return {s.begin(),s.end()};}
++inline std::span<const uint8_t> View(std::string_view s){return {reinterpret_cast<const uint8_t*>(s.data()),s.size()};}
++inline void Fail(const char* s){throw std::invalid_argument(s);}
++inline bool Prefix(std::span<const uint8_t> s,std::span<const uint8_t> p){return s.size()>=p.size()&&std::equal(p.begin(),p.end(),s.begin());}
++inline void Add(Bytes& b,std::span<const uint8_t> x){b.insert(b.end(),x.begin(),x.end());}
++template<typename T> inline Bytes Big(T v){Bytes b;epb3::Append(b,v);return b;}
++inline Hash Digest(std::string_view domain,std::initializer_list<std::span<const uint8_t>> parts) {
++    CSHA256 h;
++    auto part=[&](std::span<const uint8_t> s){auto len=Big(static_cast<uint64_t>(s.size()));h.Write(len.data(),len.size());if(!s.empty())h.Write(s.data(),s.size());};
++    part(View(domain));for(auto x:parts)part(x);
++    Hash out{};h.Finalize(out.data());return out;
++}
++inline Bytes Hex(std::string_view s){
++    if(s.size()%2)Fail("hex length");
++    auto digit=[](char c)->unsigned{if(c>='0'&&c<='9')return c-'0';if(c>='a'&&c<='f')return c-'a'+10;Fail("hex");return 0;};
++    Bytes b;for(size_t i=0;i<s.size();i+=2)b.push_back(static_cast<uint8_t>((digit(s[i])<<4)|digit(s[i+1])));return b;
++}
++inline Hash Profile(){
++    const auto e=Hex("abb6a216f0559c0c67c710f3f90a07fb3da724abbe042fbaab290069aa0173e9");
++    const auto creator=Big(uint32_t{262801}),custodian=Big(uint32_t{420481});
++    return Digest("EPB/4B2/profile/v1",{e,creator,custodian,View("KNOWN-SUITES-1-2-3-FIXTURE-NO-RETIREMENT")});
++}
++struct Reader{
++    std::span<const uint8_t> data;
++    std::span<const uint8_t> Take(size_t n){if(n>data.size())Fail("truncated");auto p=data.first(n);data=data.subspan(n);return p;}
++    template<typename T> T Int(){T v=0;for(auto c:Take(sizeof(T)))v=static_cast<T>((v<<8)|c);return v;}
++    Hash H(){Hash h{};auto p=Take(h.size());std::copy(p.begin(),p.end(),h.begin());return h;}
++    void Magic(std::span<const uint8_t> m){if(!Prefix(Take(m.size()),m))Fail("version");}
++    void End(){if(!data.empty())Fail("trailing bytes");}
++};
++struct Descriptor{
++    uint8_t suite{};Hash id{},classical{},pq{},program{};
++    bool operator==(const Descriptor&)const=default;
++    bool Distinct(const Descriptor& x)const{return id!=x.id&&classical!=x.classical&&pq!=x.pq&&(suite!=x.suite||program!=x.program);}
++    CScript Script()const{Bytes v{suite};Add(v,program);return CScript()<<OP_2<<v;}
++    static Descriptor Read(Reader& r){
++        Descriptor d{r.Int<uint8_t>(),r.H(),r.H(),r.H(),r.H()};
++        if(!epb3::FindSuite(d.suite)||d.id==Hash{}||d.classical==Hash{}||d.pq==Hash{}||d.program==Hash{})Fail("descriptor");
++        return d;
++    }
++    void Write(Bytes& b)const{b.push_back(suite);Add(b,id);Add(b,classical);Add(b,pq);Add(b,program);}
++};
++struct Context{
++    Hash chain{},profile{},parent{};uint32_t height{};
++    bool Valid()const{return chain==FixtureChain()&&profile==Profile()&&parent!=Hash{}&&(height>=1||parent==chain)&&height<static_cast<uint32_t>(std::numeric_limits<int>::max());}
++};
++struct State{
++    uint64_t seq{};std::array<Descriptor,3> roles;
++    bool operator==(const State&)const=default;
++    static State Parse(std::span<const uint8_t> b){
++        if(b.size()!=STATE_LEN)Fail("state size");
++        Reader r{b};r.Magic(STATE_MAGIC);State s{r.Int<uint64_t>(),{Descriptor::Read(r),Descriptor::Read(r),Descriptor::Read(r)}};r.End();
++        for(size_t i=0;i<s.roles.size();++i)for(size_t j=0;j<i;++j)if(!s.roles[i].Distinct(s.roles[j]))Fail("role collision");
++        return s;
++    }
++    Bytes Encode()const{Bytes b;Add(b,STATE_MAGIC);Add(b,Big(seq));for(const auto& d:roles)d.Write(b);return b;}
++    Hash Commitment(const Context& c)const{
++        const auto h=Big(c.height),n=Big(seq);
++        return Digest("EPB/4B2/state/v1",{c.chain,c.profile,c.parent,h,n,roles[0].id,roles[1].id,roles[2].id});
++    }
++    epb4::Destinations Destinations()const{return {roles[0].Script(),roles[1].Script()};}
++};
++struct ActionHeader{
++    Hash chain,profile,parent,prior;uint64_t seq;uint32_t inclusion;uint8_t kind;
++    static ActionHeader Parse(std::span<const uint8_t> b){
++        if(b.empty()||b.size()>MAX_ACTION)Fail("action size");
++        Reader r{b};r.Magic(ACTION_MAGIC);
++        ActionHeader h{r.H(),r.H(),r.H(),r.H(),r.Int<uint64_t>(),r.Int<uint32_t>(),r.Int<uint8_t>()};
++        if(h.kind!=1&&h.kind!=2)Fail("action kind");
++        auto identity=[&](){const auto* s=epb3::FindSuite(r.Int<uint8_t>());if(!s)Fail("suite");r.Take(32+s->pk);return s;};
++        const auto* a=identity();const auto* n=identity();r.Take(64+a->sig);r.Take(64+n->sig);r.End();return h;
++    }
++};
++inline CScript Script(const Bytes& b){return CScript()<<OP_RETURN<<b;}
++inline std::optional<Bytes> Tagged(const CScript& script) {
++    auto pc=script.begin();opcodetype op;Bytes b;
++    if(!script.GetOp(pc,op)||op!=OP_RETURN||!script.GetOp(pc,op,b))return std::nullopt;
++    const bool reserved=Prefix(b,std::span{STATE_MAGIC}.first(4))||Prefix(b,std::span{CHUNK_MAGIC}.first(4));
++    if(!reserved)return std::nullopt;
++    if(pc!=script.end()||script!=Script(b))Fail("noncanonical carrier");
++    return b;
++}
++inline std::vector<CTxOut> Outputs(const State& s,std::span<const uint8_t> action){
++    if(action.size()>MAX_ACTION)Fail("action size");
++    std::vector<CTxOut> out;out.emplace_back(0,Script(s.Encode()));
++    const auto count=(action.size()+CHUNK-1)/CHUNK;
++    for(size_t i=0;i<count;++i){
++        Bytes p;Add(p,CHUNK_MAGIC);Add(p,Big(static_cast<uint16_t>(i)));Add(p,Big(static_cast<uint16_t>(count)));Add(p,Big(static_cast<uint32_t>(action.size())));
++        Add(p,action.subspan(i*CHUNK,std::min(CHUNK,action.size()-i*CHUNK)));
++        out.emplace_back(0,Script(p));
++    }
++    return out;
++}
++struct Carrier{
++    State state;Bytes action;
++    static Carrier Parse(const CTransaction& cb){
++        if(!cb.IsCoinBase()||cb.vout.size()<2)Fail("coinbase shape");
++        if(Tagged(cb.vout[0].scriptPubKey))Fail("miner carrier");
++        auto v=Tagged(cb.vout[1].scriptPubKey);
++        if(!v||cb.vout[1].nValue!=0)Fail("missing state");
++        Carrier c{State::Parse(*v),{}};
++        size_t i=2;
++        if(i<cb.vout.size()){
++            auto p=Tagged(cb.vout[i].scriptPubKey);
++            if(p){
++                Reader first{*p};first.Magic(CHUNK_MAGIC);if(first.Int<uint16_t>()!=0)Fail("chunk zero");
++                const auto count=first.Int<uint16_t>();const auto total=first.Int<uint32_t>();
++                if(total==0||total>MAX_ACTION||count!=(total+CHUNK-1)/CHUNK||count>MAX_CHUNKS||count>cb.vout.size()-i)Fail("chunk bound");
++                c.action.reserve(total);
++                for(size_t j=0;j<count;++j,++i){
++                    p=Tagged(cb.vout[i].scriptPubKey);if(!p||cb.vout[i].nValue!=0)Fail("missing chunk");
++                    Reader r{*p};r.Magic(CHUNK_MAGIC);
++                    if(r.Int<uint16_t>()!=j||r.Int<uint16_t>()!=count||r.Int<uint32_t>()!=total)Fail("chunk order");
++                    Add(c.action,r.Take(std::min(CHUNK,static_cast<size_t>(total)-j*CHUNK)));r.End();
++                }
++                ActionHeader::Parse(c.action);
++            }
++        }
++        for(;i<cb.vout.size();++i)if(Tagged(cb.vout[i].scriptPubKey))Fail("extra carrier");
++        return c;
++    }
++};
++inline Bytes Request(const Context& c,const State& before,const State& after,std::span<const uint8_t> action){
++    if(action.empty()||action.size()>MAX_ACTION)Fail("action size");
++    Bytes b;Add(b,REQUEST_MAGIC);Add(b,c.chain);Add(b,c.profile);Add(b,c.parent);Add(b,Big(c.height));
++    Add(b,before.Encode());Add(b,after.Encode());Add(b,Big(static_cast<uint32_t>(action.size())));Add(b,action);return b;
++}
++// This profile is intentionally isolated from CP16 height-based suite retirements.
++inline bool FixtureCreationAllowed(const CScript& script,int height){return height>=1&&epb4::ProtectedShape(script);}
++enum class Verdict{Valid,Invalid,Unavailable};
++inline Verdict Verify(const CTransaction& cb,const Context& c,const State& before,CAmount fees,const std::filesystem::path& worker){
++    if(!c.Valid())return Verdict::Unavailable;
++    // BEFORE must be recovered from a validated parent; failure is local.
++    try { if(State::Parse(before.Encode())!=before)return Verdict::Unavailable; }
++    catch(const std::exception&){return Verdict::Unavailable;}
++    try{
++        const auto now=Carrier::Parse(cb);
++        const auto height=c.height+1;
++        if(epb4::Check(cb,static_cast<int>(height),fees,before.Destinations(),FixtureCreationAllowed)!=epb4::Result::Ok)return Verdict::Invalid;
++        if(now.action.empty())return now.state==before?Verdict::Valid:Verdict::Invalid;
++        const auto h=ActionHeader::Parse(now.action);
++        if(height>=epb4::CUSTODIAN_END-1||h.chain!=c.chain||h.profile!=c.profile||h.parent!=c.parent||h.prior!=before.Commitment(c)||
++           h.inclusion!=height||before.seq==std::numeric_limits<uint64_t>::max()||h.seq!=before.seq+1||now.state.seq!=h.seq)return Verdict::Invalid;
++        const auto changed=h.kind==1?1U:2U;
++        for(size_t i=0;i<before.roles.size();++i)if((i==changed)==(now.state.roles[i]==before.roles[i]))return Verdict::Invalid;
++#ifdef __linux__
++        if(!epb3::WorkerIntegrity(worker))return Verdict::Unavailable;
++        switch(epb3::InvokeWorker(worker,Request(c,before,now.state,now.action),std::chrono::milliseconds{3000},MAX_REQUEST)){
++            case epb3::Verdict::Valid:return Verdict::Valid;
++            case epb3::Verdict::Invalid:return Verdict::Invalid;
++            default:return Verdict::Unavailable;
++        }
++#else
++        (void)worker;return Verdict::Unavailable;
++#endif
++    }catch(const std::invalid_argument&){return Verdict::Invalid;}
++    catch(const std::exception&){return Verdict::Unavailable;}
++}
++}
+--- /dev/null
++++ b/src/epb/coinbase_contract.hpp
+@@ -0,0 +1,96 @@
++// 4B1 offline prototype with genuine Bitcoin types; NOT linked into the node.
++// Economic constants ratified by the research project's owner. Destination state
++// is currently supplied only by the test harness, never by node config or RPC.
++#pragma once
++#include <consensus/amount.h>
++#include <primitives/transaction.h>
++#include <epb/wire.hpp>
++#include <optional>
++#include <vector>
++
++namespace epb4 {
++constexpr int CREATOR_END = 262801;
++constexpr int CUSTODIAN_END = 420481;
++constexpr int RECOVERY_END = 210000;
++constexpr CAmount INITIAL = 10500 * COIN;
++constexpr CAmount RECOVERY = 5000000;
++static_assert(RECOVERY * RECOVERY_END == INITIAL);
++
++struct Reward {
++    CAmount miner{};
++    CAmount creator{};
++    CAmount custodian{};
++    CAmount initial{};
++    CAmount Personal() const { return creator + initial; }
++    CAmount Issuance() const { return miner + Personal() + custodian; }
++};
++
++inline std::optional<Reward> RewardAt(int height) {
++    if (height < 0) return std::nullopt;
++    if (height == 0) return Reward{};
++    const int halvings = height / 210000;
++    const CAmount nominal = halvings >= 64 ? 0 : (50 * COIN) >> halvings;
++    const CAmount ordinary = nominal - (height <= RECOVERY_END ? RECOVERY : 0);
++    const CAmount creator = height < CREATOR_END ? ordinary / 100 : 0;
++    const CAmount custodian = height < CUSTODIAN_END ? ordinary / 100 : 0;
++    return Reward{ordinary-creator-custodian,creator,custodian,height==1 ? INITIAL : 0};
++}
++
++struct Destinations { CScript personal; CScript custodian; };
++inline epb3::Bytes Bytes(const CScript& s) { return {s.begin(),s.end()}; }
++inline bool ProtectedShape(const CScript& s) {
++    return epb3::ProtectedSuite(epb3::Classify(Bytes(s))) != nullptr;
++}
++// Temporary CP16 lab creation policy for the demonstrator. Final schedule
++// and chain-derived destination transition must be designed and ratified.
++inline bool ActiveDestinationAllowed(const CScript& s,int height) {
++    return ProtectedShape(s) && epb3::CreationAllowed(Bytes(s), static_cast<uint32_t>(height));
++}
++
++// Explicit policy allows a separate fixture profile without changing the CP18 default.
++using CreationPolicy=bool(*)(const CScript&,int);
++inline std::optional<std::vector<CTxOut>> Required(int height,const Destinations& d,CreationPolicy allowed=ActiveDestinationAllowed) {
++    const auto r=RewardAt(height);
++    if(!r || height==0 || d.personal==d.custodian || !ProtectedShape(d.personal) || !ProtectedShape(d.custodian))return std::nullopt;
++    std::vector<CTxOut> out;
++    if(r->Personal()>0) {
++        if(!allowed(d.personal,height))return std::nullopt;
++        out.emplace_back(r->Personal(),d.personal);
++    }
++    if(r->custodian>0) {
++        if(!allowed(d.custodian,height))return std::nullopt;
++        out.emplace_back(r->custodian,d.custodian);
++    }
++    return out;
++}
++
++enum class Result { Ok, InvalidContext, NotCoinbase, WrongRequiredOutputs, InvalidTotal };
++inline Result Check(const CTransaction& tx,int height,CAmount fees,const Destinations& d,CreationPolicy allowed=ActiveDestinationAllowed) {
++    const auto r=RewardAt(height);
++    const auto required=Required(height,d,allowed);
++    if(!r || !required || !MoneyRange(fees))return Result::InvalidContext;
++    if(!tx.IsCoinBase())return Result::NotCoinbase;
++    const CAmount issuance=r->Issuance();
++    if(!MoneyRange(issuance) || fees>MAX_MONEY-issuance)return Result::InvalidTotal;
++    const CAmount budget=issuance+fees;
++    CAmount paid=0;
++    for(const auto& o:tx.vout) {
++        if(!MoneyRange(o.nValue) || o.nValue>budget-paid)return Result::InvalidTotal;
++        paid+=o.nValue;
++    }
++    for(const auto& req:*required) {
++        unsigned count=0;
++        for(const auto& o:tx.vout) {
++            if(o.scriptPubKey!=req.scriptPubKey)continue;
++            if(o.nValue!=req.nValue)return Result::WrongRequiredOutputs;
++            if(++count>1)return Result::WrongRequiredOutputs;
++        }
++        if(count!=1)return Result::WrongRequiredOutputs;
++    }
++    // Bitcoin permits the miner to claim less than the maximum. The compulsory
++    // roles, unlike the miner remainder, must be paid exactly once while active.
++    // The expired role has no mandatory-output constraint (standard script
++    // creation/gate rules still apply in the future real ConnectBlock path).
++    return Result::Ok;
++}
++} // namespace epb4
+--- /dev/null
++++ b/src/epb/regtest_identity.hpp
+@@ -0,0 +1,12 @@
++#pragma once
++#include <array>
++#include <cstdint>
++#include <string_view>
++namespace epb4live {
++inline constexpr std::string_view GENESIS="11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399";
++inline constexpr std::array<uint8_t,32> GENESIS_BYTES{0x11,0xf2,0x41,0x41,0x68,0x4f,0xd8,0xd6,0xce,0x1c,0x67,0x31,0xd2,0xa5,0x13,0xc9,0x7e,0x8e,0x8c,0xd1,0x71,0x00,0x49,0x0c,0x02,0x6f,0xcf,0xee,0x81,0xcd,0xe3,0x99};
++inline constexpr std::string_view MERKLE="59104c7b221b022af448f5d941ed93eb5cbda2fc18a83efef4336ad3831bf0e0";
++inline constexpr std::string_view STATE="4550425301000000000000000003a297fdefd563c474da38ade588d219704329ca12d048f920996374aaf08de4f5197ceaa9c7a3541eb8e516e5005405b70620f2edb4f6a07af98704bbe5ec014eadee407553c12b006bd8016042e173e820af59d48b833a9e59ad7bbad2d0980cc4f721967847c1cccb07b820b71bf0e1c16aba4dc27f729db21dfd88491cad82032a684ef51d497994a63cb775aca3d1b7099a2599c5f611d52e9e412fda56a0935055820646d1158f095e9178886fe35ab93f00d2b7695947f49173b584fbceca4399826295aab91e484a5a756082476514c4c43e6cfa488835ae9fd8591d7ecf8ca0005eef798e986a7afef4bdf73078a635173fb42a11e104d49a6d980e7e9d03314fab649e56d1ffe6cac047af330eee11b83e99a12164410e98cd1e8a8a36c84b3dd35afa4ce2dccb291976db241f2ff970c142c4abcc796c5882dab513b4e6aeddf859ef2372e94ed7a1edefa04dce0c3bfba7f11e51da7d2c81b0cb2eac4f3eccc6ea776faefb995b969aa26d68b169ed5f49e8eee7119649bb3bfc316e10";
++inline constexpr char TIMESTAMP[]="EPB CP21 PRIVATE REGTEST PUBLIC TEST KEYS NO VALUE";
++inline constexpr uint32_t TIME=1766707201, NONCE=1;
++}

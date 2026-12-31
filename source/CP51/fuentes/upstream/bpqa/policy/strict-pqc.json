@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "revision": 4,
+  "default_signature_profile": "sig.ml-dsa-65.v1",
+  "accepted_signature_profiles": [
+    "sig.ml-dsa-65.v1",
+    "sig.slh-dsa-shake-128f.v1"
+  ],
+  "signature_profiles": [
+    {
+      "id": "sig.ed25519.v1",
+      "mode": "single",
+      "algorithms": [
+        "ed25519"
+      ]
+    },
+    {
+      "id": "sig.dual.ed25519.ml-dsa-65.v1",
+      "mode": "dual_required",
+      "algorithms": [
+        "ed25519",
+        "ml-dsa-65"
+      ]
+    },
+    {
+      "id": "sig.ml-dsa-65.v1",
+      "mode": "single",
+      "algorithms": [
+        "ml-dsa-65"
+      ]
+    },
+    {
+      "id": "sig.slh-dsa-shake-128f.v1",
+      "mode": "single",
+      "algorithms": [
+        "slh-dsa-shake-128f"
+      ]
+    }
+  ],
+  "default_kem_profile": "kem.ml-kem-768.v1",
+  "accepted_kem_profiles": [
+    "kem.ml-kem-768.v1"
+  ],
+  "kem_profiles": [
+    {
+      "id": "kem.dhkem-x25519.v1",
+      "algorithm": "dhkem-x25519-hkdf-sha256"
+    },
+    {
+      "id": "kem.ml-kem-768.v1",
+      "algorithm": "ml-kem-768"
+    }
+  ],
+  "modules": [
+    {
+      "algorithm": "ed25519",
+      "provider": "dalek.ed25519",
+      "state": "disabled"
+    },
+    {
+      "algorithm": "ml-dsa-65",
+      "provider": "rustcrypto.ml-dsa-65",
+      "state": "active"
+    },
+    {
+      "algorithm": "slh-dsa-shake-128f",
+      "provider": "rustcrypto.slh-dsa-shake-128f",
+      "state": "active"
+    },
+    {
+      "algorithm": "dhkem-x25519-hkdf-sha256",
+      "provider": "hpke.dhkem-x25519",
+      "state": "disabled"
+    },
+    {
+      "algorithm": "ml-kem-768",
+      "provider": "rustcrypto.ml-kem-768",
+      "state": "active"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scope": "source correspondence, not proof of identity of candidate binaries",
+  "files": [
+    {
+      "path": "epb-sidecar/src/policy_v2.rs",
+      "cp38": "2061b80ebf18ab827f310228dca69026ed93295160620f9b66b7976ff872cdd2",
+      "cp42": "2061b80ebf18ab827f310228dca69026ed93295160620f9b66b7976ff872cdd2",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/ml_dsa87.rs",
+      "cp38": "59f1f0a9804bba6a5cd1ab4bbf9e48bcc537181c9dbe7464c121c5b758c4133e",
+      "cp42": "59f1f0a9804bba6a5cd1ab4bbf9e48bcc537181c9dbe7464c121c5b758c4133e",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/transport.rs",
+      "cp38": "7334f04ae33b71d1e216793e59870ef174264d53c70f5d687c3b174986f0d6be",
+      "cp42": "7334f04ae33b71d1e216793e59870ef174264d53c70f5d687c3b174986f0d6be",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/suite_registry.rs",
+      "cp38": "8c6d523c85a6366b76b5c93a78ec42eafcca6f4cd15fd052a2a1056f0b01a447",
+      "cp42": "8c6d523c85a6366b76b5c93a78ec42eafcca6f4cd15fd052a2a1056f0b01a447",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/authorization.rs",
+      "cp38": "211a145d2fc83ea6d49d41f425c2d0537fe13557a0093436d6756bd467724e5d",
+      "cp42": "211a145d2fc83ea6d49d41f425c2d0537fe13557a0093436d6756bd467724e5d",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/bin/epb-crypto-benchmark-rehearsal.rs",
+      "cp38": "f6673410016940bdcdb1ca426313f342cabcf413a4c3d30a470576644b846fde",
+      "cp42": "f6673410016940bdcdb1ca426313f342cabcf413a4c3d30a470576644b846fde",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/src/bin/epb-policy-verify-lab.rs",
+      "cp38": "caf9ac15e94d2d5d9f98ed273f6fe33c3cd7155ee743b56209e88b1ad4df39e1",
+      "cp42": "caf9ac15e94d2d5d9f98ed273f6fe33c3cd7155ee743b56209e88b1ad4df39e1",
+      "identical": true
+    },
+    {
+      "path": "epb-sidecar/Cargo.lock",
+      "cp38": "245a44acc5892727fcb87d7432972c5cec2435c9aa32eb96fe8e0d476129b4dd",
+      "cp42": "245a44acc5892727fcb87d7432972c5cec2435c9aa32eb96fe8e0d476129b4dd",
+      "identical": true
+    },
+    {
+      "path": "sources/bpqa-project-v0.2.0.zip",
+      "cp38": "20d646072f062352d589baf22f3fe5d8426a141ec7605392add69d4e22c8a025",
+      "cp42": "20d646072f062352d589baf22f3fe5d8426a141ec7605392add69d4e22c8a025",
+      "identical": true
+    }
+  ],
+  "cp44_kit_readme_sha256": "70dae99b18c4bd020b510134049714d3e2c6179e75f976e66f34fdb983cfb481",
+  "rehearsal_installer_sha256": "a5d60902b650383574a567436302eba0c467086175e727f52a385bf7e6a34dd6",
+  "rehearsal_benchmark_sha256": "e4df5c1c3e9f7e6672bc2f0d4abe441db4be10935b7aa50bec4bff147c42ff6d",
+  "rehearsal_verifier_sha256": "a47adf3b0f4a1258d83dfdd31a32439ea9b7dcf8932d7d3af3d25f4875209fa2"
+}

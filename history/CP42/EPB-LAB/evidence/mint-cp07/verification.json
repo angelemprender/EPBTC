@@ -1,0 +1,27 @@
+{
+  "original_zip": "EPBTC_RESULTADOS_MINT_20261227T030019584845Z.zip",
+  "original_zip_sha256": "91985bc7f0efc63816a9a35dfea316340a6686f5f61df9bd8356131b9dbd4b74",
+  "original_manifest_entries": 7,
+  "original_manifest_verified": true,
+  "test_logs_crosschecked": true,
+  "local_interface_prerequisites_passed": 9,
+  "original_functional_tests_passed": 3,
+  "epb_full_checks_passed": 13,
+  "original_build_reused": true,
+  "redactions": [
+    {
+      "file": "epb-regtest-full.node.log",
+      "redactions": 1
+    },
+    {
+      "file": "interface_ipc.log",
+      "redactions": 1
+    },
+    {
+      "file": "interface_ipc_mining.log",
+      "redactions": 1
+    }
+  ],
+  "original_archive_is_separate_private_user_file": true,
+  "not_production": true
+}

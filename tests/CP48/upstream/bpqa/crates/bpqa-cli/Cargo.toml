@@ -1,0 +1,22 @@
+[package]
+name = "bpqa-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bpqa"
+path = "src/main.rs"
+
+[dependencies]
+bpqa-contracts = { path = "../bpqa-contracts" }
+bpqa-core = { path = "../bpqa-core" }
+bpqa-modules-classical = { path = "../bpqa-modules-classical" }
+bpqa-modules-pqc = { path = "../bpqa-modules-pqc" }
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

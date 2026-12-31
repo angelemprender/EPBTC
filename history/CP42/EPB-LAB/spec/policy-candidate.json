@@ -1,0 +1,36 @@
+{
+  "schema": "epb-research-policy-v0",
+  "status": "candidate-not-consensus-not-mainnet",
+  "agreed": {
+    "project": "Evolutionary Polymorphic Bitcoin",
+    "network": "EPB Network",
+    "symbol": "EPBTC",
+    "atomic_unit": "Polym",
+    "decimal_places": 8,
+    "atomic_units_per_coin": 100000000,
+    "creator_bps": 100,
+    "custodian_bps": 100,
+    "miner_receives_all_transaction_fees": true,
+    "creator_and_custodian_roles_separate": true,
+    "custodian_successor_designation_only_affects_future_allocations": true,
+    "custodian_unspent_funds_transfer_by_preagreed_treasury_rules": true,
+    "no_personal_or_legal_names_in_consensus": true,
+    "no_unilateral_extension_or_percentage_change": true,
+    "no_general_admin_authority": true
+  },
+  "candidate_for_simulation_only": {
+    "target_block_seconds": 600,
+    "halving_interval": 210000,
+    "nominal_initial_subsidy_polym": 5000000000,
+    "maximum_supply_polym": 2100000000000000,
+    "creator_end_height_exclusive": 262800,
+    "custodian_end_height_exclusive": 420000,
+    "founder_initial_allocation_polym": 1050000000000,
+    "founder_initial_allocation_height": 1,
+    "reserve_recovery_start_height": 1,
+    "reserve_recovery_end_height_inclusive": 210000,
+    "reserve_recovery_per_block_polym": 5000000,
+    "rounding": "floor_each_temporary_allocation_in_atomic_units_remainder_to_miner"
+  },
+  "not_finalized": ["initial reserve amount and funding schedule", "exact sunset heights", "initial and succession spending scripts", "genesis and network parameters", "post-quantum authorization and activation rules", "privacy design and assurance", "independent audit"]
+}

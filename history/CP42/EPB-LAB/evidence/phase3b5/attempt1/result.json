@@ -1,0 +1,175 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "strict_two_nodes_mature_600_source_coins",
+      "status": "PASS"
+    },
+    {
+      "name": "nine_controlled_waves_four_parallel_clients_both_suites_and_ordinary",
+      "status": "PASS"
+    },
+    {
+      "name": "all_72_transactions_confirmed_identical_utxo_after_each_wave",
+      "status": "PASS"
+    },
+    {
+      "name": "suite",
+      "status": "FAIL",
+      "error": "AssertionError()"
+    }
+  ],
+  "details": {
+    "node_sha256": "4faa6aca3f6edd1588a3d4a224b783a8e67ddd2f48fb3dfe1799aac753631307",
+    "worker_sha256": "6fceebe56483a4ba52de05178eb256f5b1efc2e3cf71dde3badbc0be08c041aa",
+    "tunnel_sha256": "9524f6b33784b7201d806eeaa293779e64bd78b41c48e96e7d0313e5492dfa63",
+    "environment": {
+      "kernel": "6.18.64",
+      "arch": "x86_64",
+      "cpu_count": 9,
+      "available_cpus": 9,
+      "clock_ticks_per_second": 100,
+      "sample_period_ms": 50,
+      "parallel_rpc_clients": 4
+    },
+    "wave_count": 9,
+    "workload_tx_count": 72,
+    "workload_inputs": 576,
+    "workload_pq_inputs": 384,
+    "by_suite": {
+      "ordinary": {
+        "rpc_admission_ms": {
+          "n": 24,
+          "p50": 5.052923000221199,
+          "p95": 7.24561300012283,
+          "p99": 7.281748000423249,
+          "max": 7.281748000423249
+        },
+        "wave_admission_ms": {
+          "n": 3,
+          "p50": 12.841406999541505,
+          "p95": 12.984057999346987,
+          "p99": 12.984057999346987,
+          "max": 12.984057999346987
+        },
+        "wave_relay_ms": {
+          "n": 3,
+          "p50": 3871.9801009992807,
+          "p95": 5429.204539999773,
+          "p99": 5429.204539999773,
+          "max": 5429.204539999773
+        },
+        "wave_template_ms": {
+          "n": 3,
+          "p50": 3.929278999748931,
+          "p95": 3.9780970000720117,
+          "p99": 3.9780970000720117,
+          "max": 3.9780970000720117
+        },
+        "wave_confirm_ms": {
+          "n": 3,
+          "p50": 22.746001999621512,
+          "p95": 36.48531399994681,
+          "p99": 36.48531399994681,
+          "max": 36.48531399994681
+        },
+        "wire_transaction_bytes": 9768,
+        "max_node_rss_KiB": 84596,
+        "max_bridge_rss_KiB": 2012,
+        "max_sampled_worker_rss_sum_KiB": 0,
+        "node_cpu_s_total": 0.12,
+        "node_reaped_child_cpu_s_total": 0.0,
+        "bridge_cpu_s_total": 0.0
+      },
+      "ML": {
+        "rpc_admission_ms": {
+          "n": 24,
+          "p50": 37.893474999691534,
+          "p95": 60.433412999373104,
+          "p99": 69.28667800002586,
+          "max": 69.28667800002586
+        },
+        "wave_admission_ms": {
+          "n": 3,
+          "p50": 89.78487199965457,
+          "p95": 98.18698700019013,
+          "p99": 98.18698700019013,
+          "max": 98.18698700019013
+        },
+        "wave_relay_ms": {
+          "n": 3,
+          "p50": 3338.613502000044,
+          "p95": 4419.8226470007285,
+          "p99": 4419.8226470007285,
+          "max": 4419.8226470007285
+        },
+        "wave_template_ms": {
+          "n": 3,
+          "p50": 62.59702299939818,
+          "p95": 81.97232899965456,
+          "p99": 81.97232899965456,
+          "max": 81.97232899965456
+        },
+        "wave_confirm_ms": {
+          "n": 3,
+          "p50": 96.46627799975249,
+          "p95": 109.99398400053906,
+          "p99": 109.99398400053906,
+          "max": 109.99398400053906
+        },
+        "wire_transaction_bytes": 1039464,
+        "max_node_rss_KiB": 86772,
+        "max_bridge_rss_KiB": 2012,
+        "max_sampled_worker_rss_sum_KiB": 0,
+        "node_cpu_s_total": 0.33,
+        "node_reaped_child_cpu_s_total": 0.5800000000000001,
+        "bridge_cpu_s_total": 0.0
+      },
+      "SLH": {
+        "rpc_admission_ms": {
+          "n": 24,
+          "p50": 162.0678549998047,
+          "p95": 215.72506800021074,
+          "p99": 250.34826099999918,
+          "max": 250.34826099999918
+        },
+        "wave_admission_ms": {
+          "n": 3,
+          "p50": 341.50544200019795,
+          "p95": 384.26904500011005,
+          "p99": 384.26904500011005,
+          "max": 384.26904500011005
+        },
+        "wave_relay_ms": {
+          "n": 3,
+          "p50": 5170.234233999508,
+          "p95": 5463.050593999469,
+          "p99": 5463.050593999469,
+          "max": 5463.050593999469
+        },
+        "wave_template_ms": {
+          "n": 3,
+          "p50": 234.81210400041164,
+          "p95": 240.91795399999683,
+          "p99": 240.91795399999683,
+          "max": 240.91795399999683
+        },
+        "wave_confirm_ms": {
+          "n": 3,
+          "p50": 345.32306300025084,
+          "p95": 348.4552519994395,
+          "p99": 348.4552519994395,
+          "max": 348.4552519994395
+        },
+        "wire_transaction_bytes": 3316008,
+        "max_node_rss_KiB": 95276,
+        "max_bridge_rss_KiB": 2012,
+        "max_sampled_worker_rss_sum_KiB": 0,
+        "node_cpu_s_total": 0.63,
+        "node_reaped_child_cpu_s_total": 3.22,
+        "bridge_cpu_s_total": 0.02
+      }
+    }
+  },
+  "not_production": true
+}

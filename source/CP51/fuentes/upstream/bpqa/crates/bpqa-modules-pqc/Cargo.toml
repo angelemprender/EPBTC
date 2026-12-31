@@ -1,0 +1,19 @@
+[package]
+name = "bpqa-modules-pqc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+bpqa-contracts = { path = "../bpqa-contracts" }
+ml-dsa.workspace = true
+ml-kem.workspace = true
+slh-dsa.workspace = true
+rand_core.workspace = true
+rand_chacha.workspace = true
+zeroize.workspace = true
+getrandom.workspace = true
+
+[lints]
+workspace = true

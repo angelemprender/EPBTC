@@ -1,0 +1,470 @@
+epb-sidecar v0.1.0 (<LOCAL_PATH>/.cp49-assurance/epb-sidecar)
+├── bpqa-contracts feature "default"
+│   └── bpqa-contracts v0.2.0 (<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-contracts)
+│       ├── base64 feature "default"
+│       │   ├── base64 v0.22.1
+│       │   └── base64 feature "std"
+│       │       ├── base64 v0.22.1
+│       │       └── base64 feature "alloc"
+│       │           └── base64 v0.22.1
+│       ├── getrandom feature "default"
+│       │   └── getrandom v0.4.4
+│       │       ├── libc v0.2.191
+│       │       ├── cfg-if feature "default"
+│       │       │   └── cfg-if v1.0.5
+│       │       └── rand_core feature "default"
+│       │           └── rand_core v0.10.1
+│       ├── serde feature "default"
+│       │   ├── serde v1.0.230
+│       │   │   ├── serde_core feature "result"
+│       │   │   │   └── serde_core v1.0.230
+│       │   │   └── serde_derive feature "default"
+│       │   │       └── serde_derive v1.0.230 (proc-macro)
+│       │   │           ├── proc-macro2 feature "proc-macro"
+│       │   │           │   └── proc-macro2 v1.0.107
+│       │   │           │       └── unicode-ident feature "default"
+│       │   │           │           └── unicode-ident v1.0.27
+│       │   │           ├── quote feature "proc-macro"
+│       │   │           │   ├── quote v1.0.47
+│       │   │           │   │   └── proc-macro2 v1.0.107 (*)
+│       │   │           │   └── proc-macro2 feature "proc-macro" (*)
+│       │   │           ├── syn feature "clone-impls"
+│       │   │           │   └── syn v3.0.10
+│       │   │           │       ├── proc-macro2 v1.0.107 (*)
+│       │   │           │       ├── quote v1.0.47 (*)
+│       │   │           │       └── unicode-ident feature "default" (*)
+│       │   │           ├── syn feature "derive"
+│       │   │           │   └── syn v3.0.10 (*)
+│       │   │           ├── syn feature "parsing"
+│       │   │           │   └── syn v3.0.10 (*)
+│       │   │           ├── syn feature "printing"
+│       │   │           │   └── syn v3.0.10 (*)
+│       │   │           └── syn feature "proc-macro"
+│       │   │               ├── syn v3.0.10 (*)
+│       │   │               ├── proc-macro2 feature "proc-macro" (*)
+│       │   │               └── quote feature "proc-macro" (*)
+│       │   └── serde feature "std"
+│       │       ├── serde v1.0.230 (*)
+│       │       └── serde_core feature "std"
+│       │           └── serde_core v1.0.230
+│       ├── serde feature "derive"
+│       │   ├── serde v1.0.230 (*)
+│       │   └── serde feature "serde_derive"
+│       │       └── serde v1.0.230 (*)
+│       ├── serde_json feature "default"
+│       │   ├── serde_json v1.0.157
+│       │   │   ├── memchr v2.8.4
+│       │   │   ├── serde_core v1.0.230
+│       │   │   ├── itoa feature "default"
+│       │   │   │   └── itoa v1.0.19
+│       │   │   └── zmij feature "default"
+│       │   │       └── zmij v1.0.23
+│       │   └── serde_json feature "std"
+│       │       ├── serde_json v1.0.157 (*)
+│       │       ├── serde_core feature "std" (*)
+│       │       └── memchr feature "std"
+│       │           ├── memchr v2.8.4
+│       │           └── memchr feature "alloc"
+│       │               └── memchr v2.8.4
+│       ├── sha2 feature "default"
+│       │   ├── sha2 v0.11.3
+│       │   │   ├── cfg-if feature "default" (*)
+│       │   │   ├── cpufeatures feature "default"
+│       │   │   │   └── cpufeatures v0.3.2
+│       │   │   └── digest feature "default"
+│       │   │       ├── digest v0.11.3
+│       │   │       │   ├── zeroize v1.9.2
+│       │   │       │   │   └── zeroize_derive feature "default"
+│       │   │       │   │       └── zeroize_derive v1.5.0 (proc-macro)
+│       │   │       │   │           ├── proc-macro2 feature "default"
+│       │   │       │   │           │   ├── proc-macro2 v1.0.107 (*)
+│       │   │       │   │           │   └── proc-macro2 feature "proc-macro" (*)
+│       │   │       │   │           ├── quote feature "default"
+│       │   │       │   │           │   ├── quote v1.0.47 (*)
+│       │   │       │   │           │   └── quote feature "proc-macro" (*)
+│       │   │       │   │           ├── syn feature "default"
+│       │   │       │   │           │   ├── syn v2.0.119
+│       │   │       │   │           │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │       │   │           │   │   ├── quote v1.0.47 (*)
+│       │   │       │   │           │   │   └── unicode-ident feature "default" (*)
+│       │   │       │   │           │   ├── syn feature "clone-impls"
+│       │   │       │   │           │   │   └── syn v2.0.119 (*)
+│       │   │       │   │           │   ├── syn feature "derive"
+│       │   │       │   │           │   │   └── syn v2.0.119 (*)
+│       │   │       │   │           │   ├── syn feature "parsing"
+│       │   │       │   │           │   │   └── syn v2.0.119 (*)
+│       │   │       │   │           │   ├── syn feature "printing"
+│       │   │       │   │           │   │   └── syn v2.0.119 (*)
+│       │   │       │   │           │   └── syn feature "proc-macro"
+│       │   │       │   │           │       ├── syn v2.0.119 (*)
+│       │   │       │   │           │       ├── proc-macro2 feature "proc-macro" (*)
+│       │   │       │   │           │       └── quote feature "proc-macro" (*)
+│       │   │       │   │           ├── syn feature "extra-traits"
+│       │   │       │   │           │   └── syn v2.0.119 (*)
+│       │   │       │   │           ├── syn feature "full"
+│       │   │       │   │           │   └── syn v2.0.119 (*)
+│       │   │       │   │           └── syn feature "visit"
+│       │   │       │   │               └── syn v2.0.119 (*)
+│       │   │       │   ├── block-buffer feature "default"
+│       │   │       │   │   └── block-buffer v0.12.2
+│       │   │       │   │       ├── zeroize v1.9.2 (*)
+│       │   │       │   │       └── hybrid-array feature "default"
+│       │   │       │   │           └── hybrid-array v0.4.16
+│       │   │       │   │               ├── zeroize v1.9.2 (*)
+│       │   │       │   │               ├── ctutils feature "default"
+│       │   │       │   │               │   └── ctutils v0.4.9
+│       │   │       │   │               │       └── cmov feature "default"
+│       │   │       │   │               │           └── cmov v0.5.4
+│       │   │       │   │               ├── typenum feature "const-generics"
+│       │   │       │   │               │   └── typenum v1.20.1
+│       │   │       │   │               └── typenum feature "default"
+│       │   │       │   │                   └── typenum v1.20.1
+│       │   │       │   ├── ctutils feature "default" (*)
+│       │   │       │   ├── const-oid feature "default"
+│       │   │       │   │   └── const-oid v0.10.3
+│       │   │       │   └── crypto-common feature "default"
+│       │   │       │       └── crypto-common v0.2.2
+│       │   │       │           ├── getrandom feature "default" (*)
+│       │   │       │           ├── getrandom feature "sys_rng"
+│       │   │       │           │   └── getrandom v0.4.4 (*)
+│       │   │       │           ├── rand_core feature "default" (*)
+│       │   │       │           └── hybrid-array feature "default" (*)
+│       │   │       └── digest feature "block-api"
+│       │   │           └── digest v0.11.3 (*)
+│       │   ├── sha2 feature "alloc"
+│       │   │   ├── sha2 v0.11.3 (*)
+│       │   │   └── digest feature "alloc"
+│       │   │       └── digest v0.11.3 (*)
+│       │   └── sha2 feature "oid"
+│       │       ├── sha2 v0.11.3 (*)
+│       │       └── digest feature "oid"
+│       │           └── digest v0.11.3 (*)
+│       ├── zeroize feature "default"
+│       │   ├── zeroize v1.9.2 (*)
+│       │   └── zeroize feature "alloc"
+│       │       └── zeroize v1.9.2 (*)
+│       ├── zeroize feature "derive"
+│       │   ├── zeroize v1.9.2 (*)
+│       │   └── zeroize feature "zeroize_derive"
+│       │       └── zeroize v1.9.2 (*)
+│       ├── subtle feature "default"
+│       │   ├── subtle v2.6.1
+│       │   ├── subtle feature "i128"
+│       │   │   └── subtle v2.6.1
+│       │   └── subtle feature "std"
+│       │       └── subtle v2.6.1
+│       └── thiserror feature "default"
+│           ├── thiserror v2.0.21
+│           │   └── thiserror-impl feature "default"
+│           │       └── thiserror-impl v2.0.21 (proc-macro)
+│           │           ├── proc-macro2 feature "default" (*)
+│           │           ├── quote feature "default" (*)
+│           │           └── syn feature "default"
+│           │               ├── syn v3.0.10 (*)
+│           │               ├── syn feature "clone-impls" (*)
+│           │               ├── syn feature "derive" (*)
+│           │               ├── syn feature "parsing" (*)
+│           │               ├── syn feature "printing" (*)
+│           │               └── syn feature "proc-macro" (*)
+│           └── thiserror feature "std"
+│               └── thiserror v2.0.21 (*)
+├── getrandom feature "default" (*)
+├── serde feature "default" (*)
+├── serde feature "derive" (*)
+├── serde_json feature "default" (*)
+├── sha2 feature "default" (*)
+├── zeroize feature "default" (*)
+├── thiserror feature "default" (*)
+├── bpqa-modules-classical feature "default"
+│   └── bpqa-modules-classical v0.2.0 (<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-modules-classical)
+│       ├── bpqa-contracts feature "default" (*)
+│       ├── rand_core feature "default" (*)
+│       ├── zeroize feature "default" (*)
+│       ├── zeroize feature "derive" (*)
+│       ├── ed25519-dalek feature "default"
+│       │   ├── ed25519-dalek v3.0.0
+│       │   │   ├── ed25519 v3.0.0
+│       │   │   │   └── signature v3.0.0
+│       │   │   │       ├── digest v0.11.3 (*)
+│       │   │   │       └── rand_core v0.10.1
+│       │   │   ├── sha2 v0.11.3 (*)
+│       │   │   ├── subtle v2.6.1
+│       │   │   ├── zeroize v1.9.2 (*)
+│       │   │   └── curve25519-dalek feature "digest"
+│       │   │       └── curve25519-dalek v5.1.0
+│       │   │           ├── zeroize v1.9.2 (*)
+│       │   │           ├── cfg-if feature "default" (*)
+│       │   │           ├── cpufeatures feature "default" (*)
+│       │   │           ├── digest feature "block-api" (*)
+│       │   │           ├── subtle feature "const-generics"
+│       │   │           │   └── subtle v2.6.1
+│       │   │           └── curve25519-dalek-derive feature "default"
+│       │   │               └── curve25519-dalek-derive v0.1.1 (proc-macro)
+│       │   │                   ├── proc-macro2 feature "default" (*)
+│       │   │                   ├── quote feature "default" (*)
+│       │   │                   ├── syn feature "default" (*)
+│       │   │                   └── syn feature "full" (*)
+│       │   │           [build-dependencies]
+│       │   │           └── rustc_version feature "default"
+│       │   │               └── rustc_version v0.4.1
+│       │   │                   └── semver feature "default"
+│       │   │                       ├── semver v1.0.28
+│       │   │                       └── semver feature "std"
+│       │   │                           └── semver v1.0.28
+│       │   ├── ed25519-dalek feature "fast"
+│       │   │   ├── ed25519-dalek v3.0.0 (*)
+│       │   │   └── curve25519-dalek feature "precomputed-tables"
+│       │   │       └── curve25519-dalek v5.1.0 (*)
+│       │   └── ed25519-dalek feature "zeroize"
+│       │       ├── ed25519-dalek v3.0.0 (*)
+│       │       └── curve25519-dalek feature "zeroize"
+│       │           └── curve25519-dalek v5.1.0 (*)
+│       ├── ed25519-dalek feature "zeroize" (*)
+│       ├── hpke feature "alloc"
+│       │   └── hpke v0.15.3
+│       │       ├── aead v0.6.1
+│       │       │   ├── crypto-common feature "default" (*)
+│       │       │   └── inout feature "default"
+│       │       │       └── inout v0.2.6
+│       │       │           └── hybrid-array feature "default" (*)
+│       │       ├── curve25519-dalek v5.1.0 (*)
+│       │       ├── hkdf v0.13.0
+│       │       │   └── hmac feature "default"
+│       │       │       └── hmac v0.13.0
+│       │       │           ├── digest feature "default" (*)
+│       │       │           └── digest feature "mac"
+│       │       │               └── digest v0.11.3 (*)
+│       │       ├── rand_core v0.10.1
+│       │       ├── sha2 v0.11.3 (*)
+│       │       ├── subtle v2.6.1
+│       │       ├── hybrid-array feature "default" (*)
+│       │       ├── zeroize feature "zeroize_derive" (*)
+│       │       ├── chacha20poly1305 feature "zeroize"
+│       │       │   ├── chacha20poly1305 v0.11.0
+│       │       │   │   ├── aead v0.6.1 (*)
+│       │       │   │   ├── zeroize v1.9.2 (*)
+│       │       │   │   ├── chacha20 feature "xchacha"
+│       │       │   │   │   ├── chacha20 v0.10.2
+│       │       │   │   │   │   ├── zeroize v1.9.2 (*)
+│       │       │   │   │   │   ├── cfg-if feature "default" (*)
+│       │       │   │   │   │   ├── cpufeatures feature "default" (*)
+│       │       │   │   │   │   ├── cipher feature "default"
+│       │       │   │   │   │   │   └── cipher v0.5.2
+│       │       │   │   │   │   │       ├── block-buffer feature "default" (*)
+│       │       │   │   │   │   │       ├── crypto-common feature "default" (*)
+│       │       │   │   │   │   │       └── inout feature "default" (*)
+│       │       │   │   │   │   └── cipher feature "stream-wrapper"
+│       │       │   │   │   │       ├── cipher v0.5.2 (*)
+│       │       │   │   │   │       └── cipher feature "block-buffer"
+│       │       │   │   │   │           └── cipher v0.5.2 (*)
+│       │       │   │   │   └── chacha20 feature "cipher"
+│       │       │   │   │       └── chacha20 v0.10.2 (*)
+│       │       │   │   ├── cipher feature "default" (*)
+│       │       │   │   └── poly1305 feature "default"
+│       │       │   │       └── poly1305 v0.9.1
+│       │       │   │           ├── cpufeatures feature "default" (*)
+│       │       │   │           └── universal-hash feature "default"
+│       │       │   │               └── universal-hash v0.6.1
+│       │       │   │                   ├── ctutils feature "default" (*)
+│       │       │   │                   └── crypto-common feature "default" (*)
+│       │       │   └── chacha20 feature "zeroize"
+│       │       │       └── chacha20 v0.10.2 (*)
+│       │       ├── x25519-dalek feature "static_secrets"
+│       │       │   └── x25519-dalek v3.0.0
+│       │       │       ├── curve25519-dalek v5.1.0 (*)
+│       │       │       ├── rand_core v0.10.1
+│       │       │       └── zeroize v1.9.2 (*)
+│       │       └── x25519-dalek feature "zeroize"
+│       │           ├── x25519-dalek v3.0.0 (*)
+│       │           └── curve25519-dalek feature "zeroize" (*)
+│       ├── hpke feature "chacha"
+│       │   └── hpke v0.15.3 (*)
+│       ├── hpke feature "x25519"
+│       │   ├── hpke v0.15.3 (*)
+│       │   └── hpke feature "hkdfsha2"
+│       │       └── hpke v0.15.3 (*)
+│       └── rand_chacha feature "default"
+│           ├── rand_chacha v0.10.0
+│           │   ├── rand_core feature "default" (*)
+│           │   └── ppv-lite86 feature "simd"
+│           │       └── ppv-lite86 v0.2.21
+│           │           ├── zerocopy feature "default"
+│           │           │   └── zerocopy v0.8.66
+│           │           │       └── zerocopy-derive feature "default"
+│           │           │           └── zerocopy-derive v0.8.66 (proc-macro)
+│           │           │               ├── proc-macro2 feature "default" (*)
+│           │           │               ├── quote feature "default" (*)
+│           │           │               ├── syn feature "default" (*)
+│           │           │               └── syn feature "full" (*)
+│           │           └── zerocopy feature "simd"
+│           │               └── zerocopy v0.8.66 (*)
+│           └── rand_chacha feature "std"
+│               ├── rand_chacha v0.10.0 (*)
+│               └── ppv-lite86 feature "std"
+│                   └── ppv-lite86 v0.2.21 (*)
+├── chacha20poly1305 feature "default"
+│   ├── chacha20poly1305 v0.11.0 (*)
+│   ├── chacha20poly1305 feature "alloc"
+│   │   ├── chacha20poly1305 v0.11.0 (*)
+│   │   └── aead feature "alloc"
+│   │       └── aead v0.6.1 (*)
+│   └── chacha20poly1305 feature "getrandom"
+│       ├── chacha20poly1305 v0.11.0 (*)
+│       └── aead feature "getrandom"
+│           ├── aead v0.6.1 (*)
+│           ├── crypto-common feature "getrandom"
+│           │   ├── crypto-common v0.2.2 (*)
+│           │   └── crypto-common feature "rand_core"
+│           │       └── crypto-common v0.2.2 (*)
+│           └── aead feature "rand_core"
+│               ├── aead v0.6.1 (*)
+│               └── crypto-common feature "rand_core" (*)
+├── hkdf feature "default"
+│   └── hkdf v0.13.0 (*)
+├── bpqa-modules-pqc feature "default"
+│   └── bpqa-modules-pqc v0.2.0 (<LOCAL_PATH>/.cp49-assurance/upstream/bpqa/crates/bpqa-modules-pqc)
+│       ├── bpqa-contracts feature "default" (*)
+│       ├── rand_core feature "default" (*)
+│       ├── zeroize feature "default" (*)
+│       ├── zeroize feature "derive" (*)
+│       ├── rand_chacha feature "default" (*)
+│       ├── ml-dsa feature "alloc"
+│       │   ├── ml-dsa v0.1.3
+│       │   │   ├── crypto-common v0.2.2 (*)
+│       │   │   ├── ctutils v0.4.9 (*)
+│       │   │   ├── shake v0.1.0
+│       │   │   │   ├── digest v0.11.3 (*)
+│       │   │   │   ├── keccak feature "default"
+│       │   │   │   │   └── keccak v0.2.3
+│       │   │   │   │       ├── cfg-if feature "default" (*)
+│       │   │   │   │       ├── cpufeatures feature "default" (*)
+│       │   │   │   │       └── hybrid-array feature "default" (*)
+│       │   │   │   └── sponge-cursor feature "default"
+│       │   │   │       └── sponge-cursor v0.1.0
+│       │   │   │           └── zeroize v1.9.2 (*)
+│       │   │   ├── zeroize v1.9.2 (*)
+│       │   │   ├── hybrid-array feature "default" (*)
+│       │   │   ├── hybrid-array feature "extra-sizes"
+│       │   │   │   └── hybrid-array v0.4.16 (*)
+│       │   │   ├── signature feature "digest"
+│       │   │   │   └── signature v3.0.0 (*)
+│       │   │   ├── module-lattice feature "ctutils"
+│       │   │   │   └── module-lattice v0.2.7
+│       │   │   │       ├── num-traits v0.2.19
+│       │   │   │       │   [build-dependencies]
+│       │   │   │       │   └── autocfg feature "default"
+│       │   │   │       │       └── autocfg v1.5.2
+│       │   │   │       ├── zeroize v1.9.2 (*)
+│       │   │   │       ├── hybrid-array feature "ctutils"
+│       │   │   │       │   └── hybrid-array v0.4.16 (*)
+│       │   │   │       ├── hybrid-array feature "default" (*)
+│       │   │   │       ├── hybrid-array feature "extra-sizes" (*)
+│       │   │   │       └── ctutils feature "default" (*)
+│       │   │   └── module-lattice feature "default"
+│       │   │       └── module-lattice v0.2.7 (*)
+│       │   ├── hybrid-array feature "alloc"
+│       │   │   └── hybrid-array v0.4.16 (*)
+│       │   ├── signature feature "alloc"
+│       │   │   └── signature v3.0.0 (*)
+│       │   └── module-lattice feature "alloc"
+│       │       └── module-lattice v0.2.7 (*)
+│       ├── ml-dsa feature "zeroize"
+│       │   ├── ml-dsa v0.1.3 (*)
+│       │   ├── hybrid-array feature "zeroize"
+│       │   │   └── hybrid-array v0.4.16 (*)
+│       │   ├── module-lattice feature "zeroize"
+│       │   │   ├── module-lattice v0.2.7 (*)
+│       │   │   └── hybrid-array feature "zeroize" (*)
+│       │   └── shake feature "zeroize"
+│       │       ├── shake v0.1.0 (*)
+│       │       ├── digest feature "zeroize"
+│       │       │   ├── digest v0.11.3 (*)
+│       │       │   └── block-buffer feature "zeroize"
+│       │       │       └── block-buffer v0.12.2 (*)
+│       │       └── sponge-cursor feature "zeroize"
+│       │           └── sponge-cursor v0.1.0 (*)
+│       ├── ml-kem feature "default"
+│       │   ├── ml-kem v0.3.8
+│       │   │   ├── sha3 v0.12.0
+│       │   │   │   ├── digest v0.11.3 (*)
+│       │   │   │   ├── keccak feature "default" (*)
+│       │   │   │   └── sponge-cursor feature "default" (*)
+│       │   │   ├── shake v0.1.0 (*)
+│       │   │   ├── zeroize v1.9.2 (*)
+│       │   │   ├── rand_core feature "default" (*)
+│       │   │   ├── cpufeatures feature "default" (*)
+│       │   │   ├── hybrid-array feature "ctutils" (*)
+│       │   │   ├── hybrid-array feature "default" (*)
+│       │   │   ├── hybrid-array feature "extra-sizes" (*)
+│       │   │   ├── module-lattice feature "ctutils" (*)
+│       │   │   ├── module-lattice feature "default" (*)
+│       │   │   ├── keccak feature "default" (*)
+│       │   │   ├── keccak feature "parallel"
+│       │   │   │   └── keccak v0.2.3 (*)
+│       │   │   └── kem feature "default"
+│       │   │       └── kem v0.3.0
+│       │   │           ├── rand_core feature "default" (*)
+│       │   │           ├── crypto-common feature "default" (*)
+│       │   │           └── crypto-common feature "rand_core" (*)
+│       │   └── ml-kem feature "alloc"
+│       │       ├── ml-kem v0.3.8 (*)
+│       │       └── module-lattice feature "alloc" (*)
+│       ├── ml-kem feature "zeroize"
+│       │   ├── ml-kem v0.3.8 (*)
+│       │   └── module-lattice feature "zeroize" (*)
+│       ├── slh-dsa feature "default"
+│       │   ├── slh-dsa v0.2.0
+│       │   │   ├── pkcs8 v0.11.0
+│       │   │   │   ├── der feature "default"
+│       │   │   │   │   └── der v0.8.3
+│       │   │   │   │       ├── zeroize v1.9.2 (*)
+│       │   │   │   │       └── const-oid feature "default" (*)
+│       │   │   │   ├── der feature "oid"
+│       │   │   │   │   └── der v0.8.3 (*)
+│       │   │   │   └── spki feature "default"
+│       │   │   │       └── spki v0.8.1
+│       │   │   │           ├── der feature "default" (*)
+│       │   │   │           └── der feature "oid" (*)
+│       │   │   ├── sha2 v0.11.3 (*)
+│       │   │   ├── shake v0.1.0 (*)
+│       │   │   ├── zeroize v1.9.2 (*)
+│       │   │   ├── rand_core feature "default" (*)
+│       │   │   ├── digest feature "default" (*)
+│       │   │   ├── hybrid-array feature "default" (*)
+│       │   │   ├── hybrid-array feature "extra-sizes" (*)
+│       │   │   ├── typenum feature "const-generics" (*)
+│       │   │   ├── typenum feature "default" (*)
+│       │   │   ├── const-oid feature "db"
+│       │   │   │   └── const-oid v0.10.3
+│       │   │   ├── const-oid feature "default" (*)
+│       │   │   ├── signature feature "default"
+│       │   │   │   └── signature v3.0.0 (*)
+│       │   │   ├── signature feature "rand_core"
+│       │   │   │   └── signature v3.0.0 (*)
+│       │   │   ├── hmac feature "default" (*)
+│       │   │   ├── zerocopy feature "default" (*)
+│       │   │   └── zerocopy feature "derive"
+│       │   │       ├── zerocopy v0.8.66 (*)
+│       │   │       └── zerocopy feature "zerocopy-derive"
+│       │   │           └── zerocopy v0.8.66 (*)
+│       │   ├── slh-dsa feature "alloc"
+│       │   │   └── slh-dsa v0.2.0 (*)
+│       │   └── pkcs8 feature "alloc"
+│       │       ├── pkcs8 v0.11.0 (*)
+│       │       ├── der feature "alloc"
+│       │       │   ├── der v0.8.3 (*)
+│       │       │   └── zeroize feature "alloc" (*)
+│       │       ├── der feature "zeroize"
+│       │       │   └── der v0.8.3 (*)
+│       │       └── spki feature "alloc"
+│       │           ├── spki v0.8.1 (*)
+│       │           └── der feature "alloc" (*)
+│       └── slh-dsa feature "zeroize"
+│           ├── slh-dsa v0.2.0 (*)
+│           └── hybrid-array feature "zeroize" (*)
+├── ml-dsa feature "alloc" (*)
+├── ml-dsa feature "zeroize" (*)
+├── ml-kem feature "default" (*)
+├── ml-kem feature "zeroize" (*)
+├── slh-dsa feature "default" (*)
+└── slh-dsa feature "zeroize" (*)

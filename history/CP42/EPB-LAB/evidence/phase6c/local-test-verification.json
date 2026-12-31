@@ -1,0 +1,16 @@
+{
+  "checks": 14,
+  "result": "PASS",
+  "archive_sha256": "420cb4fcdf78dee5441e3bff76a2bcbc7e19d98e543d56a494602ec1bc49044a",
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "libc": [
+      "glibc",
+      "2.41"
+    ]
+  },
+  "source_cxx_files": 2065,
+  "rust_registry_sources": 69,
+  "fresh_offline_metadata_count": 73
+}

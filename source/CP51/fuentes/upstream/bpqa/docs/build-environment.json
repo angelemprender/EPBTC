@@ -1,0 +1,8 @@
+{
+  "platform": "Linux x86_64",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "python": "3.12.16",
+  "cryptography": "50.0.0"
+}

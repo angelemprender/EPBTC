@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "private_genesis_no_peers",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_coinbases_mature",
+      "status": "PASS",
+      "height": 118,
+      "protected_outputs": 68
+    },
+    {
+      "name": "protected_input_transaction_limit_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_input_block_limit_rejected_without_utxo_change",
+      "status": "PASS"
+    },
+    {
+      "name": "suite2_creation_before_activation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_unknown_coinbase_creation_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "ordinary_script_failure_in_mixed_protected_transaction",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_mempool_deferred",
+      "status": "PASS"
+    },
+    {
+      "name": "second_protected_input_bad_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_witness_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "proposal_integrity_mismatch_runtime_not_invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "worker_missing_stops_node_no_invalid_verdict",
+      "status": "PASS",
+      "rpc_result": "{'rpc_error': 'error code: -25\\nerror message:\\nepb-pq-verifier-unavailable', 'exit': 25}"
+    },
+    {
+      "name": "same_block_recovers_without_reconsider",
+      "status": "PASS",
+      "block": "451fc5e56ecd8ea0d12857877a4c6cf4ce76005a1da94542792af99529ea3bf3"
+    },
+    {
+      "name": "activation_boundary_disconnect_reconnect",
+      "status": "PASS"
+    },
+    {
+      "name": "retired_suite1_coinbase_rejected_at_140",
+      "status": "PASS"
+    },
+    {
+      "name": "suite2_invalid_classical_signature_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "old_suite_spend_and_suite2_spend_after_retirement",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_64_protected_inputs_per_block_accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "independent_node_replays_all_141_blocks",
+      "status": "PASS",
+      "tip": "03eab61681bfaa983a9d5bd11678e3615b5ccc45bc3ab0244abe8f91afe0418b"
+    },
+    {
+      "name": "clean_shutdown_both_nodes",
+      "status": "PASS"
+    }
+  ],
+  "details": {
+    "node_sha256": "0d4510d0c8b3a49db861148d5b096f207f5b7290f5fef8f8b6440429799f5757",
+    "worker_sha256": "9f46cc3c26224a90f97c38f8a6693d4cd5b03f1693cb741eefb66e9c12326b93",
+    "final_height": 141,
+    "final_tip": "03eab61681bfaa983a9d5bd11678e3615b5ccc45bc3ab0244abe8f91afe0418b",
+    "genesis": "3a82df62667c5478fc77a9c6a606a9eaa065079cd1330e68ece082d36e5c9af9",
+    "no_public_peers": true,
+    "mempool_protected": "deferred",
+    "blocks_generated_local_only": true
+  },
+  "not_production": true
+}

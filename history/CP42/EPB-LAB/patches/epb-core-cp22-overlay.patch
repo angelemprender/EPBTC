@@ -1,0 +1,229 @@
+--- a/src/chainparams.cpp
++++ b/src/chainparams.cpp
+@@ -117,10 +117,11 @@
+ 
+ void ReadRegTestArgs(const ArgsManager& args, CChainParams::RegTestOptions& options)
+ {
+-    if (auto value = args.GetBoolArg("-fastprune")) options.fastprune = *value;
+-    if (HasTestOption(args, "bip94")) options.enforce_bip94 = true;
+-
+-    HandleDeploymentArgs(args, options.dep_opts);
++    if (args.IsArgSet("-fastprune") || HasTestOption(args, "bip94") ||
++        !args.GetArgs("-testactivationheight").empty() || !args.GetArgs("-vbparams").empty()) {
++        throw std::runtime_error("CP22: candidate consensus profile cannot be overridden");
++    }
++    (void)options;
+ }
+ 
+ static std::unique_ptr<const CChainParams> globalChainParams;
+--- a/src/chainparamsbase.cpp
++++ b/src/chainparamsbase.cpp
+@@ -50,7 +50,7 @@
+     case ChainType::SIGNET:
+         return std::make_unique<CBaseChainParams>("signet", 38332);
+     case ChainType::REGTEST:
+-        return std::make_unique<CBaseChainParams>("epb-pq-lab", 29543);
++        return std::make_unique<CBaseChainParams>("epb-private-testnet-cp22", 29643);
+     }
+     assert(false);
+ }
+--- a/src/epb/carrier.hpp
++++ b/src/epb/carrier.hpp
+@@ -41,11 +41,7 @@
+     auto digit=[](char c)->unsigned{if(c>='0'&&c<='9')return c-'0';if(c>='a'&&c<='f')return c-'a'+10;Fail("hex");return 0;};
+     Bytes b;for(size_t i=0;i<s.size();i+=2)b.push_back(static_cast<uint8_t>((digit(s[i])<<4)|digit(s[i+1])));return b;
+ }
+-inline Hash Profile(){
+-    const auto e=Hex("abb6a216f0559c0c67c710f3f90a07fb3da724abbe042fbaab290069aa0173e9");
+-    const auto creator=Big(uint32_t{262801}),custodian=Big(uint32_t{420481});
+-    return Digest("EPB/4B2/profile/v1",{e,creator,custodian,View("KNOWN-SUITES-1-2-3-FIXTURE-NO-RETIREMENT")});
+-}
++inline Hash Profile(){ return epb4live::PROFILE_BYTES; }
+ struct Reader{
+     std::span<const uint8_t> data;
+     std::span<const uint8_t> Take(size_t n){if(n>data.size())Fail("truncated");auto p=data.first(n);data=data.subspan(n);return p;}
+--- a/src/epb/regtest_identity.hpp
++++ b/src/epb/regtest_identity.hpp
+@@ -3,10 +3,11 @@
+ #include <cstdint>
+ #include <string_view>
+ namespace epb4live {
+-inline constexpr std::string_view GENESIS="11f24141684fd8d6ce1c6731d2a513c97e8e8cd17100490c026fcfee81cde399";
+-inline constexpr std::array<uint8_t,32> GENESIS_BYTES{0x11,0xf2,0x41,0x41,0x68,0x4f,0xd8,0xd6,0xce,0x1c,0x67,0x31,0xd2,0xa5,0x13,0xc9,0x7e,0x8e,0x8c,0xd1,0x71,0x00,0x49,0x0c,0x02,0x6f,0xcf,0xee,0x81,0xcd,0xe3,0x99};
+-inline constexpr std::string_view MERKLE="59104c7b221b022af448f5d941ed93eb5cbda2fc18a83efef4336ad3831bf0e0";
+-inline constexpr std::string_view STATE="4550425301000000000000000003a297fdefd563c474da38ade588d219704329ca12d048f920996374aaf08de4f5197ceaa9c7a3541eb8e516e5005405b70620f2edb4f6a07af98704bbe5ec014eadee407553c12b006bd8016042e173e820af59d48b833a9e59ad7bbad2d0980cc4f721967847c1cccb07b820b71bf0e1c16aba4dc27f729db21dfd88491cad82032a684ef51d497994a63cb775aca3d1b7099a2599c5f611d52e9e412fda56a0935055820646d1158f095e9178886fe35ab93f00d2b7695947f49173b584fbceca4399826295aab91e484a5a756082476514c4c43e6cfa488835ae9fd8591d7ecf8ca0005eef798e986a7afef4bdf73078a635173fb42a11e104d49a6d980e7e9d03314fab649e56d1ffe6cac047af330eee11b83e99a12164410e98cd1e8a8a36c84b3dd35afa4ce2dccb291976db241f2ff970c142c4abcc796c5882dab513b4e6aeddf859ef2372e94ed7a1edefa04dce0c3bfba7f11e51da7d2c81b0cb2eac4f3eccc6ea776faefb995b969aa26d68b169ed5f49e8eee7119649bb3bfc316e10";
+-inline constexpr char TIMESTAMP[]="EPB CP21 PRIVATE REGTEST PUBLIC TEST KEYS NO VALUE";
+-inline constexpr uint32_t TIME=1766707201, NONCE=1;
++inline constexpr std::string_view GENESIS="74cc7726aac783d2a00594651cea044b13d69b37171855ee0ffd37e19186e459";
++inline constexpr std::array<uint8_t,32> GENESIS_BYTES{0x74,0xcc,0x77,0x26,0xaa,0xc7,0x83,0xd2,0xa0,0x05,0x94,0x65,0x1c,0xea,0x04,0x4b,0x13,0xd6,0x9b,0x37,0x17,0x18,0x55,0xee,0x0f,0xfd,0x37,0xe1,0x91,0x86,0xe4,0x59};
++inline constexpr std::array<uint8_t,32> PROFILE_BYTES{0x9b,0x39,0xa9,0x45,0xfa,0x56,0x60,0xbf,0x5b,0x56,0x48,0x4a,0x70,0xea,0x22,0x3f,0x1f,0x53,0xf0,0xdf,0x1c,0xed,0x86,0x5c,0x14,0x09,0xfe,0xe2,0x73,0x38,0x23,0x92};
++inline constexpr std::string_view MERKLE="54a5792dc0200befa44441741a3d0861f08dc230825e4846da1a68dc9f67b353";
++inline constexpr std::string_view STATE="45504253010000000000000000039c5c5ce651db8161faf0ca217c386ee19e20a22d8c258dda6b479aaa5f015e99c3613835904b51c696847032690c1516b9eb79f2a9ee2832cec417e37101b3de2134f977abd0b0b7e6f6392c5a22bb47a38faa06386e88138eb19988db1381b7f361c5ac41ffe15c5de8bfbca1d11fb21baff2c28430bb10abf8bc12f7cd7fb0038566ac44a639bf67f3eff3d1f8d7f373d7d26ab0a379ac236c932454e7776ee03cf89395fb6ebbd8b819a31ca0414530c7a315e2c1d3707bf34713ed26298fd6d98d878a6372ca5e5817337ba2dbfed4969845e6ace33901faf4a55df864ef4199835d4a917686a7b3b69435f3cbb6512e8d306c0f6976d4db3a19f03cb395080339361181881bc352f7eaf3f396b229681cd50b59718621973afea1d8d703636b0af088a54cb3bfb4c0b7c46244f513d868121367f989b2d0ae8994a06e1e7637827711f3b6511018b3a455120f396477320a442a6c1c48f939a27d122b4f7a21a53fa0b7250e2ad0f6cb3e03bfa998584d1d18477fbe19582763a8c760748d96";
++inline constexpr char TIMESTAMP[]="EPBTC TESTNET CP22 9b39a945fa5660bf5b56484a70ea223f1f53f0df1ced865c1409fee273382392";
++inline constexpr uint32_t TIME=1766707202, NONCE=1;
+ }
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -949,7 +949,7 @@
+ bool AppInitParameterInteraction(const ArgsManager& args)
+ {
+     const CChainParams& chainparams = Params();
+-    if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("CP21 is private regtest only."));
++    if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("CP22 is a private candidate only."));
+     // ********************************************************* Step 2: parameter interactions
+ 
+     // also see: InitParameterInteraction()
+@@ -1029,7 +1029,7 @@
+         g_local_services = ServiceFlags(g_local_services | NODE_COMPACT_FILTERS);
+     }
+ 
+-    if (chainparams.GetConsensus().epb_lab && args.GetIntArg("-prune", 0)) return InitError(Untranslated("CP21 private regtest requires all parent block data; pruning disabled."));
++    if (chainparams.GetConsensus().epb_lab && args.GetIntArg("-prune", 0)) return InitError(Untranslated("CP22 private candidate requires all parent block data; pruning disabled."));
+     if (args.GetIntArg("-prune", 0)) {
+         if (args.GetBoolArg("-txindex", DEFAULT_TXINDEX))
+             return InitError(_("Prune mode is incompatible with -txindex."));
+--- a/src/kernel/chainparams.cpp
++++ b/src/kernel/chainparams.cpp
+@@ -595,40 +595,40 @@
+         consensus.signet_challenge.clear();
+         consensus.nSubsidyHalvingInterval = 210000;
+         consensus.epb_lab = true;
+-        consensus.BIP34Height = 1; // Always active unless overridden
++        consensus.BIP34Height = 1; // Pinned activation
+         consensus.BIP34Hash = uint256();
+-        consensus.BIP65Height = 1;  // Always active unless overridden
+-        consensus.BIP66Height = 1;  // Always active unless overridden
+-        consensus.CSVHeight = 1;    // Always active unless overridden
+-        consensus.SegwitHeight = 0; // Always active unless overridden
++        consensus.BIP65Height = 1;  // Pinned activation
++        consensus.BIP66Height = 1;  // Pinned activation
++        consensus.CSVHeight = 1;    // Pinned activation
++        consensus.SegwitHeight = 0; // Pinned activation
+         consensus.MinBIP9WarningHeight = 0;
+         consensus.powLimit = uint256{"7fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"};
+-        consensus.nPowTargetTimespan = 24 * 60 * 60; // one day
++        consensus.nPowTargetTimespan = 14 * 24 * 60 * 60; // CP22 two-week target
+         consensus.nPowTargetSpacing = 10 * 60;
+-        consensus.fPowAllowMinDifficultyBlocks = true;
+-        consensus.enforce_BIP94 = opts.enforce_bip94;
+-        consensus.fPowNoRetargeting = true;
++        consensus.fPowAllowMinDifficultyBlocks = false;
++        consensus.enforce_BIP94 = false;
++        consensus.fPowNoRetargeting = false;
+ 
+         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].bit = 28;
+-        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = 0;
+-        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NO_TIMEOUT;
++        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nStartTime = Consensus::BIP9Deployment::NEVER_ACTIVE;
++        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].nTimeout = Consensus::BIP9Deployment::NEVER_ACTIVE;
+         consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].min_activation_height = 0; // No activation delay
+-        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 108; // 75%
+-        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 144; // Faster than normal for regtest (144 instead of 2016)
++        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].threshold = 1916; // inert TESTDUMMY
++        consensus.vDeployments[Consensus::DEPLOYMENT_TESTDUMMY].period = 2016;
+ 
+         consensus.nMinimumChainWork = uint256{};
+         consensus.defaultAssumeValid = uint256{};
+ 
+         pchMessageStart[0] = 0xe7;
+         pchMessageStart[1] = 0x50;
+-        pchMessageStart[2] = 0x42;
+-        pchMessageStart[3] = 0x21; // CP21 separate private wire identity
+-        nDefaultPort = 29545;
+-        nPruneAfterHeight = opts.fastprune ? 100 : 1000;
++        pchMessageStart[2] = 0x43;
++        pchMessageStart[3] = 0x22; // private CP22 wire identity
++        nDefaultPort = 29644;
++        nPruneAfterHeight = 1000;
+         m_assumed_blockchain_size = 0;
+         m_assumed_chain_state_size = 0;
+ 
+-        ApplyDeploymentOptions(opts.dep_opts);
++        (void)opts; // immutable private candidate profile
+ 
+         genesis = CreateGenesisBlock(epb4live::TIMESTAMP, CScript() << OP_RETURN << ParseHex(epb4live::STATE), epb4live::TIME, epb4live::NONCE, 0x207fffff, 1, 0);
+         consensus.hashGenesisBlock = genesis.GetHash();
+@@ -650,13 +650,13 @@
+             .dTxRate = 0.001, // Set a non-zero rate to make it testable
+         };
+ 
+-        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,95);
+-        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,115);
+-        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,231);
+-        base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0x35, 0x87, 0xCF};
+-        base58Prefixes[EXT_SECRET_KEY] = {0x04, 0x35, 0x83, 0x94};
+-
+-        bech32_hrp = "epb21lab";
++        base58Prefixes[PUBKEY_ADDRESS] = std::vector<unsigned char>(1,96);
++        base58Prefixes[SCRIPT_ADDRESS] = std::vector<unsigned char>(1,116);
++        base58Prefixes[SECRET_KEY] =     std::vector<unsigned char>(1,232);
++        base58Prefixes[EXT_PUBLIC_KEY] = {0x04, 0xe9, 0xc4, 0x22};
++        base58Prefixes[EXT_SECRET_KEY] = {0x04, 0xe9, 0xc4, 0x23};
++
++        bech32_hrp = "epbtest";
+ 
+         // Copied from Testnet4.
+         m_headers_sync_params = HeadersSyncParams{
+--- a/src/pow.cpp
++++ b/src/pow.cpp
+@@ -10,6 +10,20 @@
+ #include <primitives/block.h>
+ #include <uint256.h>
+ #include <util/check.h>
++
++// CP22 private high-target laboratory: compute floor(target * elapsed / span)
++ // using quotient and remainder, saturating before a 256-bit multiplication can overflow.
++static arith_uint256 EPBExactRetarget(arith_uint256 target, uint64_t elapsed, uint64_t span, const arith_uint256& limit)
++{
++    assert(elapsed > 0 && span > 0);
++    const arith_uint256 q{target / arith_uint256{span}};
++    const arith_uint256 r{target - q * arith_uint256{span}};
++    if (q > limit / arith_uint256{elapsed}) return limit;
++    const arith_uint256 main{q * arith_uint256{elapsed}};
++    const arith_uint256 tail{r * arith_uint256{elapsed} / arith_uint256{span}};
++    if (tail > limit - main) return limit;
++    return arith_uint256{main + tail};
++}
+ 
+ unsigned int GetNextWorkRequired(const CBlockIndex* pindexLast, const CBlockHeader *pblock, const Consensus::Params& params)
+ {
+@@ -75,6 +89,9 @@
+         bnNew.SetCompact(pindexLast->nBits);
+     }
+ 
++    if (params.epb_lab) {
++        return EPBExactRetarget(bnNew, nActualTimespan, params.nPowTargetTimespan, bnPowLimit).GetCompact();
++    }
+     bnNew *= nActualTimespan;
+     bnNew /= params.nPowTargetTimespan;
+ 
+@@ -101,8 +118,12 @@
+         // Calculate the largest difficulty value possible:
+         arith_uint256 largest_difficulty_target;
+         largest_difficulty_target.SetCompact(old_nbits);
+-        largest_difficulty_target *= largest_timespan;
+-        largest_difficulty_target /= params.nPowTargetTimespan;
++        if (params.epb_lab) {
++            largest_difficulty_target = EPBExactRetarget(largest_difficulty_target, largest_timespan, params.nPowTargetTimespan, pow_limit);
++        } else {
++            largest_difficulty_target *= largest_timespan;
++            largest_difficulty_target /= params.nPowTargetTimespan;
++        }
+ 
+         if (largest_difficulty_target > pow_limit) {
+             largest_difficulty_target = pow_limit;
+@@ -117,8 +138,12 @@
+         // Calculate the smallest difficulty value possible:
+         arith_uint256 smallest_difficulty_target;
+         smallest_difficulty_target.SetCompact(old_nbits);
+-        smallest_difficulty_target *= smallest_timespan;
+-        smallest_difficulty_target /= params.nPowTargetTimespan;
++        if (params.epb_lab) {
++            smallest_difficulty_target = EPBExactRetarget(smallest_difficulty_target, smallest_timespan, params.nPowTargetTimespan, pow_limit);
++        } else {
++            smallest_difficulty_target *= smallest_timespan;
++            smallest_difficulty_target /= params.nPowTargetTimespan;
++        }
+ 
+         if (smallest_difficulty_target > pow_limit) {
+             smallest_difficulty_target = pow_limit;

@@ -1,0 +1,30 @@
+[package]
+name = "epb-sidecar"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[features]
+epb4-regtest = []
+epb4-testnet = ["epb4-regtest"]
+epb5-rehearsal = ["epb4-testnet"] # generated non-production scope only
+epb6-candidate = ["epb4-testnet"] # distinct, verified candidate constants
+epb4-loopback-harness = ["epb4-testnet"] # test-only; never distribute
+
+[dependencies]
+bpqa-contracts = { path = "../upstream/bpqa/crates/bpqa-contracts" }
+bpqa-modules-classical = { path = "../upstream/bpqa/crates/bpqa-modules-classical" }
+bpqa-modules-pqc = { path = "../upstream/bpqa/crates/bpqa-modules-pqc" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+hkdf = "0.13"
+chacha20poly1305 = "0.11"
+zeroize = "1.8"
+thiserror = "2"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+ml-dsa = { version = "=0.1.3", default-features = false, features = ["alloc", "zeroize", "rand_core"] }
+
+[lints.rust]
+unsafe_code = "forbid"

@@ -1,0 +1,57 @@
+--- a/src/init.cpp
++++ b/src/init.cpp
+@@ -950,6 +950,31 @@
+ {
+     const CChainParams& chainparams = Params();
+     if (!chainparams.GetConsensus().epb_lab) return InitError(Untranslated("CP22 is a private candidate only."));
++    // CP23: Core has no P2P listener and only a single Unix proxy.
++    const auto epb_proxies = args.GetArgs("-proxy");
++    if (epb_proxies.size() != 1 || !epb_proxies[0].starts_with("unix:/") ||
++        epb_proxies[0].find('=') != std::string::npos || !IsUnixSocketPath(epb_proxies[0])) {
++        return InitError(Untranslated("CP23 requires one absolute Unix socket P2P proxy."));
++    }
++    const auto epb_nets = args.GetArgs("-onlynet");
++    if (epb_nets.size() != 1 || epb_nets[0] != "ipv4" ||
++        args.GetBoolArg("-listen", true) || args.GetBoolArg("-dns", true) ||
++        args.GetBoolArg("-dnsseed", true) || args.GetBoolArg("-fixedseeds", true) ||
++        args.GetBoolArg("-discover", true) || args.GetBoolArg("-listenonion", true) ||
++        args.GetBoolArg("-natpmp", true) || args.GetBoolArg("-i2pacceptincoming", true) ||
++        args.GetBoolArg("-cjdnsreachable", false) || args.GetBoolArg("-privatebroadcast", false) ||
++        args.GetBoolArg("-proxyrandomize", true) || args.GetBoolArg("-v2transport", true) ||
++        args.GetArg("-onion", "") != "0" ||
++        !args.GetArgs("-bind").empty() || !args.GetArgs("-whitebind").empty() ||
++        !args.GetArgs("-externalip").empty() || !args.GetArgs("-seednode").empty() ||
++        !args.GetArgs("-i2psam").empty()) {
++        return InitError(Untranslated("CP23 requires closed P2P and explicit private proxy policy."));
++    }
++    if (args.GetArgs("-rpcbind") != std::vector<std::string>{"127.0.0.1"} ||
++        args.GetArgs("-rpcallowip") != std::vector<std::string>{"127.0.0.1"}) {
++        return InitError(Untranslated("CP23 RPC must use loopback only."));
++    }
++
+     // ********************************************************* Step 2: parameter interactions
+ 
+     // also see: InitParameterInteraction()
+--- a/src/net.cpp
++++ b/src/net.cpp
+@@ -450,6 +450,11 @@
+             const std::optional<Proxy> use_proxy{
+                 proxy_override.has_value() ? proxy_override : GetProxy(target_addr.GetNetwork()),
+             };
++            // CP23: never fall back to raw P2P or a TCP proxy.
++            if (!use_proxy || use_proxy->GetFamily() != AF_UNIX || target_addr.IsI2P()) {
++                LogInfo("CP23: rejected route without Unix proxy");
++                continue;
++            }
+             bool proxyConnectionFailed = false;
+ 
+             if (target_addr.IsI2P() && use_proxy) {
+@@ -501,7 +506,7 @@
+                 addrman.get().Attempt(target_addr, fCountFailure);
+             }
+         } else if (pszDest) {
+-            if (const auto name_proxy = GetNameProxy()) {
++            if (const auto name_proxy = GetNameProxy(); name_proxy && name_proxy->GetFamily() == AF_UNIX) {
+                 std::string host;
+                 uint16_t port{default_port};
+                 SplitHostPort(pszDest, port, host);

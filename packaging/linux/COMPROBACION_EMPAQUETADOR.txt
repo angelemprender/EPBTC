@@ -1,0 +1,23 @@
+dpkg-deb: building package 'epbtc-node' in '/tmp/tmpobykmb4c/delivery/EPBTC_NODE_LINUX.deb'.
+dpkg-deb: building package 'epbtc-wallet' in '/tmp/tmpobykmb4c/delivery/EPBTC_WALLET_LINUX.deb'.
+Package: epbtc-node
+Version: 1.0.0~rc1+cp51
+Architecture: amd64
+Depends: python3 (>= 3.11), gnupg, libc6
+Package: epbtc-wallet
+Version: 1.0.0~rc1+cp51
+Architecture: amd64
+Depends: epbtc-node (= 1.0.0~rc1+cp51), python3-tk
+PASS: package build/extract, exact runtime, package metadata, root ownership, no install scripts, disallowed content rejection, hash tampering rejection; INERT FIXTURE ONLY.
+
+NOTA: prueba de construcción y extracción con archivos sintéticos inertes.
+Se verificaron también los SHA-256 de los seis binarios Rust CP51 y del minero
+original frente a la evidencia CP51/CP44. La inspección ELF de esos siete binarios
+mostró dependencias libc.so.6, ld-linux-x86-64.so.2 y libgcc_s.so.1.
+El contenedor de desarrollo carece del registro de paquetes Debian de esas
+bibliotecas; dpkg-shlibdeps deberá resolver las dependencias reales en Linux Mint.
+El empaquetado del Core definitivo no se ha ejecutado aquí porque los binarios
+originales se encuentran en la notebook. La generación local exige superar las
+validaciones y no entrega paquetes parciales en caso de error.
+No se instaló ningún paquete ni se inició nodo, minería, wallet o red pública.
+No se ejecutó WSL2.

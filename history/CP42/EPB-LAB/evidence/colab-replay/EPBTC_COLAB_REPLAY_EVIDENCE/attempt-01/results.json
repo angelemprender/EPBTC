@@ -1,0 +1,49 @@
+{
+  "status": "FAIL",
+  "tests": [
+    {
+      "test": "fixed_local_fixture_verified",
+      "status": "PASS",
+      "detail": {
+        "blocks": 6,
+        "common_ancestor": 1
+      }
+    },
+    {
+      "test": "two_nodes_single_authenticated_loopback_tunnel",
+      "status": "PASS",
+      "detail": {
+        "A_peers": 1,
+        "B_peers": 1
+      }
+    },
+    {
+      "test": "real_IPC_and_ZMQ_adapters_both_nodes_active",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "three_preproduced_blocks_propagated_A_to_B_and_notified",
+      "status": "PASS",
+      "detail": {
+        "height": 3
+      }
+    },
+    {
+      "test": "independent_merkle_proof_and_identical_old_root",
+      "status": "PASS",
+      "detail": "0050f82fb8ade8d1bda862f0cc980b1b88acc32deb7f312a684c88f8d58786f9"
+    },
+    {
+      "test": "suite",
+      "status": "FAIL",
+      "detail": ""
+    }
+  ],
+  "fixture_sha256": "fe185b64ca6dbc1ceab1e78e33c339933bed1d260e5d9a2ccca163bf1360e685",
+  "no_block_generation": true,
+  "network": "private loopback only",
+  "not_production": true,
+  "utc": "2026-12-26T21:18:05.243415+00:00",
+  "processes_stopped": true
+}

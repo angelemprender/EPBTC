@@ -1,0 +1,8 @@
+{
+  "format": "bpqa-kem",
+  "version": 1,
+  "profile": "kem.dhkem-x25519.v1",
+  "algorithm": "dhkem-x25519-hkdf-sha256",
+  "recipient_key_id": "sha256:fae49cc3d3be2ac636d33dbba9f6c4266f66385ffb58e0af49d0659d2f311a69",
+  "ciphertext": "3JaXH2LR5fBbPPmMSDGMkkHovhdb6gq1qSrUSAQIEiI="
+}

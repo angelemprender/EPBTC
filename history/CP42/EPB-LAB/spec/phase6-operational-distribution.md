@@ -1,0 +1,12 @@
+# CP31 — apertura de la etapa 6 (distribución operativa privada)
+
+El creador autorizó pasar a la etapa 6, manteniendo siete etapas sin añadir más incrementos. El desglose exacto de 6 y 7 no quedó registrado en los checkpoints recuperados; se aborda la preparación de distribución operativa como primera labor técnica, sin inventar un número de incrementos ni declarar el cierre integral de 6. Se conserva el compromiso de minar el génesis definitivo solo al terminar el proyecto, por el creador.
+
+## Cierre 5D
+Mint R2 PASS 20/20. Archivo original, 13 hashes válidos, JSON de cotejo en evidence/phase6. Dos transacciones confirmadas, ambas presentes en los tres mempools; altura 102, 306 UTXOs, emisión acumulada 15.594,9 EPBTC de ensayo; mismo UTXO, firmas híbridas aceptadas e inválida rechazada, reinicio y verifychain 4. No se repite esa batería. El perfil, génesis de ensayo, binarios y manifiesto CP28 coinciden con CP30.
+
+## Distribución
+Nuevo instalador autónomo Linux x86_64 por usuario, Python 3/Bash, glibc >= 2.38. Instala en directorio separado de datos, no sobrescribe, manifiesto de archivos y payload, no requiere root ni descarga, no arranca procesos automáticamente. Contiene binarios y documentos públicos exactos CP28, licencias y lanzador; excluye firmador de fixture, claves privadas y billeteras. Se reutiliza el supervisor CP28 sin alterar el consenso ni puente. Instrucciones de nodo persistente, retiro de software, recuperación de identidad y enlace LAN privado optativo. El usuario debe detener los nodos antes de retirar la instalación. Sin autostart, servicio de sistema ni interfaz gráfica. No hay requisito de auditoría o revisión formal; las pruebas son ingeniería.
+
+## Comprobaciones nuevas 
+12/12 autopruebas del instalador real (sin iniciar red): ausencia de fixture, instalación y verificación, permisos, no sobrescritura, separación de datos, identidad persistente, exportación pública, detección de alteración, protección de archivos ajenos, retirada sin pérdida, reinstalación con misma identidad, limpieza. No cuenta como nueva prueba de red ni certifica resistencia cuántica. No se ha ejecutado este instalador en el Mint del creador; AF_UNIX de entorno de desarrollo continúa restringido, y no se repiten los 20 casos nativos de 5D. La LAN entre dos equipos físicos no ha sido ensayada. No hay producción, fondos ni lanzamiento público. El paquete es candidato privado, no instalador definitivo de mainnet.

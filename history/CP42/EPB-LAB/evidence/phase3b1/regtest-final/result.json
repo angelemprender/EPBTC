@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "checks": [
+    {
+      "name": "private_genesis_no_peers",
+      "status": "PASS"
+    },
+    {
+      "name": "protected_coinbases_mature",
+      "status": "PASS",
+      "height": 118,
+      "protected_outputs": 68
+    },
+    {
+      "name": "protected_input_transaction_limit_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "suite",
+      "status": "FAIL",
+      "error": "OSError(7, 'Argument list too long')"
+    }
+  ],
+  "details": {
+    "node_sha256": "0d4510d0c8b3a49db861148d5b096f207f5b7290f5fef8f8b6440429799f5757",
+    "worker_sha256": "9f46cc3c26224a90f97c38f8a6693d4cd5b03f1693cb741eefb66e9c12326b93"
+  },
+  "not_production": true
+}

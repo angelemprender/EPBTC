@@ -1,0 +1,119 @@
+{
+  "state": "simulation-only",
+  "unit": "Polym",
+  "max": 2100000000000000,
+  "total_nominal_spendable": 2099994997690000,
+  "total_candidate_spendable": 2099994997690000,
+  "vectors": [
+    {
+      "height": 0,
+      "nominal_subsidy": 0,
+      "reserve_offset": 0,
+      "miner_subsidy": 0,
+      "creator_periodic": 0,
+      "custodian": 0,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 1,
+      "nominal_subsidy": 5000000000,
+      "reserve_offset": 5000000,
+      "miner_subsidy": 4895100000,
+      "creator_periodic": 49950000,
+      "custodian": 49950000,
+      "creator_initial": 1050000000000,
+      "fees": 0
+    },
+    {
+      "height": 2,
+      "nominal_subsidy": 5000000000,
+      "reserve_offset": 5000000,
+      "miner_subsidy": 4895100000,
+      "creator_periodic": 49950000,
+      "custodian": 49950000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 209999,
+      "nominal_subsidy": 5000000000,
+      "reserve_offset": 5000000,
+      "miner_subsidy": 4895100000,
+      "creator_periodic": 49950000,
+      "custodian": 49950000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 210000,
+      "nominal_subsidy": 2500000000,
+      "reserve_offset": 5000000,
+      "miner_subsidy": 2445100000,
+      "creator_periodic": 24950000,
+      "custodian": 24950000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 210001,
+      "nominal_subsidy": 2500000000,
+      "reserve_offset": 0,
+      "miner_subsidy": 2450000000,
+      "creator_periodic": 25000000,
+      "custodian": 25000000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 262799,
+      "nominal_subsidy": 2500000000,
+      "reserve_offset": 0,
+      "miner_subsidy": 2450000000,
+      "creator_periodic": 25000000,
+      "custodian": 25000000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 262800,
+      "nominal_subsidy": 2500000000,
+      "reserve_offset": 0,
+      "miner_subsidy": 2475000000,
+      "creator_periodic": 0,
+      "custodian": 25000000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 419999,
+      "nominal_subsidy": 2500000000,
+      "reserve_offset": 0,
+      "miner_subsidy": 2475000000,
+      "creator_periodic": 0,
+      "custodian": 25000000,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 420000,
+      "nominal_subsidy": 1250000000,
+      "reserve_offset": 0,
+      "miner_subsidy": 1250000000,
+      "creator_periodic": 0,
+      "custodian": 0,
+      "creator_initial": 0,
+      "fees": 0
+    },
+    {
+      "height": 6930000,
+      "nominal_subsidy": 0,
+      "reserve_offset": 0,
+      "miner_subsidy": 0,
+      "creator_periodic": 0,
+      "custodian": 0,
+      "creator_initial": 0,
+      "fees": 0
+    }
+  ]
+}

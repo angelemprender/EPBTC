@@ -1,0 +1,93 @@
+{
+  "status": "PASS",
+  "tests": [
+    {
+      "test": "fixed_local_fixture_verified",
+      "status": "PASS",
+      "detail": {
+        "blocks": 6,
+        "common_ancestor": 1
+      }
+    },
+    {
+      "test": "two_nodes_single_authenticated_loopback_tunnel",
+      "status": "PASS",
+      "detail": {
+        "A_peers": 1,
+        "B_peers": 1
+      }
+    },
+    {
+      "test": "real_IPC_and_ZMQ_adapters_both_nodes_active",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "three_preproduced_blocks_propagated_A_to_B_and_notified",
+      "status": "PASS",
+      "detail": {
+        "height": 3
+      }
+    },
+    {
+      "test": "independent_merkle_proof_and_identical_old_root",
+      "status": "PASS",
+      "detail": "0050f82fb8ade8d1bda862f0cc980b1b88acc32deb7f312a684c88f8d58786f9"
+    },
+    {
+      "test": "short_or_equal_side_branch_does_not_replace_active_chain",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "test": "longer_branch_propagated_B_to_A_real_reorganization",
+      "status": "PASS",
+      "detail": {
+        "tip": "0a661e0914633af6d12442beb999caf3c82d028ae45b3e200769bcfd04d4de24",
+        "height": 4
+      }
+    },
+    {
+      "test": "actual_ZMQ_disconnect_connect_order_and_BPQA_ancestor_both_nodes",
+      "status": "PASS",
+      "detail": {
+        "disconnect": 2,
+        "connect": 3,
+        "ancestor": 1
+      }
+    },
+    {
+      "test": "independent_merkle_proof_after_reorg_and_new_equal_root",
+      "status": "PASS",
+      "detail": "e49986885fc712ac4a54ce3764a794c066d72ac783021c091165a74a64ffa690"
+    },
+    {
+      "test": "both_local_audit_hash_chains_independently_verified",
+      "status": "PASS",
+      "detail": {
+        "A": {
+          "entries": 5,
+          "journal_head": "d2bb123153d35c1cd142e5a6a6f315bdfe6fd6244532c03d50db28996ffde80d"
+        },
+        "B": {
+          "entries": 5,
+          "journal_head": "d2bb123153d35c1cd142e5a6a6f315bdfe6fd6244532c03d50db28996ffde80d"
+        }
+      }
+    },
+    {
+      "test": "final_state_identical_and_no_external_peers_or_new_blocks",
+      "status": "PASS",
+      "detail": {
+        "height": 4,
+        "tip": "0a661e0914633af6d12442beb999caf3c82d028ae45b3e200769bcfd04d4de24"
+      }
+    }
+  ],
+  "fixture_sha256": "fe185b64ca6dbc1ceab1e78e33c339933bed1d260e5d9a2ccca163bf1360e685",
+  "no_block_generation": true,
+  "network": "private loopback only",
+  "not_production": true,
+  "utc": "2026-12-26T21:19:22.994585+00:00",
+  "processes_stopped": true
+}

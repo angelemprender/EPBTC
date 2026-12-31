@@ -1,0 +1,131 @@
+{
+  "status": "PASS",
+  "scope": "documentary reconciliation and independent arithmetic, not external security audit",
+  "checks": [
+    {
+      "check": "Current checkpoint manifest verified",
+      "status": "PASS",
+      "entries": 813
+    },
+    {
+      "check": "Pinned inputs and binaries: evidence/source-bundles-sha256.txt",
+      "status": "PASS",
+      "entries": 2
+    },
+    {
+      "check": "Pinned inputs and binaries: distribution/phase4d/bin/SHA256SUMS",
+      "status": "PASS",
+      "entries": 8
+    },
+    {
+      "check": "Historical artifact manifest: artifacts/cp21-private-regtest-linux-x86_64",
+      "status": "PASS",
+      "entries": 5
+    },
+    {
+      "check": "Historical artifact manifest: artifacts/cp22-private-testnet-linux-x86_64",
+      "status": "PASS",
+      "entries": 9
+    },
+    {
+      "check": "Economic ratification and exact candidate profile agree",
+      "status": "PASS"
+    },
+    {
+      "check": "Canonical profile commitment",
+      "status": "PASS",
+      "sha256": "9b39a945fa5660bf5b56484a70ea223f1f53f0df1ced865c1409fee273382392"
+    },
+    {
+      "check": "Genesis header SHA256d, compact target and private zero-value profile",
+      "status": "PASS",
+      "genesis": "74cc7726aac783d2a00594651cea044b13d69b37171855ee0ffd37e19186e459"
+    },
+    {
+      "check": "Independent payout arithmetic agrees at all historical boundary vectors",
+      "status": "PASS",
+      "vectors": 12
+    },
+    {
+      "check": "Independent full scheduled issuance and exact reserve offset",
+      "status": "PASS",
+      "polym": {
+        "issuance": 2099994997690000,
+        "personal": 12859475000000,
+        "creator_periodic": 11809475000000,
+        "creator_initial": 1050000000000,
+        "custodian": 15745462500000,
+        "miner_subsidy": 2071390060190000,
+        "reserve_offset": 1050000000000,
+        "nominal": 2099994997690000
+      },
+      "epbtc": {
+        "issuance": "20999949.9769",
+        "personal": "128594.75",
+        "creator_periodic": "118094.75",
+        "creator_initial": "10500",
+        "custodian": "157454.625",
+        "miner_subsidy": "20713900.6019",
+        "reserve_offset": "10500",
+        "nominal": "20999949.9769"
+      }
+    },
+    {
+      "check": "Time-bounded economic roles and carrier specification consistent (not live-chain maturity proof)",
+      "status": "PASS"
+    },
+    {
+      "check": "CP22 to CP23 clean patched source reconstruction delta",
+      "status": "PASS",
+      "changed": [
+        "src/init.cpp",
+        "src/net.cpp"
+      ],
+      "files": 2065
+    },
+    {
+      "check": "Mint native result reconciled",
+      "status": "PASS",
+      "checks": 12,
+      "manifest_files": 15,
+      "archive_sha256": "9c84d3cc96a65fa9c2563ad1503f4e8b8e3a36ae65131c10432fb5a793783e82"
+    },
+    {
+      "check": "Docker private network result reconciled",
+      "status": "PASS",
+      "checks": 16,
+      "manifest_files": 44,
+      "archive_sha256": "d6fd0dc8c024a1a9bf0dacab6fc0706f801f78be16b681986eb8e45eedcb7ff2"
+    },
+    {
+      "check": "Different public identities/internal Docker network/no published ports",
+      "status": "PASS"
+    },
+    {
+      "check": "Independent comparison heights 3/5/7, final chain/UTXO, authenticated peers and mandatory Unix proxy",
+      "status": "PASS",
+      "final_height": 7,
+      "tip": "7b7d70a09084c6dd03f8ee4eb8c4486a756bbe13521f39da48dbbaeee5b7dccb",
+      "utxo": "697de5f695b3043e7a8b8708ed62ae30084f62c2fb5500413c67ccb07b34c988"
+    },
+    {
+      "check": "Docker used exact recorded CP23 package",
+      "status": "PASS",
+      "sha256": "91ec0528b03bd9d0526c2a73c9e5b6372588c43f4ee7c99db133fb924a616f4d"
+    },
+    {
+      "check": "Exact original Mint ZIP matches every distributed file",
+      "status": "PASS",
+      "files": 16
+    },
+    {
+      "check": "Pinned Rust dependency inventory",
+      "status": "PASS",
+      "total": 75,
+      "registry": 71,
+      "local": 4
+    }
+  ],
+  "public_testnet": "NO-GO pending gates",
+  "mainnet": "NO-GO"
+}

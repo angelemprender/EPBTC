@@ -1,0 +1,14 @@
+{
+  "format": "bpqa-signature",
+  "version": 1,
+  "profile": "sig.ed25519.v1",
+  "mode": "single",
+  "context": "document.approval/v1",
+  "components": [
+    {
+      "algorithm": "ed25519",
+      "key_id": "sha256:3cf565df9901c77db88f85b4bfada9119955aa7c1e9d711f711e764ba77858a6",
+      "signature": "nilnWIFS2otsffdqAXRiefM7alP9o12yYm0Nrbcatmzas3xgq1ZmCTRQLZ6VVMtYMhj1UcuBCnW8O3nLC6YmDw=="
+    }
+  ]
+}

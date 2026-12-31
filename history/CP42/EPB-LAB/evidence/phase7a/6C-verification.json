@@ -1,0 +1,66 @@
+{
+  "sha256": "9445a1c3c355ea87ceb4e5bf7df94562134953749c8303c645f1fde3a539c158",
+  "verified_checks": 14,
+  "result": {
+    "status": "PASS",
+    "checks": [
+      {
+        "check": "01_install_two_pinned_releases",
+        "status": "PASS"
+      },
+      {
+        "check": "02_baseline_active",
+        "status": "PASS"
+      },
+      {
+        "check": "03_no_overwrite",
+        "status": "PASS"
+      },
+      {
+        "check": "04_real_node_init_in_external_directory",
+        "status": "PASS"
+      },
+      {
+        "check": "05_upgrade_actual_selector",
+        "status": "PASS"
+      },
+      {
+        "check": "06_public_identity_and_data_unchanged",
+        "status": "PASS"
+      },
+      {
+        "check": "07_same_runtime_and_consensus_bytes",
+        "status": "PASS"
+      },
+      {
+        "check": "08_rollback_actual_selector",
+        "status": "PASS"
+      },
+      {
+        "check": "09_damaged_release_rejected_selection_preserved",
+        "status": "PASS"
+      },
+      {
+        "check": "10_insecure_mode_rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "11_foreign_symlink_rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "12_invalid_active_pointer_rejected",
+        "status": "PASS"
+      },
+      {
+        "check": "13_concurrent_manager_excluded",
+        "status": "PASS"
+      },
+      {
+        "check": "14_reapply_and_verify_data_and_identity",
+        "status": "PASS"
+      }
+    ],
+    "scope": "offline private rehearsal; no production, no native network"
+  }
+}

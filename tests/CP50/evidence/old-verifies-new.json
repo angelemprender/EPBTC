@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "algorithm": "ML-DSA-65",
+      "altered_message_rejected": true,
+      "altered_signature_rejected": true,
+      "valid_a": true,
+      "valid_b": true
+    },
+    {
+      "algorithm": "ML-DSA-87",
+      "altered_message_rejected": true,
+      "altered_signature_rejected": true,
+      "valid_a": true,
+      "valid_b": true
+    },
+    {
+      "algorithm": "SLH-DSA-SHAKE-128f",
+      "altered_message_rejected": true,
+      "altered_signature_rejected": true,
+      "valid_a": true,
+      "valid_b": true
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+PASS: witness transaction included, BIP22 checked, actual SHA256d nonce, Core accepted block 102
+PASS: empty template proposal

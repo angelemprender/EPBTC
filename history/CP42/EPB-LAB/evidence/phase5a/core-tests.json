@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "checks": [
+    "3 pares híbridos aleatorios, pruebas de posesión y recuperación por pipe",
+    "Tres envolturas independientes y acotadas",
+    "Conjunto de roles 01/02/03 coherente",
+    "Dos destinos económicos; autoridad sin recompensa",
+    "Rechaza rol cambiado",
+    "Rechaza ceremonia cambiada",
+    "Rechaza firma clásica alterada",
+    "Rechaza firma PQ alterada",
+    "Rechaza script alterado",
+    "Rechaza perfil económico ajeno",
+    "Rechaza campo desconocido",
+    "Rechaza bóveda de otro rol",
+    "Rechaza envoltura truncada",
+    "Rechaza conjunto con rol duplicado",
+    "No sobrescribe identidad existente"
+  ]
+}
