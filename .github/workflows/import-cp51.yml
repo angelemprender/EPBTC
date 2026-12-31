@@ -1,0 +1,45 @@
+name: Import verified CP51 archive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cp51-import
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and import archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/main
+          test ! -e SHA256SUMS_REPOSITORIO
+          tmp=$(mktemp -d)
+          asset=EPBTC_REPOSITORIO_GITHUB_CP51.zip
+          gh release download import-cp51 --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$tmp"
+          printf '%s  %s\n' '7f22d6c248a708916ce687265da244a82976d504cf99d1a3816ee19e908af7ba' "$tmp/$asset" | sha256sum -c -
+          unzip -q "$tmp/$asset" -d "$tmp"
+          root="$tmp/EPBTC_GITHUB_CP51"
+          test "$(find "$root" -type f | wc -l)" -eq 4850
+          (cd "$root" && sha256sum -c --quiet SHA256SUMS_REPOSITORIO)
+          cp -a "$root/." .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -c core.autocrlf=false add -f -- .
+          test "$(git ls-files | wc -l)" -eq 4851
+          mkdir "$tmp/verify"
+          git checkout-index --all --prefix="$tmp/verify/"
+          (cd "$tmp/verify" && sha256sum -c --quiet SHA256SUMS_REPOSITORIO && cmp SHA256SUMS_REPOSITORIO "$root/SHA256SUMS_REPOSITORIO")
+          (cd release/linux-amd64 && sha256sum -c SHA256SUMS)
+          git commit -m 'Import verified EPBTC CP51 source, genesis, tests and installers'
+          commit=$(git rev-parse HEAD)
+          git push origin HEAD:main
+          gh release create v1.0.0-rc1-cp51 --repo "$GITHUB_REPOSITORY" --target "$commit" --prerelease --title 'EPBTC CP51 — Linux AMD64' --notes 'Verified CP51 candidate software: node, wallet, source, laboratory evidence and public genesis. Public network is not activated; Windows WSL2 installer is pending. Verify SHA256SUMS before installing.' release/linux-amd64/* "$tmp/$asset"
+          echo "PASS: imported 4850 files and published release at $commit"
