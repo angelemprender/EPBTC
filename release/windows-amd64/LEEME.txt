@@ -1,0 +1,126 @@
+EPBTC — ASISTENTE WINDOWS AMD64 · CP51 R4 (31-12-2026)
+Evolutionary Polymorphic Bitcoin / ANGEL EMPRENDER LTD
+
+ESPAÑOL
+1. Extrae TODO el ZIP en una carpeta de Windows. No ejecutes desde el ZIP.
+2. Haz doble clic en INSTALAR_EPBTC.cmd como tu usuario habitual.
+3. En la ventana EPBTC elige Sí. Windows solicita una sola autorización
+   UAC por sesión si necesita preparar WSL. El proceso administrativo
+   temporal realiza todos esos pasos, incluyendo la vía MSI alternativa.
+   Si solicita contraseña, introdúcela solo en el diálogo oficial de
+   Windows: el asistente nunca la recibe, registra, almacena ni reutiliza.
+   Si ya está preparado WSL, no se solicita elevación para instalar EPBTC.
+4. Si pide reiniciar, guarda tu trabajo y confirma. Al iniciar sesión
+   en la misma cuenta, el asistente intenta reanudarse una vez. Si no se
+   abre, vuelve a ejecutar INSTALAR_EPBTC.cmd. No hay que instalar Ubuntu
+   ni dependencias manualmente antes. Tras reiniciar, Windows puede exigir
+   una nueva autorización si aún necesita cambios administrativos.
+5. Espera la instalación (la descarga de WSL/Ubuntu puede tardar).
+6. Si aparece PASS y el mensaje de éxito, abre Inicio > EPBTC > EPBTC Node
+   (lab), y después EPBTC Wallet para la prueba visual. El acceso del nodo
+   inicia solamente un nodo local sin pares y sin minería cuando lo pulsas.
+   Para pararlo, Ctrl+C en su ventana. No utiliza los bloques ni billeteras
+   del Linux Mint original. El saldo inicial de una nueva wallet es cero.
+
+Requisitos: Windows 11 x64 (AMD64), virtualización disponible, Internet,
+al menos 15 GB libres. Para una máquina virtual, WSL2 requiere que el
+hipervisor anfitrión exponga virtualización anidada. LTSC se prueba mediante
+descarga web oficial sin depender de Microsoft Store. Si el comando WSL
+falla, R4 verifica si hubo una instalación parcial y, si corresponde,
+obtiene el MSI estable x64 de github.com/microsoft/WSL, verifica su firma
+Authenticode de Microsoft Corporation y activa VirtualMachinePlatform.
+Validación de aprovisionamiento R3: se elimina la lista vacía groups del cloud-config para
+nuevas instalaciones. Si R2 ya creó Ubuntu, R3 conserva la instancia:
+solo admite el código 2 de cloud-init cuando su única advertencia y los
+tres diagnósticos del esquema coinciden exactamente con groups: [].
+Comprueba también el marcador, usuario, grupos y permisos antes de instalar
+los paquetes. No borra ni reinicia cloud-init ni modifica una instancia
+ajena. Un error diferente detiene el asistente.
+Validación de permisos R4: sudo puede devolver 0 aunque deniegue explícitamente los
+permisos al usuario epbtc. La comprobación exige una denegación inequívoca
+como única respuesta, con código 0 o 1. Permisos concedidos, mensajes mixtos
+o cualquier otro resultado detienen la instalación.
+No se cambia el firmware ni se elude una restricción de hardware. Si WSL
+no admite virtualización en el invitado, se detendrá con un error.
+
+Instalación: instancia dedicada EPBTC-Ubuntu-24.04; si se encuentra una
+instancia del mismo nombre que no pertenece al asistente, se detiene. El
+usuario Linux epbtc tiene contraseña bloqueada y no obtiene sudo sin
+contraseña. El instalador utiliza la capacidad normal de administración
+de la instancia por su propietario Windows para instalar como root solo
+los paquetes; el nodo y la wallet se ejecutan como epbtc. Las identidades
+y datos de la cadena se mantienen dentro de /home/epbtc en el disco Linux.
+
+Se fijan los dos SHA-256 de los .deb aprobados en el repositorio oficial,
+y se verifican versión, integridad del runtime y disponibilidad de WSLg.
+No se inicia ningún servicio SSH, nodo, minería ni red pública. No se
+cambian puertos, reglas del firewall ni la política global de PowerShell.
+
+Este instalador utiliza PowerShell integrado, con ExecutionPolicy Bypass SOLAMENTE
+en el proceso del asistente para ejecutar el script incluido en este ZIP.
+No deshabilites antivirus ni SmartScreen. El asistente se distribuye como scripts sin firma de código. Las pruebas
+de laboratorio realizadas arrojaron resultados satisfactorios: en Windows 11
+Enterprise LTSC, la instalación reanudada con R4 completó los pasos restantes,
+el nodo llegó a READY y la wallet gráfica funcionó. El archivo de instalación
+es INSTALAR_EPBTC.cmd, no un ejecutable nativo. No se ha activado la red pública.
+
+Para diagnóstico, conserva el mensaje y el registro de instalación. R4 registra la salida de los comandos WSL,
+la plataforma de virtualización y las incidencias del proceso elevado,
+incluyendo la descripción del error cuando Windows la devuelve.
+El instalador evita reinicios repetidos si WSL no queda preparado.
+Los registros EPBTC_INSTALACION_*.log quedan
+en %LOCALAPPDATA%\ANGEL EMPRENDER\EPBTC-Windows. Solo envía el registro de
+instalación; NO envíes bóvedas, códigos de recuperación, contraseñas ni claves.
+Si WSL ya se instaló pero el setup falla, no lo desinstales ni borres la
+instancia: vuelve a abrir el asistente después de resolver el mensaje de error.
+
+ENGLISH
+1. Extract the entire ZIP to a Windows folder.
+2. Double-click INSTALAR_EPBTC.cmd as your ordinary Windows user.
+3. Confirm setup. Windows requests administrator approval once per
+   session if WSL must be prepared. One temporary elevated process
+   performs those WSL steps, including the fallback. If Windows asks
+   for a password, enter it only in the official UAC prompt. The setup
+   never receives, stores or reuses credentials. No elevation is needed
+   for EPBTC package installation once WSL is ready.
+4. Approve restart when requested. The one-time continuation should run
+   at next sign-in; otherwise double-click the same launcher again.
+   After restart, Windows may request approval for any further
+   administrative changes if necessary.
+5. Wait for WSL2, Ubuntu and the pinned packages to install.
+6. After PASS, Start > EPBTC > EPBTC Node (lab), then EPBTC Wallet.
+   The node shortcut starts only a local no-peer node without mining.
+   Ctrl+C stops it. No original Linux Mint chain or wallet is copied.
+
+Requires Windows 11 AMD64, virtualization (nested if in a VM), internet,
+and at least 15 GB of free disk space. If the WSL command fails, R4
+checks the partial state, downloads the stable official Microsoft x64
+MSI when needed, verifies its Microsoft Authenticode signature, and
+enables VirtualMachinePlatform using the same temporary elevation.
+The log includes WSL command output and administrative errors.
+R3 removes the empty groups list from new cloud-init configurations.
+An existing R2 instance is preserved. Exit code 2 is accepted only if
+its sole recoverable warning and all three schema diagnostics exactly
+match the known empty groups list issue; its marker, user and permissions
+must also pass validation. Other errors stop setup. No reset or deletion.
+R4 checks the exact, exclusive sudo denial for epbtc, accepting status
+0 or 1 only with that denial. Other results, including granted privileges
+or mixed output, stop installation.
+The dedicated Ubuntu instance is
+EPBTC-Ubuntu-24.04, and apps run as the non-root epbtc user. No SSH server,
+public network, mining, or firewall changes are configured during setup.
+The process-only PowerShell execution policy permits only this launcher
+process to run the supplied script; it does not change system policy.
+This setup is distributed as unsigned scripts, not a native EXE. The
+performed laboratory tests yielded satisfactory results: on Windows 11
+Enterprise LTSC, R4 completed the remaining installation steps on the
+existing WSL2 environment, the node reached READY and the graphical wallet
+worked. The public network has not been activated. Do not disable antivirus
+or other security protections.
+Logs are kept under %LOCALAPPDATA%\ANGEL EMPRENDER\EPBTC-Windows.
+Send only the installation log, never wallet/recovery/private credentials.
+
+Official repository: https://github.com/angelemprender/EPBTC
+Official package tag: v1.0.0-rc1-cp51
+Microsoft docs: https://learn.microsoft.com/windows/wsl/install
+Ubuntu docs: https://ubuntu.com/wsl/docs/latest/howto/cloud-init/
