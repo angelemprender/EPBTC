@@ -10,7 +10,8 @@
 | Linux desktop wallet installation and functionality | Previously tested; zero-balance recovery checked |
 | Recovered spend of non-zero balance | Not tested |
 | Windows and WSL2/WSLg EPBTC automatic installer | Pending |
-| Public Internet synchronization and reachability | Deferred by operator |
+| Comunicación entre nodos / Node-to-node communication | Evaluated in a laboratory environment / Evaluada en laboratorio |
+| Conectividad y sincronización por Internet público / Public Internet connectivity and synchronization | Not yet verified; can be evaluated when the public network is activated / Aún no verificadas; podrán evaluarse cuando se active la red pública |
 | Active network launch | Not performed |
 
 The original package report is preserved unchanged, including the historical fields public_release_authorized=false and node_corresponding_source_not_bundled=true. They described the earlier local distribution package, not the source consolidation and the operator's subsequent authorization to publish the repository. No launch is inferred from public repository publication. The public identity is unchanged and no active blockchain database is included.
