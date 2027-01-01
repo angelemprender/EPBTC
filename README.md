@@ -1,40 +1,68 @@
 # Evolutionary Polymorphic Bitcoin (EPBTC)
-**ANGEL EMPRENDER LTD** — CP51 · software EPBTC · 31 December 2026
 
-Repositorio del software EPBTC, una red independiente derivada de Bitcoin Core 32.1 con validación híbrida Ed25519 + ML-DSA-87 y componentes BPQA. **La publicación del código y de los instaladores no activa la red pública.** No se inicia minería automáticamente.
+**Independent peer-to-peer blockchain · Open source · No central authority**
 
-## Descargas / Downloads
+[Español](#español) · [English](#english) · [Releases](https://github.com/angelemprender/EPBTC/releases) · [Documentation](#documentation--documentación)
 
-Los paquetes Linux AMD64 oficiales corresponden a las versiones siguientes:
+## Español
 
-| Componente | Versión |
+EPBTC es un protocolo monetario digital independiente, descentralizado y de código abierto, derivado de Bitcoin Core 32.1. Combina prueba de trabajo SHA-256d, verificación independiente de bloques y transacciones, emisión programada y mecanismos criptográficos híbridos y poscuánticos para las operaciones protegidas del protocolo.
+
+El software está preparado para participar en la construcción y expansión de la red pública EPBTC o incorporarse a la red existente mediante otros participantes alcanzables. Cada nodo verifica sus propias reglas de consenso. No requiere la autorización de una persona, empresa, institución ni servidor central.
+
+La comunidad de participantes es la responsable de velar por la seguridad, continuidad, crecimiento y evolución de la red. Ningún participante tiene autoridad unilateral sobre los demás ni sobre las reglas de consenso. La participación de los desarrolladores originales se rige por las mismas reglas.
+
+EPBTC no centraliza la custodia de fondos, contraseñas, claves privadas ni frases de recuperación. En autocustodia, cada usuario conserva el control de sus activos y credenciales; el protocolo no dispone de una llave maestra ni de una autoridad administrativa para transferir fondos de terceros.
+
+Cualquier persona puede operar nodos, desarrollar integraciones, contribuir al código o crear servicios independientes: wallets, exploradores de bloques públicos o privados, pools de minería, sistemas de pago, SDK, herramientas de análisis y otras aplicaciones compatibles, conforme a las licencias del software. El desarrollo y la operación de estos servicios no requieren autorización central.
+
+## English
+
+EPBTC is an independent, decentralized, open-source digital monetary protocol derived from Bitcoin Core 32.1. It combines SHA-256d proof of work, independent block and transaction verification, scheduled issuance, and hybrid post-quantum cryptographic mechanisms for protected protocol operations.
+
+The software is ready for participants to build and expand the public EPBTC network or join the existing network through reachable peers. Each node verifies the consensus rules independently. Participation requires no authorization from a person, company, institution or central server.
+
+The community of participants is responsible for safeguarding the security, continuity, growth and evolution of the network. No participant has unilateral authority over others or the consensus rules. Original contributors participate under the same rules.
+
+EPBTC does not centrally hold funds, passwords, private keys or recovery phrases. Self-custody users retain control of their assets and credentials; the protocol provides no master key or administrative authority to transfer other participants' funds.
+
+Anyone may operate nodes, contribute to the code, develop integrations or create independent services, including wallets, public or private block explorers, mining pools, payment systems, SDKs, analytics and other compatible applications, subject to the applicable software licenses. Building or operating these services requires no central permission.
+
+## Downloads / Descargas
+
+| Platform / Plataforma | Components / Componentes | Release |
+| --- | --- | --- |
+| Linux AMD64 | Node, miner, explorer and graphical wallet / Nodo, minero, explorador y wallet gráfica | [CP53](https://github.com/angelemprender/EPBTC/releases/tag/v1.0.0-rc1-cp53) |
+| Windows 11 AMD64 | Installation assistant with WSL2/WSLg / Asistente de instalación con WSL2/WSLg | [CP53 R5](https://github.com/angelemprender/EPBTC/releases/tag/v1.0.0-rc1-cp53-windows-r5) |
+
+Download the release assets and follow [Getting started / Primeros pasos](GETTING_STARTED.md). Verify their published SHA-256 checksums before installation. The actual release identifiers and package versions are preserved.
+
+## Protocol / Protocolo
+
+| Parameter / Parámetro | Value / Valor |
 | --- | --- |
-| Nodo, minero y explorador | `1.0.0~rc1+cp51` |
-| Wallet gráfica | `1.0.0~rc1+cp51.wallet2` |
+| Nominal issuance ceiling / Límite nominal de emisión | 21,000,000 EPBTC |
+| Smallest unit / Unidad mínima | 1 polym = 0.00000001 EPBTC |
+| Consensus / Consenso | Proof of Work (SHA-256d) |
+| Initial nominal block subsidy / Subsidio nominal inicial | 50 EPBTC |
+| Target block interval / Intervalo objetivo | 600 seconds / segundos |
+| Halving | 210,000 blocks / bloques |
+| Difficulty adjustment / Ajuste de dificultad | 2,016 blocks / bloques |
+| Coinbase maturity / Maduración | 100 blocks / bloques |
 
-- [Instaladores e integridad](release/linux-amd64/)
-- [Manual en español](release/linux-amd64/LEEME.md) · [English manual](release/linux-amd64/README_EN.md)
-- Etiqueta de los paquetes Linux: `v1.0.0-rc1-cp51` (publicación de software, sin activación de red).
+The complete issuance schedule, including initial and temporary distributions, rounding and reserve offset, is defined by the [public consensus profile](genesis/public/profile.json) and [consensus code](source/core/src/epb/coinbase_contract.hpp). See [Economics and consensus](CONSENSUS.md). / El calendario completo de emisión, incluidas sus distribuciones iniciales y temporales, redondeos y compensación de la asignación inicial, se encuentra en el perfil y el código de consenso públicos.
 
-**Windows 11 AMD64:** [descargar EPBTC Windows R4](release/windows-amd64/EPBTC_WINDOWS_AMD64_R4.zip) · [manual, código fuente e integridad](release/windows-amd64/). Las pruebas de laboratorio realizadas arrojaron resultados satisfactorios: instalación reanudada con R4, nodo local en estado READY, wallet gráfica, creación de billetera y actualización de saldo. La instalación utiliza WSL2/WSLg y los mismos paquetes Linux verificados.
+## Documentation / Documentación
 
-## Código fuente / Source
-- [Core C++](source/core/): árbol Bitcoin Core 32.1 con los parches acumulados de CP51 y el encabezado generado desde el génesis público.
-- [CP51 Rust y BPQA](source/CP51/fuentes/): fuentes correspondientes de los seis ejecutables Rust endurecidos; dependencias fijadas, parche CP50 y evidencia.
-- [Runtime](source/runtime/): fuentes Python y lanzadores extraídos del paquete verificado.
-- [Wallet final](source/wallet/): fuentes, empaquetador y pruebas de la wallet aprobada.
-- [Identidad pública](genesis/): génesis, perfil y documentos públicos de roles; no incluye claves privadas.
-- [Empaquetado](packaging/): generadores originales de paquetes y distribución.
-- [Pruebas](tests/) y [desarrollo previo](history/): arneses, notebooks, informes y checkpoints públicos seleccionados.
+- [Getting started / Primeros pasos](GETTING_STARTED.md)
+- [Network and peer discovery / Red y descubrimiento](NETWORK.md)
+- [Consensus and economics / Consenso y economía](CONSENSUS.md)
+- [Cryptography and architecture / Criptografía y arquitectura](ARCHITECTURE.md)
+- [Community governance and contributions / Gobernanza y contribuciones](CONTRIBUTING.md)
+- [Security and self-custody / Seguridad y autocustodia](SECURITY.md)
+- [Releases and validation / Versiones y verificaciones](RELEASE_STATUS.md)
+- [Build and source provenance / Compilación y fuentes](BUILD.md)
+- [License](LICENSE) · [Component licenses / Licencias de componentes](LICENSES.md)
 
-[Construcción y alcance](BUILD.md) · [Licencias](LICENSES.md) · [Estado de publicación](RELEASE_STATUS.md)
+The source tree in this branch preserves the CP51 base. CP53 adds the open peer discovery bridge and launcher; its corresponding source and build kit are published in the [CP53 release](https://github.com/angelemprender/EPBTC/releases/tag/v1.0.0-rc1-cp53). Historical artifacts and evidence remain available in [history/](history/) and [tests/](tests/). / Esta rama conserva la base CP51; las fuentes y el kit de compilación correspondientes a CP53 se publican en su release. El historial y las evidencias originales se conservan.
 
-## Integridad
-Verificar todos los archivos de los instaladores desde el directorio de descarga:
-```sh
-sha256sum -c SHA256SUMS
-```
-Comprobar además las huellas de los instaladores publicadas en el commit etiquetado. Una suma SHA-256 es una comprobación de integridad, no una firma independiente de procedencia.
-
-## Security and scope
-This repository publishes software and laboratory evidence, not an active public network. The performed Windows laboratory tests yielded satisfactory results. See [Windows evidence](release/windows-amd64/EVIDENCIA_LABORATORIO.md) for the exact scope. Public-internet connectivity and synchronization can be evaluated when the public network is activated; a recovered non-zero-balance spend is outside the tested scope. The cryptographic primitives, integration tests and evidence do not imply a formal security certification or absolute quantum resistance. Do not expose RPC publicly or publish recovery files, credentials or private wallets.
